@@ -4,9 +4,21 @@ Een one-page website die het Agentic Dataplatform uitlegt aan managers, domeinex
 
 De website bestaat uit één bestand, `index.html`, met alle opmaak, illustraties en interactie erin. Er is geen build-stap en er zijn geen afhankelijkheden nodig. Alleen het lettertype Inter wordt geladen via Google Fonts; zonder internet valt de pagina terug op het systeemlettertype.
 
-## Bekijken
+## Lokaal starten vanuit VS Code
 
-Open `index.html` in een browser (dubbelklikken is genoeg).
+Je hebt alleen [Node.js](https://nodejs.org) nodig; er worden geen pakketten geïnstalleerd.
+
+1. Clone de repository in VS Code (**Ctrl+Shift+P → Git: Clone**) en open de map.
+2. Druk op **F5** (of kies *Run and Debug → Website starten*).
+3. De site opent in je browser op `http://localhost:3000`. Stoppen doe je met **Shift+F5**.
+
+Liever via de terminal:
+
+```powershell
+npm start
+```
+
+Je kunt `index.html` ook gewoon dubbelklikken om hem in een browser te openen.
 
 ## Inhoud
 
