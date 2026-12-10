@@ -1,0 +1,35 @@
+# Agentic Dataplatform – website
+
+Een one-page website die het Agentic Dataplatform uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond.
+
+De website bestaat uit één bestand, `index.html`, met alle opmaak, illustraties en interactie erin. Er is geen build-stap en er zijn geen afhankelijkheden nodig. Alleen het lettertype Inter wordt geladen via Google Fonts; zonder internet valt de pagina terug op het systeemlettertype.
+
+## Bekijken
+
+Open `index.html` in een browser (dubbelklikken is genoeg).
+
+## Inhoud
+
+| Sectie | Wat staat erin |
+|---|---|
+| Overzicht | Hero met productbeeld (fundament + brons, zilver, goud) en kerncijfers |
+| Highlights | Carrousel met vijf kaarten |
+| Inrichting | Klikbare wizard van 9 stappen met "Uitrollen", architectuurplaat en tegels over netwerk, toegang, geheimen, kosten en pauzeschema |
+| Bouwen | De drie rolspelers, de vier stappen en de lagen brons, zilver en goud |
+| Ontsluiting | Chatdemo met de Verkenner op New Yorkse taxidata |
+| Vertrouwen | Zes uitgangspunten |
+| Roadmap | Fase 0 t/m 4 en een inklapbaar blok "Voor techneuten" |
+
+## Let op: voorbeeldinhoud
+
+- **Wizard:** de namen van de 9 stappen en de ingevulde waarden (zoals maandbudget en pauzeschema) zijn ter illustratie. Vervang ze door de echte stappen in de array `W` onderin `index.html`.
+- **Chatdemo:** de antwoorden en cijfers zijn voorbeelden, geen echte uitkomsten. Ze staan in de array `Q` onderin `index.html`.
+
+## Online zetten met GitHub Pages
+
+1. Push deze repository naar GitHub.
+2. Ga naar **Settings → Pages**.
+3. Kies bij *Source* de branch `main` en de map `/ (root)`, en klik op **Save**.
+4. Na een minuut staat de site op `https://<jouw-gebruikersnaam>.github.io/<repo-naam>/`.
+
+Met Azure Static Web Apps of een andere statische host werkt het op dezelfde manier: `index.html` is het enige bestand dat nodig is.

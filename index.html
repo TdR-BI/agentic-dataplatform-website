@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Dataplatform</title>
+<meta name="claude:search" content="Productpagina in premium stijl voor een AI-gestuurd dataplatform, voor niet-technische lezers. Zwarte en lichtgrijze vlakken, grote koppen, een gestapelde render van fundament, brons, zilver en goud. Bevat een klikbare inrichtingswizard, een architectuurplaat, bento-tegels over veiligheid en kosten, een taxi-chatdemo met voorbeeldantwoorden en een roadmap. Landingspagina, explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  premium product launch page: huge confident type, few words per screen, lots of air
+   IDEA   the platform presented as a product with two chapters: Inrichting (the foundation) and Ontsluiting (asking questions)
+   PICTURE isometric product render: an infra slab with three glowing data layers (brons, zilver, goud) floating above it
+   COLOUR black stages and light grey #f5f5f7 stages alternating; blue #0071e3 for actions; bronze, silver, gold only in the data layers
+   TYPE   Inter 700/800 tight for display, Inter 400/500 text
+   LAYOUT centred headline over a full-width render; bento tiles and a sideways highlights scroller below; stacks to one column on phones */
+:root{color-scheme:light dark;--lt:light-dark(#f5f5f7,#161617);--lt2:light-dark(#ffffff,#1d1d1f);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#333336);--blue:#0071e3;--link:light-dark(#0066cc,#2997ff);--br:#CD7F32;--si:#C0C0C0;--go:#FFD700}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--lt2);color:var(--ink);font:17px/1.5 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.05;letter-spacing:-.025em;text-wrap:balance;margin:0;font-weight:700}
+p{margin:0 0 12px}
+img,svg{max-width:100%}
+.band{padding-block:clamp(64px,9vw,140px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.dark{background:#000;color:#f5f5f7;--mut:#a1a1a6;--line:#333336;--link:#2997ff;--tile:#1d1d1f}
+.light{background:var(--lt);--tile:var(--lt2)}
+.white{background:var(--lt2);--tile:var(--lt)}
+.eyebrow{font-size:clamp(19px,2vw,24px);font-weight:600;color:var(--mut);margin-bottom:10px}
+.hd{font-size:clamp(40px,6.4vw,80px);font-weight:800;letter-spacing:-.035em}
+.sub{font-size:clamp(19px,2vw,24px);color:var(--mut);max-width:40ch;margin-top:18px;font-weight:500;line-height:1.35}
+.c{text-align:center}.c .sub{margin-inline:auto}
+.grad{background:linear-gradient(90deg,#CD7F32,#e8e8e8 45%,#FFD700);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.c .btns{justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:500;text-decoration:none;background:var(--blue);color:#fff;border:0;font-size:17px;cursor:pointer;font-family:inherit}
+.btn.out{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px currentColor}
+a.more{color:var(--link);text-decoration:none;font-weight:500}
+a.more:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #2997ff;outline-offset:3px}
+/* local nav */
+.lnav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--lt2) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.lnav .in{display:flex;align-items:center;gap:20px;min-height:52px;flex-wrap:wrap}
+.lnav b{font-size:21px;letter-spacing:-.02em;margin-right:auto}
+.lnav .lk{display:flex;gap:22px;font-size:13px}
+.lnav .lk a{color:var(--ink);text-decoration:none;opacity:.8;padding:8px 0}
+.lnav .lk a:hover{opacity:1}
+.lnav .btn{min-height:30px;padding:0 14px;font-size:13px}
+/* hero */
+.hero{padding-bottom:0;text-align:center}
+.hero h1{font-size:clamp(48px,8.4vw,112px);font-weight:800;letter-spacing:-.04em;max-width:12ch;margin:0 auto}
+.render{position:relative;max-width:900px;margin:30px auto 0}
+.render svg{display:block;width:100%;height:auto}
+.render text{font:600 19px Inter,sans-serif;fill:#a1a1a6}
+.render text.t{fill:#f5f5f7}
+.float{animation:float 6s ease-in-out infinite}
+.f2{animation-delay:-2s}.f3{animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-8px)}}
+.legend{display:none;justify-content:center;gap:8px;flex-wrap:wrap;padding-bottom:40px}
+.legend span{font-size:14px;padding:6px 12px;border-radius:999px;background:#1d1d1f;color:#f5f5f7}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid #333336;padding:36px 0 56px;margin-top:10px}
+.hstats b{display:block;font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.hstats span{color:#a1a1a6;font-size:15px}
+/* highlights */
+.hl-head{display:flex;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.hl-head h2{font-size:clamp(32px,4.4vw,56px);margin-right:auto}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(360px,84vw);scroll-snap-align:start;border-radius:28px;background:var(--tile);padding:30px;min-height:460px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.card h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:10px}
+.card p{color:var(--mut)}
+.card svg{margin-top:auto;width:100%;height:200px}
+.ctrl{display:flex;gap:10px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:20px;cursor:pointer}
+/* chapter split */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
+.duo a{display:block;border-radius:28px;padding:36px;background:var(--tile);text-decoration:none;color:inherit;min-height:300px;position:relative;overflow:hidden}
+.duo h3{font-size:clamp(28px,3vw,40px);margin:6px 0 10px}
+.duo p{color:var(--mut);max-width:34ch}
+.duo .k{font-size:14px;font-weight:600;color:var(--link)}
+/* wizard */
+.win{margin-top:48px;border-radius:18px;overflow:hidden;background:#1d1d1f;box-shadow:0 0 0 1px #333336}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#2a2a2d}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:14px;font-size:13px;color:#a1a1a6;background:#1d1d1f;padding:4px 14px;border-radius:8px;flex:1;max-width:340px}
+.wz{display:grid;grid-template-columns:260px minmax(0,1fr)}
+.wl{list-style:none;margin:0;padding:16px;border-right:1px solid #333336;display:grid;gap:2px;align-content:start}
+.wl button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;color:#a1a1a6;font:500 15px Inter,sans-serif;padding:9px 10px;border-radius:10px;cursor:pointer;min-height:40px}
+.wl button b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#333336;color:#f5f5f7;flex:none}
+.wl button.ok b{background:#30d158;color:#000}
+.wl button[aria-current=step]{background:#2c2c2e;color:#fff}
+.wl button[aria-current=step] b{background:var(--blue)}
+.wp{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;min-height:420px}
+.wp h3{font-size:28px;margin-bottom:6px}
+.wp .d{color:#a1a1a6;margin-bottom:22px;max-width:52ch}
+.fl{display:grid;gap:14px;max-width:520px}
+.fl label{display:grid;gap:6px;font-size:14px;color:#a1a1a6}
+.fl .v{font-size:16px;color:#f5f5f7;background:#2c2c2e;border:1px solid #3a3a3c;border-radius:10px;padding:11px 14px}
+.fl .v.on::before{content:"";display:inline-block;width:30px;height:18px;border-radius:9px;background:#30d158;vertical-align:-3px;margin-right:10px;box-shadow:inset -13px 0 0 2px #30d158,inset -14px 0 0 3px #fff}
+.wf{margin-top:auto;padding-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.wf small{color:#a1a1a6;margin-right:auto;font-size:13px}
+.prog{height:8px;border-radius:4px;background:#333336;overflow:hidden;margin:6px 0 16px;max-width:520px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#CD7F32,#C0C0C0,#FFD700);transition:width .35s}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:520px}
+.res li{display:flex;gap:10px;align-items:center;color:#6e6e73}
+.res li.ok{color:#f5f5f7}
+.res li::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid #3a3a3c;flex:none}
+.res li.ok::before{background:#30d158;border-color:#30d158}
+/* architecture */
+.arch{margin-top:28px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.4fr) minmax(0,.8fr);gap:16px;align-items:center}
+.node{border-radius:20px;background:var(--tile);padding:20px;text-align:center}
+.node b{display:block;font-size:18px}
+.node span{color:var(--mut);font-size:14px}
+.node svg{width:64px;height:64px;margin:0 auto 6px;display:block}
+.sub-c{border:2px dashed #0071e3;border-radius:28px;padding:20px;position:relative}
+.sub-c>.lbl,.net>.lbl{font-size:14px;font-weight:600;color:var(--link);margin-bottom:12px;display:block}
+.net{border-radius:20px;background:color-mix(in srgb,var(--tile) 70%,#0071e3 8%);padding:18px}
+.envs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.env{border-radius:16px;background:var(--lt2);padding:16px}
+.dark .env{background:#000}
+.env b{display:block;margin-bottom:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;color:#1d1d1f}
+.chips .b{background:#CD7F32}.chips .s{background:#C0C0C0}.chips .g{background:#FFD700}
+.arrow{font-size:14px;color:var(--mut);text-align:center;line-height:1.3}
+.arrow b{display:block;font-size:26px;color:var(--ink);line-height:1}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.svc div{border-radius:14px;background:var(--lt2);padding:12px 14px;font-size:14px}
+.dark .svc div{background:#000}
+.svc b{display:block;font-size:15px}
+.archnote{color:var(--mut);font-size:14px;margin-top:14px}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:48px}
+.tile{border-radius:28px;background:var(--tile);padding:32px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.tile h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:10px}
+.tile p{color:var(--mut);max-width:42ch}
+.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}.w6{grid-column:span 6}
+.tile .num{font-size:clamp(48px,6vw,80px);font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:auto}
+.tile svg{margin-top:auto;width:100%}
+.day{margin-top:auto}
+.dbar{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;height:46px;margin-top:16px}
+.dbar i{border-radius:3px;background:var(--line)}
+.dbar i.on{background:#30d158}
+.dax{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.dkey{display:flex;gap:16px;font-size:14px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.dkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--line)}
+.dkey span.on::before{background:#30d158}
+/* roles & layers */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.role{border-radius:28px;background:var(--tile);padding:30px;text-align:center}
+.role svg{width:150px;height:150px;margin:0 auto 10px;display:block}
+.role h3{font-size:26px;margin-bottom:4px}
+.role .who{font-size:14px;color:var(--mut);margin-bottom:10px}
+.role p{color:var(--mut);margin:0}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.layer{border-radius:28px;padding:30px;color:#1d1d1f;min-height:240px;display:flex;flex-direction:column}
+.layer h3{font-size:34px;margin-bottom:8px}
+.layer .eg{margin-top:auto;font-size:14px;opacity:.75}
+.l1{background:linear-gradient(150deg,#e9b27c,#CD7F32)}
+.l2{background:linear-gradient(150deg,#f4f4f6,#bfc1c5)}
+.l3{background:linear-gradient(150deg,#fff6b3,#FFD700)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px}
+.step{border-top:2px solid var(--ink);padding-top:18px}
+.step .n{font-size:14px;font-weight:600;color:var(--mut)}
+.step h3{font-size:22px;margin:6px 0 8px}
+.step p{color:var(--mut);font-size:16px}
+/* demo */
+.dgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;margin-top:48px;align-items:start}
+.qs{display:flex;flex-direction:column;gap:10px}
+.qs button{font:500 17px Inter,sans-serif;text-align:left;min-height:52px;padding:14px 18px;border-radius:16px;border:0;background:#1d1d1f;color:#f5f5f7;cursor:pointer}
+.qs button:hover{background:#2c2c2e}
+.qs button[aria-pressed=true]{background:#f5f5f7;color:#000}
+.note{font-size:13px;color:#86868b;margin-top:14px}
+.chat{background:#1d1d1f;border-radius:28px;overflow:hidden}
+.chead{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid #333336;font-weight:600}
+.chead small{font-weight:500;color:#a1a1a6;margin-left:auto;font-size:13px}
+.cbody{padding:20px;min-height:420px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:12px 16px;border-radius:20px;font-size:16px}
+.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.bot{align-self:flex-start;background:#2c2c2e;color:#f5f5f7;border-bottom-left-radius:6px;width:88%}
+.bars{margin-top:12px;display:grid;gap:6px}
+.brow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.brow i{display:block;height:10px;border-radius:5px;background:#48484a}
+.brow.top i{background:#FFD700}
+.brow span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:#d1d1d6}
+.cols{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:12px}
+.cols i{flex:1;background:#48484a;border-radius:3px 3px 0 0}
+.cols i.top{background:#FFD700}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:#a1a1a6;margin-top:4px}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#a1a1a6;animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.25}}
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.tr{border-radius:28px;background:var(--tile);padding:30px}
+.tr svg{width:44px;height:44px;margin-bottom:14px}
+.tr h3{font-size:22px;margin-bottom:8px}
+.tr p{color:var(--mut);margin:0}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:56px;position:relative}
+.road::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.ph{position:relative;padding:34px 18px 0 0}
+.ph::before{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--lt2);border:2px solid var(--line)}
+.ph.done::before{background:#30d158;border-color:#30d158}
+.ph.nu::before{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 25%,transparent)}
+.ph .st{font-size:14px;font-weight:600;color:var(--mut)}
+.ph.nu .st{color:var(--link)}
+.ph h3{font-size:21px;margin:4px 0 8px}
+.ph p{color:var(--mut);font-size:16px;margin:0}
+details{margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;min-height:60px;display:flex;align-items:center;font-size:19px;list-style:none}
+summary::after{content:"+";margin-left:auto;font-size:26px;font-weight:400}
+details[open] summary::after{content:"−"}
+details p{color:var(--mut);max-width:70ch;padding-bottom:16px}
+footer{background:var(--lt);color:var(--mut);font-size:13px;padding:24px max(5vw,16px)}
+footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+@media(prefers-reduced-motion:reduce){.float,.dots i{animation:none!important}html{scroll-behavior:auto}.prog i{transition:none}}
+@media(max-width:960px){
+.lnav .lk{display:none}
+.wz{grid-template-columns:minmax(0,1fr)}
+.wl{border-right:0;border-bottom:1px solid #333336;display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}
+.wl li{flex:none}
+.wl button span{display:none}
+.wl button[aria-current=step] span{display:inline}
+.arch{grid-template-columns:minmax(0,1fr)}
+.arch .arrow b{transform:rotate(90deg)}
+.bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+.w2,.w3,.w4,.w6{grid-column:span 2}
+.bento .w2.h{grid-column:span 1}
+.roles,.trust{grid-template-columns:minmax(0,1fr)}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dgrid{grid-template-columns:minmax(0,1fr)}
+.road{grid-template-columns:minmax(0,1fr);gap:26px}
+.road::before{left:9px;right:auto;width:2px;top:0;bottom:0;height:auto}
+.ph{padding:0 0 0 40px}
+}
+@media(max-width:600px){
+.render text{display:none}
+.legend{display:flex}
+.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo,.layers,.steps{grid-template-columns:minmax(0,1fr)}
+.envs{grid-template-columns:minmax(0,1fr)}
+.envs .arrow b{transform:rotate(90deg)}
+.svc{grid-template-columns:minmax(0,1fr)}
+.bento .w2.h{grid-column:span 2}
+.brow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}
+.card{min-height:400px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f4f8"/><stop offset="1" stop-color="#a7b0c0"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#FFD700" stop-opacity=".45"/><stop offset="1" stop-color="#FFD700" stop-opacity="0"/></radialGradient>
+    <g id="robot">
+      <ellipse cx="0" cy="96" rx="34" ry="6" fill="#000" opacity=".18"/>
+      <rect x="-26" y="34" width="52" height="56" rx="14" fill="url(#metal)"/>
+      <rect x="-26" y="34" width="14" height="56" rx="10" fill="#8a94a8" opacity=".45"/>
+      <rect x="-12" y="50" width="24" height="16" rx="5" fill="#1d1d1f"/>
+      <circle cx="0" cy="58" r="4" fill="#FFD700"/>
+      <line x1="0" y1="-26" x2="0" y2="-14" stroke="#a7b0c0" stroke-width="3"/>
+      <circle cx="0" cy="-28" r="5" fill="#FFD700"/>
+      <rect x="-30" y="-14" width="60" height="44" rx="16" fill="url(#metal)"/>
+      <rect x="-22" y="-4" width="44" height="24" rx="10" fill="#1d1d1f"/>
+      <circle cx="-9" cy="8" r="5" fill="#64d2ff"/><circle cx="9" cy="8" r="5" fill="#64d2ff"/>
+      <path d="M-6 16 q6 4 12 0" stroke="#64d2ff" stroke-width="2" fill="none"/>
+    </g>
+  </defs>
+</svg>
+
+<nav class="lnav" aria-label="Paginamenu">
+  <div class="in">
+    <b>Agentic Dataplatform</b>
+    <div class="lk"><a href="#overzicht">Overzicht</a><a href="#inrichting">Inrichting</a><a href="#bouwen">Bouwen</a><a href="#ontsluiting">Ontsluiting</a><a href="#vertrouwen">Vertrouwen</a><a href="#roadmap">Roadmap</a></div>
+    <a class="btn" href="#ontsluiting">Bekijk demo</a>
+  </div>
+</nav>
+
+<header class="band dark hero" id="overzicht">
+  <div class="in">
+    <p class="eyebrow">Agentic Dataplatform</p>
+    <h1>Stel je vraag. De AI bouwt het <span class="grad">antwoord.</span></h1>
+    <p class="sub" style="margin-inline:auto">Een dataplatform dat door AI-assistenten wordt ingericht, gebouwd en beheerd. Met de mens aan het roer.</p>
+    <div class="btns" style="justify-content:center"><a class="btn" href="#inrichting">Zo zet je het neer</a><a class="btn out" href="#ontsluiting">Probeer de demo</a></div>
+    <div class="render" role="img" aria-label="Productbeeld: een fundament van Azure en Fabric met daarboven drie zwevende datalagen, brons, zilver en goud.">
+      <svg id="stack" viewBox="0 0 900 520"></svg>
+    </div>
+    <div class="legend"><span>Goud: klaar voor gebruik</span><span>Zilver: opgeschoond</span><span>Brons: ruw</span><span>Fundament: Azure + Fabric</span></div>
+    <div class="hstats">
+      <div><b>1 middag</b><span>van lege cloud tot antwoord</span></div>
+      <div><b>9 stappen</b><span>in de inrichtingswizard</span></div>
+      <div><b>≈ 1 uur</b><span>mensenwerk</span></div>
+      <div><b>1–2 uur</b><span>waarin de AI bouwt</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band light" aria-labelledby="hl">
+  <div class="in">
+    <div class="hl-head">
+      <h2 id="hl">Ontdek de highlights.</h2>
+      <div class="ctrl"><button type="button" id="prev" aria-label="Vorige">‹</button><button type="button" id="next" aria-label="Volgende">›</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Highlights">
+      <article class="card"><h3>Infra in negen klikken.</h3><p>Een wizard in de browser zet het hele platform klaar in Azure en Fabric. Invullen, op Uitrollen drukken, klaar.</p>
+        <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="40" y="30" width="220" height="150" rx="14" fill="#1d1d1f"/><rect x="40" y="30" width="220" height="24" rx="12" fill="#2c2c2e"/><circle cx="56" cy="42" r="4" fill="#ff5f57"/><circle cx="70" cy="42" r="4" fill="#febc2e"/><circle cx="84" cy="42" r="4" fill="#28c840"/><g fill="#30d158"><circle cx="66" cy="76" r="7"/><circle cx="66" cy="100" r="7"/><circle cx="66" cy="124" r="7"/></g><circle cx="66" cy="148" r="7" fill="#0071e3"/><g fill="#3a3a3c"><rect x="84" y="72" width="80" height="8" rx="4"/><rect x="84" y="96" width="100" height="8" rx="4"/><rect x="84" y="120" width="70" height="8" rx="4"/><rect x="84" y="144" width="90" height="8" rx="4"/></g><rect x="190" y="150" width="56" height="20" rx="10" fill="#0071e3"/></svg></article>
+      <article class="card"><h3>AI bouwt. Jij keurt.</h3><p>De Bouwer haalt data op, maakt hem schoon en levert op met bewijs. Niets gaat live zonder jouw akkoord.</p>
+        <svg viewBox="-150 -60 300 200" aria-hidden="true"><use href="#robot"/><path d="M-32 -12 q32 -30 64 0 z" fill="#F7C600"/><rect x="-36" y="-14" width="72" height="7" rx="3" fill="#d9a900"/><circle cx="90" cy="20" r="30" fill="#30d158"/><path d="M76 20 l10 10 20 -22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg></article>
+      <article class="card"><h3>Vraag het gewoon.</h3><p>De Verkenner antwoordt in Nederlands of Engels, ook in Teams en Copilot.</p>
+        <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="120" y="30" width="160" height="40" rx="20" fill="#0071e3"/><rect x="140" y="46" width="110" height="8" rx="4" fill="#fff" opacity=".85"/><rect x="20" y="86" width="200" height="90" rx="20" fill="#3a3a3c"/><g fill="#636366"><rect x="40" y="104" width="60" height="8" rx="4"/></g><rect x="40" y="124" width="150" height="10" rx="5" fill="#FFD700"/><rect x="40" y="140" width="110" height="10" rx="5" fill="#8e8e93"/><rect x="40" y="156" width="80" height="10" rx="5" fill="#8e8e93"/></svg></article>
+      <article class="card"><h3>Slaapt buiten kantoortijd.</h3><p>Budgetbewaking en automatisch pauzeren houden de kosten laag.</p>
+        <svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="74" fill="none" stroke="#3a3a3c" stroke-width="22"/><path d="M150 26 A74 74 0 0 1 214 137" fill="none" stroke="#30d158" stroke-width="22"/><path d="M128 84 a26 26 0 1 0 34 34 a22 22 0 0 1 -34 -34z" fill="#FFD700"/></svg></article>
+      <article class="card"><h3>Van ruw naar goud.</h3><p>Data reist door drie lagen. Pas het goud wordt gebruikt voor antwoorden.</p>
+        <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="30" y="120" width="70" height="50" rx="12" fill="#CD7F32"/><rect x="115" y="90" width="70" height="80" rx="12" fill="#C0C0C0"/><rect x="200" y="50" width="70" height="120" rx="12" fill="#FFD700"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<section class="band white">
+  <div class="in c">
+    <h2 class="hd">Twee delen.<br>Eén platform.</h2>
+    <p class="sub">Eerst leg je een stevig en veilig fundament. Daarna kan iedereen er vragen aan stellen.</p>
+    <div class="duo" style="text-align:left">
+      <a href="#inrichting"><span class="k">Deel 1</span><h3>Inrichting</h3><p>Netwerk, toegang, test- en productieomgeving, budget. In één middag neergezet met een wizard.</p><span class="more" style="color:var(--link)">Bekijk de inrichting ›</span></a>
+      <a href="#ontsluiting"><span class="k">Deel 2</span><h3>Ontsluiting</h3><p>De Bouwer zet de data klaar, de Verkenner beantwoordt je vragen in gewone taal.</p><span class="more" style="color:var(--link)">Bekijk de ontsluiting ›</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="inrichting">
+  <div class="in">
+    <p class="eyebrow">Inrichting</p>
+    <h2 class="hd">Het fundament.<br>Negen stappen. Eén klik.</h2>
+    <p class="sub">Een eenvoudige wizard in de browser zet het hele platform klaar in Microsoft Azure en Fabric. Eén keer, door een mens. Klik maar door.</p>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><span>Inrichtingswizard</span></div>
+      <div class="wz">
+        <ol class="wl" id="wl"></ol>
+        <div class="wp" id="wp" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="note">Stapnamen en waarden zijn ter illustratie.</p>
+  </div>
+</section>
+
+<section class="band light" aria-labelledby="archt">
+  <div class="in">
+    <p class="eyebrow">Na het uitrollen</p>
+    <h2 class="hd" id="archt">Alles staat klaar.<br>Netjes afgeschermd.</h2>
+    <p class="sub">Dit zet de wizard voor je neer. De Bouwer werkt alleen in de testomgeving; productie komt pas na goedkeuring van een mens.</p>
+    <div class="arch">
+      <div class="node">
+        <svg viewBox="-60 -50 120 160" aria-hidden="true"><use href="#robot"/><path d="M-32 -12 q32 -30 64 0 z" fill="#F7C600"/></svg>
+        <b>De Bouwer</b><span>werkt via GitHub, zonder wachtwoord</span>
+      </div>
+      <div class="sub-c">
+        <span class="lbl">Azure-abonnement</span>
+        <div class="net">
+          <span class="lbl">Afgeschermd netwerk</span>
+          <div class="envs">
+            <div class="env"><b>Testomgeving</b><div class="chips"><span class="b">Brons</span><span class="s">Zilver</span><span class="g">Goud</span></div></div>
+            <div class="arrow"><b>→</b>mens keurt goed</div>
+            <div class="env"><b>Productieomgeving</b><div class="chips"><span class="b">Brons</span><span class="s">Zilver</span><span class="g">Goud</span></div></div>
+          </div>
+        </div>
+        <div class="svc">
+          <div><b>Toegang per rol</b>Alleen de juiste mensen</div>
+          <div><b>Geheimen veilig</b>Geen wachtwoorden in de code</div>
+          <div><b>Budget en pauze</b>Bewaakt en slaapt 's nachts</div>
+        </div>
+      </div>
+      <div class="node">
+        <svg viewBox="-60 -50 120 160" aria-hidden="true"><use href="#robot"/><circle cx="-36" cy="40" r="14" fill="none" stroke="#e0b400" stroke-width="5"/></svg>
+        <b>De Verkenner</b><span>leest het goud, antwoordt in Teams en Copilot</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band white" aria-labelledby="bt">
+  <div class="in">
+    <h2 class="hd" id="bt">Stevig. Veilig.<br>Zuinig.</h2>
+    <div class="bento">
+      <div class="tile w4">
+        <h3>Slaapt als jij slaapt.</h3>
+        <p>Buiten kantoortijd pauzeert het platform automatisch. Budgetbewaking waarschuwt voordat er iets misgaat.</p>
+        <div class="day"><div class="dbar" id="dbar"></div><div class="dax"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        <div class="dkey"><span class="on">Aan</span><span>Gepauzeerd</span><span>Voorbeeldschema: werkdagen 07:00–19:00</span></div></div>
+      </div>
+      <div class="tile w2 h"><h3>Eerst testen.</h3><p>De AI werkt alleen in de testomgeving. Productie gaat pas live na goedkeuring.</p><div class="num grad" style="font-size:clamp(36px,3.6vw,48px)">Test →<br>Productie</div></div>
+      <div class="tile w2 h"><h3>Afgeschermd netwerk.</h3><p>Het platform hangt niet open op internet.</p>
+        <svg viewBox="0 0 200 110" aria-hidden="true"><path d="M100 10 l60 22 v30 q0 34 -60 46 q-60 -12 -60 -46 v-30z" fill="#0071e3"/><path d="M80 60 l14 14 28 -30" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="tile w2 h"><h3>Geen wachtwoorden in de code.</h3><p>De Bouwer logt in zonder opgeslagen geheimen.</p>
+        <svg viewBox="0 0 200 110" aria-hidden="true"><rect x="60" y="48" width="80" height="56" rx="12" fill="#1d1d1f"/><path d="M76 48 v-14 a24 24 0 0 1 48 0 v14" stroke="#1d1d1f" stroke-width="10" fill="none"/><circle cx="100" cy="76" r="8" fill="#FFD700"/></svg></div>
+      <div class="tile w2 h"><h3>Toegang per rol.</h3><p>Beheerders, bouwers en lezers zien alleen wat bij hun rol hoort.</p>
+        <svg viewBox="0 0 200 110" aria-hidden="true"><g fill="#0071e3"><circle cx="60" cy="40" r="16"/><path d="M32 100 q0 -36 28 -36 q28 0 28 36z"/></g><g fill="#8e8e93"><circle cx="140" cy="40" r="16"/><path d="M112 100 q0 -36 28 -36 q28 0 28 36z"/></g></svg></div>
+      <div class="tile w6"><h3>Herhaalbaar recept.</h3><p>De hele inrichting is vastgelegd. Nieuwe omgeving of nieuw team? Dezelfde wizard, hetzelfde resultaat. Elk nieuw onderwerp volgt daarna hetzelfde recept: wens, bouw, keuring, vragen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="bouwen">
+  <div class="in c">
+    <p class="eyebrow">Bouwen</p>
+    <h2 class="hd">Drie rolspelers.<br>Eén team.</h2>
+    <p class="sub">Mensen bepalen wat belangrijk is en keuren goed. AI-assistenten bouwen, testen, controleren en antwoorden.</p>
+    <div class="roles">
+      <article class="role">
+        <svg viewBox="-80 -50 160 160" aria-hidden="true"><path d="M-36 100 q0 -52 36 -52 q36 0 36 52z" fill="#0071e3"/><circle cx="0" cy="12" r="26" fill="#f1c7a3"/><path d="M-26 6 q4 -30 30 -28 q24 2 22 26 q-10 -14 -52 2z" fill="#3a2a20"/><rect x="22" y="40" width="44" height="58" rx="6" fill="#fff" stroke="#1d1d1f" stroke-width="3"/><path d="M30 56 l5 5 9 -10 M30 74 l5 5 9 -10" stroke="#30d158" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+        <h3>De mens</h3><div class="who">Jij en je team</div><p>Schrijft op welke data nodig is en welke vragen je wilt stellen. Keurt het eindresultaat goed.</p>
+      </article>
+      <article class="role">
+        <svg viewBox="-80 -50 160 160" aria-hidden="true"><use href="#robot"/><path d="M-32 -12 q32 -30 64 0 z" fill="#F7C600"/><rect x="-36" y="-14" width="72" height="7" rx="3" fill="#d9a900"/><path d="M26 50 l26 16" stroke="#a7b0c0" stroke-width="8" stroke-linecap="round"/><path d="M52 66 l16 -20 M62 40 a8 8 0 1 0 12 10" stroke="#6e6e73" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+        <h3>De Bouwer</h3><div class="who">Data Engineering Agent (Claude)</div><p>Haalt de data op, maakt hem schoon, controleert de kwaliteit en levert alles op mét bewijs.</p>
+      </article>
+      <article class="role">
+        <svg viewBox="-80 -50 160 160" aria-hidden="true"><use href="#robot"/><circle cx="-50" cy="40" r="16" fill="none" stroke="#e0b400" stroke-width="6"/><path d="M-38 52 l12 10" stroke="#e0b400" stroke-width="7" stroke-linecap="round"/><rect x="30" y="-46" width="48" height="30" rx="12" fill="#0071e3"/><circle cx="44" cy="-31" r="3" fill="#fff"/><circle cx="54" cy="-31" r="3" fill="#fff"/><circle cx="64" cy="-31" r="3" fill="#fff"/></svg>
+        <h3>De Verkenner</h3><div class="who">Data Exploration Agent in Microsoft Fabric</div><p>Beantwoordt je vragen in gewoon Nederlands of Engels, ook via Teams en Copilot.</p>
+      </article>
+    </div>
+  </div>
+  <div class="in">
+    <div class="steps">
+      <div class="step"><div class="n">Stap 1</div><h3>Fundament leggen</h3><p>De wizard zet het platform klaar. Eén keer, door een mens.</p></div>
+      <div class="step"><div class="n">Stap 2</div><h3>Wens opschrijven</h3><p>Een kort datacontract: welke gegevens en welke vragen. Geen code, gewoon een lijstje.</p></div>
+      <div class="step"><div class="n">Stap 3</div><h3>De Bouwer aan de slag</h3><p>Bouwt in de testomgeving, controleert de cijfers en levert een rapport met bewijs. Een mens keurt goed.</p></div>
+      <div class="step"><div class="n">Stap 4</div><h3>Vragen stellen</h3><p>Stel je vraag in gewone taal en krijg direct antwoord, met een tabelletje erbij.</p></div>
+    </div>
+    <div class="layers">
+      <div class="layer l1"><h3>Brons</h3><p>Ruwe data, precies zoals het binnenkomt.</p><div class="eg">Alle taxiritten, ook de dubbele en foute.</div></div>
+      <div class="layer l2"><h3>Zilver</h3><p>Opgeschoond: dubbelingen eruit, fouten verwijderd.</p><div class="eg">Ritten met een negatieve prijs zijn eruit.</div></div>
+      <div class="layer l3"><h3>Goud</h3><p>Klaar voor gebruik: overzichtelijk en betrouwbaar. Hier haalt de Verkenner zijn antwoorden vandaan.</p><div class="eg">Omzet per wijk per maand, klaar om te bevragen.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="ontsluiting">
+  <div class="in">
+    <p class="eyebrow">Ontsluiting</p>
+    <h2 class="hd">Miljoenen taxiritten.<br>Eén vraag.</h2>
+    <p class="sub">Gedemonstreerd met openbare gegevens van New Yorkse taxiritten. Zonder dat een mens één regel code schrijft. Kies een vraag.</p>
+    <div class="dgrid">
+      <div>
+        <div class="qs" id="qs"></div>
+        <p class="note">De antwoorden in deze demo zijn voorbeelden ter illustratie, geen echte uitkomsten.</p>
+      </div>
+      <div class="chat" aria-live="polite">
+        <div class="chead"><svg width="28" height="28" viewBox="-40 -40 80 140" aria-hidden="true"><use href="#robot"/></svg>De Verkenner<small>Teams · Copilot</small></div>
+        <div class="cbody" id="cbody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="vertrouwen">
+  <div class="in">
+    <h2 class="hd">Gebouwd op<br>vertrouwen.</h2>
+    <div class="trust" id="trust"></div>
+  </div>
+</section>
+
+<section class="band white" id="roadmap">
+  <div class="in">
+    <h2 class="hd">Wat er nog komt.</h2>
+    <div class="road">
+      <div class="ph done"><span class="st">Klaar</span><h3>0. Fundament</h3><p>Het platform kan met een wizard worden neergezet.</p></div>
+      <div class="ph nu"><span class="st">Nu bezig</span><h3>1. Eerste demo</h3><p>Taxidata van wens tot antwoord, zonder handwerk.</p></div>
+      <div class="ph"><span class="st">Hierna</span><h3>2. Betrouwbaarheid</h3><p>De AI test zichzelf en repareert fouten automatisch.</p></div>
+      <div class="ph"><span class="st">Hierna</span><h3>3. Meer assistenten</h3><p>Hulp bij het opschrijven van de wens, een assistent die nakijkt, assistenten per vakgebied.</p></div>
+      <div class="ph"><span class="st">Hierna</span><h3>4. Op grote schaal</h3><p>Meerdere teams, automatische privacy- en kostenbewaking.</p></div>
+    </div>
+    <details>
+      <summary>Voor techneuten</summary>
+      <p>Gebouwd op Microsoft Azure en Microsoft Fabric. Infrastructuur via een webwizard en Terraform. De Bouwer is Claude Code, aangestuurd via GitHub-issues en pull requests, en logt in via OIDC zonder opgeslagen geheimen. De Verkenner is een Fabric data agent op de gold-laag, ook bereikbaar via Teams, M365 Copilot en MCP.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="in c">
+    <h2 class="hd">Wat wil jij <span class="grad">weten?</span></h2>
+    <p class="sub">Zet het fundament neer, schrijf je eerste wens op en stel je vraag. Vanmiddag nog.</p>
+    <div class="btns"><a class="btn" href="#inrichting">Start met de inrichting</a><a class="btn out" href="#ontsluiting">Probeer de demo</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="in"><span>Agentic Dataplatform. Mens aan het roer, AI aan het werk.</span><span>Gebouwd op Microsoft Azure en Microsoft Fabric.</span></div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* hero render: isometric slabs */
+  const cx = 450, w = 200, h = 100;
+  const slab = (cy, t, top, left, right, grid) => {
+    const T = [cx, cy - h], R = [cx + w, cy], B = [cx, cy + h], L = [cx - w, cy];
+    let s = `<path d="M${L} L${B} L${B[0]},${B[1] + t} L${L[0]},${L[1] + t}Z" fill="${left}"/>` +
+      `<path d="M${R} L${B} L${B[0]},${B[1] + t} L${R[0]},${R[1] + t}Z" fill="${right}"/>` +
+      `<path d="M${T} L${R} L${B} L${L}Z" fill="${top}"/>`;
+    if (grid) {
+      const lp = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+      for (const k of [.2, .4, .6, .8]) {
+        const a = lp(T, R, k), b = lp(L, B, k), c = lp(T, L, k), d = lp(R, B, k);
+        s += `<path d="M${a} L${b} M${c} L${d}" stroke="${grid}" stroke-width="1.5"/>`;
+      }
+    }
+    return s;
+  };
+  const lbl = (y, x2, a, b) => `<path d="M${cx + w + 12},${y} H${x2 - 8}" stroke="#48484a" stroke-width="1.5"/><text class="t" x="${x2}" y="${y - 4}">${a}</text><text x="${x2}" y="${y + 20}">${b}</text>`;
+  document.getElementById('stack').innerHTML =
+    `<ellipse cx="${cx}" cy="150" rx="300" ry="120" fill="url(#glow)"/>` +
+    `<ellipse cx="${cx}" cy="470" rx="250" ry="34" fill="#1d1d1f"/>` +
+    slab(370, 34, '#2c2c2e', '#1c1c1e', '#111113', '#3a6fd8') +
+    `<g class="float">${slab(270, 18, '#e0a066', '#9c5c26', '#7a4519')}</g>` +
+    `<g class="float f2">${slab(195, 18, '#eceef1', '#a2a6ad', '#7f838a')}</g>` +
+    `<g class="float f3">${slab(120, 18, '#ffe866', '#d6a800', '#a88300')}</g>` +
+    lbl(120, 668, 'Goud', 'klaar voor gebruik') + lbl(195, 668, 'Zilver', 'opgeschoond') +
+    lbl(270, 668, 'Brons', 'ruw') + lbl(370, 668, 'Fundament', 'Azure + Fabric');
+
+  /* highlights rail */
+  const rail = document.getElementById('rail');
+  const go = d => { const c = rail.querySelector('.card'); rail.scrollBy({left: d * (c.offsetWidth + 20), behavior: reduce ? 'auto' : 'smooth'}); };
+  document.getElementById('prev').addEventListener('click', () => go(-1));
+  document.getElementById('next').addEventListener('click', () => go(1));
+  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+
+  /* wizard */
+  const W = [
+    ['Abonnement', 'Kies het Azure-abonnement en de regio waar het platform komt te staan.', [['Azure-abonnement', 'Data Platform Test'], ['Regio', 'West-Europa']]],
+    ['Naam en omgevingen', 'Geef het platform een naam. Er komen altijd twee omgevingen: test en productie.', [['Naam', 'taxi-demo'], ['Omgevingen', 'Test en Productie']]],
+    ['Netwerk', 'Het platform komt in een afgeschermd netwerk en hangt niet open op internet.', [['Afgeschermd netwerk', 'Aan', 1], ['Toegang van buiten', 'Alleen via goedgekeurde routes']]],
+    ['Toegang', 'Bepaal wie wat mag. Iedereen ziet alleen wat bij zijn rol hoort.', [['Beheerders', 'Platformteam'], ['Lezers', 'Analisten en managers']]],
+    ['Rekenkracht', 'Kies hoeveel rekenkracht Fabric krijgt en wanneer die mag slapen.', [['Grootte', 'Klein, voor een demo'], ['Automatisch pauzeren', 'Buiten 07:00–19:00 en in het weekend', 1]]],
+    ['Datalagen', 'De drie lagen worden in beide omgevingen klaargezet.', [['Lagen', 'Brons, Zilver en Goud']]],
+    ['Budget', 'Stel een maandbudget in. Je krijgt een seintje voordat het op is.', [['Maandbudget', '€ 500'], ['Waarschuwing', 'Bij 80% van het budget']]],
+    ['De Bouwer koppelen', 'Geef de AI-assistent toegang tot de testomgeving, zonder opgeslagen wachtwoorden.', [['Werkplek van de Bouwer', 'GitHub-repository taxi-demo'], ['Inloggen zonder wachtwoord', 'Aan', 1], ['Mag in productie', 'Nee, alleen na goedkeuring']]],
+    ['Controleren en uitrollen', 'Kijk alles nog één keer na en druk op Uitrollen.', []]
+  ];
+  const RES = ['Afgeschermd netwerk', 'Toegang per rol', 'Testomgeving met brons, zilver en goud', 'Productieomgeving met brons, zilver en goud', 'Budget en pauzeschema', 'Koppeling voor de Bouwer'];
+  const wl = document.getElementById('wl'), wp = document.getElementById('wp');
+  let cur = 0, deployed = false, dt = null;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const showStep = i => {
+    cur = i; clearInterval(dt);
+    wl.innerHTML = W.map((s, k) => `<li><button type="button" id="ws${k}" data-k="${k}" class="${k < i || deployed ? 'ok' : ''}"${k === i ? ' aria-current="step"' : ''}><b>${k < i || deployed ? '✓' : k + 1}</b><span>${esc(s[0])}</span></button></li>`).join('');
+    const [t, d, f] = W[i];
+    let body = '';
+    if (i < 8) {
+      body = `<div class="fl">${f.map(x => `<label>${esc(x[0])}<span class="v${x[2] ? ' on' : ''}">${esc(x[1])}</span></label>`).join('')}</div>`;
+    } else {
+      body = `<div class="prog"><i id="pg" style="width:${deployed ? 100 : 0}%"></i></div><ul class="res" id="res">${RES.map(r => `<li class="${deployed ? 'ok' : ''}">${esc(r)}</li>`).join('')}</ul>`;
+    }
+    const nav = i < 8
+      ? `${i > 0 ? '<button class="btn out" type="button" id="wback">Vorige</button>' : ''}<button class="btn" type="button" id="wnext">Volgende</button>`
+      : `<button class="btn out" type="button" id="wback">Vorige</button><button class="btn" type="button" id="wgo">${deployed ? 'Opnieuw uitrollen' : 'Uitrollen'}</button>`;
+    wp.innerHTML = `<h3>${esc(t)}</h3><p class="d">${esc(d)}</p>${body}<div class="wf"><small>Stap ${i + 1} van 9</small>${nav}</div>`;
+    const wl0 = wl.querySelector('[aria-current]'); if (wl0 && wl.scrollWidth > wl.clientWidth) wl.scrollLeft = wl0.parentElement.offsetLeft - 20;
+  };
+  const deploy = () => {
+    deployed = false;
+    const lis = [...document.querySelectorAll('#res li')], pg = document.getElementById('pg');
+    lis.forEach(l => l.classList.remove('ok')); pg.style.width = '0%';
+    let n = 0;
+    const tick = () => {
+      lis[n].classList.add('ok'); n++; pg.style.width = (n / lis.length * 100) + '%';
+      if (n >= lis.length) { clearInterval(dt); deployed = true; const p = wp.querySelector('.d'); p.textContent = 'Klaar. Het fundament staat. De Bouwer kan aan de slag.'; document.getElementById('wgo').textContent = 'Opnieuw uitrollen'; wl.querySelectorAll('button').forEach(b => { b.classList.add('ok'); b.querySelector('b').textContent = '✓'; }); }
+    };
+    if (reduce) { while (n < lis.length) tick(); } else dt = setInterval(tick, 550);
+  };
+  wl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showStep(+b.dataset.k); });
+  wp.addEventListener('click', e => {
+    if (e.target.id === 'wnext') showStep(cur + 1);
+    if (e.target.id === 'wback') showStep(cur - 1);
+    if (e.target.id === 'wgo') deploy();
+  });
+  showStep(4);
+
+  /* day schedule */
+  document.getElementById('dbar').innerHTML = Array.from({length: 24}, (_, h) => `<i class="${h >= 7 && h < 19 ? 'on' : ''}" title="${h}:00"></i>`).join('');
+
+  /* trust */
+  const ic = {
+    regie: '<circle cx="22" cy="22" r="22" fill="#30d158"/><path d="M12 23 l7 7 14 -16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    test: '<circle cx="22" cy="22" r="22" fill="#0071e3"/><path d="M18 10 v10 l-7 13 q-1 3 2 3 h18 q3 0 2 -3 l-7 -13 v-10z" fill="#fff"/>',
+    bewijs: '<circle cx="22" cy="22" r="22" fill="#1d1d1f"/><rect x="12" y="24" width="5" height="10" fill="#CD7F32"/><rect x="20" y="17" width="5" height="17" fill="#C0C0C0"/><rect x="28" y="10" width="5" height="24" fill="#FFD700"/>',
+    veilig: '<circle cx="22" cy="22" r="22" fill="#5e5ce6"/><rect x="13" y="20" width="18" height="14" rx="3" fill="#fff"/><path d="M17 20 v-4 a5 5 0 0 1 10 0 v4" stroke="#fff" stroke-width="3" fill="none"/>',
+    kosten: '<circle cx="22" cy="22" r="22" fill="#ff9f0a"/><path d="M26 15 q-8 -4 -10 4 q-1 8 10 7 M13 20 h9 M13 24 h9" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+    eerlijk: '<circle cx="22" cy="22" r="22" fill="#ff375f"/><path d="M22 12 v12 M22 30 v1" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
+  };
+  const trust = [
+    ['regie', 'Mens houdt de regie.', 'Niets gaat live zonder goedkeuring van een mens.'],
+    ['test', 'Eerst testen, dan pas echt.', 'De AI werkt alleen in een testomgeving; productie gaat pas na goedkeuring.'],
+    ['bewijs', 'Bewijs, geen beloftes.', 'Elke oplevering bevat cijfers, controles en voorbeelden.'],
+    ['veilig', 'Veilig ingericht.', 'Afgeschermd netwerk, geen wachtwoorden in de code, alleen toegang voor de juiste mensen.'],
+    ['kosten', 'Kosten onder controle.', 'Budgetbewaking, en het platform pauzeert automatisch buiten kantoortijd.'],
+    ['eerlijk', 'Verzint niets.', 'Kan de Verkenner iets niet beantwoorden, dan zegt hij dat eerlijk.']
+  ];
+  document.getElementById('trust').innerHTML = trust.map(([k, t, p]) => `<div class="tr"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[k]}</svg><h3>${t}</h3><p>${p}</p></div>`).join('');
+
+  /* chat demo */
+  const nl = (n, d = 0) => n.toLocaleString('nl-NL', {minimumFractionDigits: d, maximumFractionDigits: d});
+  const bars = (rows, fmt) => {
+    const max = Math.max(...rows.map(r => r[1]));
+    return '<div class="bars">' + rows.map(r => `<div class="brow${r[1] === max ? ' top' : ''}"><span>${r[0]}</span><i style="width:${(r[1] / max * 100).toFixed(1)}%"></i><span>${fmt(r[1])}</span></div>`).join('') + '</div>';
+  };
+  const hours = [14,13,13,13,14,14,14,15,15,16,16,17,17,17,18,19,18,17,15,14,13,13,14,14];
+  const Q = [
+    {q: 'Hoeveel ritten waren er per maand?', a: 'Mei was de drukste maand, met ongeveer 3,7 miljoen ritten.',
+     x: bars([['Januari',2.96],['Februari',2.99],['Maart',3.58],['April',3.51],['Mei',3.72],['Juni',3.54]], v => nl(v, 2) + ' mln')},
+    {q: 'Welke 10 wijken hadden de meeste omzet vorige maand?', a: 'JFK Airport staat bovenaan, met ruim twee keer zoveel omzet als de nummer twee.',
+     x: bars([['JFK Airport',9.8],['LaGuardia',4.6],['Midtown Center',3.9],['Upper East Side S.',3.5],['Midtown East',3.1],['Times Sq',2.9],['Upper East Side N.',2.8],['Penn Station',2.6],['Murray Hill',2.4],['Lincoln Square E.',2.2]], v => '$' + nl(v, 1) + ' mln')},
+    {q: 'Wat is het gemiddelde fooipercentage per stadsdeel?', a: 'In Manhattan wordt het meeste fooi gegeven: gemiddeld 18,5% van de ritprijs.',
+     x: bars([['Manhattan',18.5],['Brooklyn',15.2],['Queens',13.9],['Bronx',9.1],['Staten Island',8.4]], v => nl(v, 1) + '%')},
+    {q: 'Op welk uur van de dag duurt een rit het langst?', a: 'Tussen 15:00 en 16:00 duurt een rit het langst: gemiddeld zo\'n 19 minuten.',
+     x: '<div class="cols">' + hours.map(h => `<i class="${h === 19 ? 'top' : ''}" style="height:${(h - 10) / 9 * 100}%"></i>`).join('') + '</div><div class="axis"><span>00:00</span><span>12:00</span><span>23:00</span></div>'},
+    {q: 'Wat voor weer was het op 3 maart?', a: 'Dat kan ik niet beantwoorden: er zit geen weerdata in de goudlaag. Ik verzin liever niets. Wil je weerdata erbij, zet het dan in een nieuw datacontract.', x: ''}
+  ];
+  const qs = document.getElementById('qs'), body = document.getElementById('cbody');
+  qs.innerHTML = Q.map((o, i) => `<button type="button" id="q${i}" data-i="${i}" aria-pressed="false">${o.q}</button>`).join('');
+  let ct = null;
+  const ask = (i, instant) => {
+    const o = Q[i]; clearTimeout(ct);
+    qs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
+    const ans = `<div class="msg bot">${o.a}${o.x}</div>`;
+    body.innerHTML = `<div class="msg me">${o.q}</div>` + (instant || reduce ? ans : '<div class="msg bot" style="width:auto"><span class="dots"><i></i><i></i><i></i></span></div>');
+    if (!instant && !reduce) ct = setTimeout(() => { body.lastElementChild.outerHTML = ans; }, 900);
+  };
+  qs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(+b.dataset.i, false); });
+  ask(1, true);
+}
+</script>
+</body>
+</html>
