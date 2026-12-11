@@ -26,13 +26,39 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#website",
+      "name": "Agentic Dataplatform",
+      "url": "https://tdr-bi.github.io/agentic-dataplatform-website/",
+      "inLanguage": "nl-NL",
+      "publisher": {
+        "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#organisatie"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#organisatie",
+      "name": "Agentic Dataplatform",
+      "url": "https://tdr-bi.github.io/agentic-dataplatform-website/",
+      "logo": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/apple-touch-icon.png"
+    },
+    {
       "@type": "WebPage",
       "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#webpage",
       "url": "https://tdr-bi.github.io/agentic-dataplatform-website/",
       "name": "Microsoft Fabric inrichten met AI-agents | Agentic Dataplatform",
       "description": "Microsoft Fabric inrichten in één middag. AI-agents bouwen je dataplatform volgens de medallion-architectuur en de Fabric data agent beantwoordt vragen in Teams.",
       "inLanguage": "nl-NL",
-      "about": ["Microsoft Fabric", "Fabric data agent", "Medallion-architectuur", "AI data engineering"]
+      "about": [
+        "Microsoft Fabric",
+        "Fabric data agent",
+        "Medallion-architectuur",
+        "AI data engineering"
+      ],
+      "isPartOf": {
+        "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#website"
+      },
+      "primaryImageOfPage": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/og/home.png"
     }
   ]
 }
