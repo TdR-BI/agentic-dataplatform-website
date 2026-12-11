@@ -3,8 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentic Dataplatform</title>
-<meta name="claude:search" content="Productpagina in premium stijl voor een AI-gestuurd dataplatform, voor niet-technische lezers. Zwarte en lichtgrijze vlakken, grote koppen, een gestapelde render van fundament, brons, zilver en goud. Bevat een klikbare inrichtingswizard, een architectuurplaat, bento-tegels over veiligheid en kosten, een taxi-chatdemo met voorbeeldantwoorden en een roadmap. Landingspagina, explainer.">
+<title>Microsoft Fabric inrichten met AI-agents | Agentic Dataplatform</title>
+<meta name="claude:search" content="Productpagina in premium stijl voor een AI-gestuurd dataplatform op Microsoft Fabric, voor niet-technische lezers. Witte menubalk, zwarte en lichtgrijze vlakken, grote koppen, een gestapelde render van fundament, brons, zilver en goud. Bevat een klikbare inrichtingswizard, een architectuurplaat, tegels over veiligheid en kosten, een taxi-chatdemo met voorbeeldantwoorden, veelgestelde vragen en een roadmap.">
+<meta name="description" content="Microsoft Fabric inrichten in één middag. AI-agents bouwen je dataplatform volgens de medallion-architectuur en de Fabric data agent beantwoordt vragen in Teams.">
+<link rel="canonical" href="https://tdr-bi.github.io/agentic-dataplatform-website/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Agentic Dataplatform">
+<meta property="og:title" content="Microsoft Fabric inrichten met AI-agents">
+<meta property="og:description" content="Van lege cloud tot Fabric data agent in één middag. AI-agents bouwen brons, zilver en goud; jij keurt goed en stelt je vragen in Teams.">
+<meta property="og:url" content="https://tdr-bi.github.io/agentic-dataplatform-website/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#webpage",
+      "url": "https://tdr-bi.github.io/agentic-dataplatform-website/",
+      "name": "Microsoft Fabric inrichten met AI-agents | Agentic Dataplatform",
+      "description": "Microsoft Fabric inrichten in één middag. AI-agents bouwen je dataplatform volgens de medallion-architectuur en de Fabric data agent beantwoordt vragen in Teams.",
+      "inLanguage": "nl-NL",
+      "about": ["Microsoft Fabric", "Fabric data agent", "Medallion-architectuur", "AI data engineering"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#faq",
+      "inLanguage": "nl-NL",
+      "mainEntity": [
+        {"@type": "Question", "name": "Hoe richt je Microsoft Fabric in?", "acceptedAnswer": {"@type": "Answer", "text": "Met een wizard in de browser: negen stappen invullen en op Uitrollen klikken. De wizard zet het platform klaar in Microsoft Azure en Fabric, met een afgeschermd netwerk, toegang per rol, een test- en een productieomgeving en budgetbewaking. Dat kost ongeveer een uur mensenwerk."}},
+        {"@type": "Question", "name": "Wat is een Fabric data agent?", "acceptedAnswer": {"@type": "Answer", "text": "Een AI-assistent in Microsoft Fabric die vragen in gewone taal beantwoordt op basis van je data. In dit platform heet hij de Verkenner. Hij werkt op de goudlaag en is ook bereikbaar via Teams, Microsoft 365 Copilot en MCP."}},
+        {"@type": "Question", "name": "Wat is de medallion-architectuur?", "acceptedAnswer": {"@type": "Answer", "text": "Een manier om data in drie lagen te verwerken. Brons bevat ruwe data zoals die binnenkomt. Zilver is opgeschoond: dubbelingen en fouten zijn eruit. Goud is klaar voor gebruik in rapporten en voor vragen aan de data agent."}},
+        {"@type": "Question", "name": "Hoe houd je de kosten van Microsoft Fabric laag?", "acceptedAnswer": {"@type": "Answer", "text": "Door de rekenkracht automatisch te pauzeren buiten kantoortijd en een maandbudget met waarschuwingen in te stellen. Beide worden bij de inrichting meteen geregeld."}},
+        {"@type": "Question", "name": "Wat doet een AI-agent bij data engineering?", "acceptedAnswer": {"@type": "Answer", "text": "De Bouwer, een AI-agent op basis van Claude Code, haalt data op, schoont die op, controleert de kwaliteit en levert een rapport met bewijs. Hij werkt via GitHub-issues en pull requests, alleen in de testomgeving. Een mens keurt goed voordat iets naar productie gaat."}},
+        {"@type": "Question", "name": "Is een AI-gestuurd dataplatform veilig?", "acceptedAnswer": {"@type": "Answer", "text": "Het platform staat in een afgeschermd netwerk, er staan geen wachtwoorden in de code en iedereen krijgt alleen toegang die bij zijn rol hoort. De AI werkt eerst in een testomgeving en niets gaat live zonder goedkeuring van een mens."}}
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -200,6 +239,10 @@ a.more:hover{text-decoration:underline}
 .tr svg{width:44px;height:44px;margin-bottom:14px}
 .tr h3{font-size:22px;margin-bottom:8px}
 .tr p{color:var(--mut);margin:0}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:48px}
+.faq h3{font-size:22px;margin-bottom:10px}
+.faq p{color:var(--mut);margin:0}
+.lh{font-size:clamp(22px,2.4vw,30px);margin:56px 0 0}
 /* roadmap */
 .road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:56px;position:relative}
 .road::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
@@ -231,7 +274,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
 .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
 .w2,.w3,.w4,.w6{grid-column:span 2}
 .bento .w2.h{grid-column:span 1}
-.roles,.trust{grid-template-columns:minmax(0,1fr)}
+.roles,.trust,.faq{grid-template-columns:minmax(0,1fr)}
 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dgrid{grid-template-columns:minmax(0,1fr)}
 .road{grid-template-columns:minmax(0,1fr);gap:26px}
@@ -277,7 +320,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
 <nav class="lnav" aria-label="Paginamenu">
   <div class="in">
     <b>Agentic Dataplatform</b>
-    <div class="lk"><a href="#overzicht">Overzicht</a><a href="#inrichting">Inrichting</a><a href="#bouwen">Bouwen</a><a href="#ontsluiting">Ontsluiting</a><a href="#vertrouwen">Vertrouwen</a><a href="#roadmap">Roadmap</a></div>
+    <div class="lk"><a href="#overzicht">Overzicht</a><a href="#inrichting">Inrichting</a><a href="#bouwen">Bouwen</a><a href="#ontsluiting">Ontsluiting</a><a href="#vertrouwen">Vertrouwen</a><a href="#faq">Vragen</a><a href="#roadmap">Roadmap</a></div>
     <a class="btn" href="#ontsluiting">Bekijk demo</a>
   </div>
 </nav>
@@ -286,7 +329,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
   <div class="in">
     <p class="eyebrow">Agentic Dataplatform</p>
     <h1>Stel je vraag. De AI bouwt het <span class="grad">antwoord.</span></h1>
-    <p class="sub" style="margin-inline:auto">Een dataplatform dat door AI-assistenten wordt ingericht, gebouwd en beheerd. Met de mens aan het roer.</p>
+    <p class="sub" style="margin-inline:auto">Een dataplatform op Microsoft Fabric dat door AI-agents wordt ingericht, gebouwd en beheerd. Met de mens aan het roer.</p>
     <div class="btns" style="justify-content:center"><a class="btn" href="#inrichting">Zo zet je het neer</a><a class="btn out" href="#ontsluiting">Probeer de demo</a></div>
     <div class="render" role="img" aria-label="Productbeeld: een fundament van Azure en Fabric met daarboven drie zwevende datalagen, brons, zilver en goud.">
       <svg id="stack" viewBox="0 0 900 520"></svg>
@@ -335,9 +378,9 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
 
 <section class="band dark" id="inrichting">
   <div class="in">
-    <p class="eyebrow">Inrichting</p>
+    <p class="eyebrow">Microsoft Fabric inrichten</p>
     <h2 class="hd">Het fundament.<br>Negen stappen. Eén klik.</h2>
-    <p class="sub">Een eenvoudige wizard in de browser zet het hele platform klaar in Microsoft Azure en Fabric. Eén keer, door een mens. Klik maar door.</p>
+    <p class="sub">Een eenvoudige wizard in de browser richt Microsoft Fabric en Azure voor je in. Eén keer, door een mens. Klik maar door.</p>
     <div class="win">
       <div class="bar"><i></i><i></i><i></i><span>Inrichtingswizard</span></div>
       <div class="wz">
@@ -389,7 +432,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
     <div class="bento">
       <div class="tile w4">
         <h3>Slaapt als jij slaapt.</h3>
-        <p>Buiten kantoortijd pauzeert het platform automatisch. Budgetbewaking waarschuwt voordat er iets misgaat.</p>
+        <p>Zo bespaar je op Microsoft Fabric: buiten kantoortijd pauzeert de rekenkracht automatisch. Budgetbewaking waarschuwt voordat er iets misgaat.</p>
         <div class="day"><div class="dbar" id="dbar"></div><div class="dax"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
         <div class="dkey"><span class="on">Aan</span><span>Gepauzeerd</span><span>Voorbeeldschema: werkdagen 07:00–19:00</span></div></div>
       </div>
@@ -407,9 +450,9 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
 
 <section class="band light" id="bouwen">
   <div class="in c">
-    <p class="eyebrow">Bouwen</p>
+    <p class="eyebrow">Bouwen met AI-agents</p>
     <h2 class="hd">Drie rolspelers.<br>Eén team.</h2>
-    <p class="sub">Mensen bepalen wat belangrijk is en keuren goed. AI-assistenten bouwen, testen, controleren en antwoorden.</p>
+    <p class="sub">Mensen bepalen wat belangrijk is en keuren goed. AI-agents doen het data engineering: bouwen, testen, controleren en antwoorden.</p>
     <div class="roles">
       <article class="role">
         <svg viewBox="-80 -50 160 160" aria-hidden="true"><path d="M-36 100 q0 -52 36 -52 q36 0 36 52z" fill="#0071e3"/><circle cx="0" cy="12" r="26" fill="#f1c7a3"/><path d="M-26 6 q4 -30 30 -28 q24 2 22 26 q-10 -14 -52 2z" fill="#3a2a20"/><rect x="22" y="40" width="44" height="58" rx="6" fill="#fff" stroke="#1d1d1f" stroke-width="3"/><path d="M30 56 l5 5 9 -10 M30 74 l5 5 9 -10" stroke="#30d158" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
@@ -432,6 +475,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
       <div class="step"><div class="n">Stap 3</div><h3>De Bouwer aan de slag</h3><p>Bouwt in de testomgeving, controleert de cijfers en levert een rapport met bewijs. Een mens keurt goed.</p></div>
       <div class="step"><div class="n">Stap 4</div><h3>Vragen stellen</h3><p>Stel je vraag in gewone taal en krijg direct antwoord, met een tabelletje erbij.</p></div>
     </div>
+    <h3 class="lh">Medallion-architectuur: van brons via zilver naar goud.</h3>
     <div class="layers">
       <div class="layer l1"><h3>Brons</h3><p>Ruwe data, precies zoals het binnenkomt.</p><div class="eg">Alle taxiritten, ook de dubbele en foute.</div></div>
       <div class="layer l2"><h3>Zilver</h3><p>Opgeschoond: dubbelingen eruit, fouten verwijderd.</p><div class="eg">Ritten met een negatieve prijs zijn eruit.</div></div>
@@ -442,7 +486,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
 
 <section class="band dark" id="ontsluiting">
   <div class="in">
-    <p class="eyebrow">Ontsluiting</p>
+    <p class="eyebrow">Ontsluiting met de Fabric data agent</p>
     <h2 class="hd">Miljoenen taxiritten.<br>Eén vraag.</h2>
     <p class="sub">Gedemonstreerd met openbare gegevens van New Yorkse taxiritten. Zonder dat een mens één regel code schrijft. Kies een vraag.</p>
     <div class="dgrid">
@@ -461,7 +505,28 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
 <section class="band light" id="vertrouwen">
   <div class="in">
     <h2 class="hd">Gebouwd op<br>vertrouwen.</h2>
-    <div class="trust" id="trust"></div>
+    <div class="trust" id="trust">
+      <div class="tr" data-ic="regie"><h3>Mens houdt de regie.</h3><p>Niets gaat live zonder goedkeuring van een mens.</p></div>
+      <div class="tr" data-ic="test"><h3>Eerst testen, dan pas echt.</h3><p>De AI werkt alleen in een testomgeving; productie gaat pas na goedkeuring.</p></div>
+      <div class="tr" data-ic="bewijs"><h3>Bewijs, geen beloftes.</h3><p>Elke oplevering bevat cijfers, controles en voorbeelden.</p></div>
+      <div class="tr" data-ic="veilig"><h3>Veilig ingericht.</h3><p>Afgeschermd netwerk, geen wachtwoorden in de code, alleen toegang voor de juiste mensen.</p></div>
+      <div class="tr" data-ic="kosten"><h3>Kosten onder controle.</h3><p>Budgetbewaking, en het platform pauzeert automatisch buiten kantoortijd.</p></div>
+      <div class="tr" data-ic="eerlijk"><h3>Verzint niets.</h3><p>Kan de Verkenner iets niet beantwoorden, dan zegt hij dat eerlijk.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="faq" aria-labelledby="faqt">
+  <div class="in">
+    <h2 class="hd" id="faqt">Veelgestelde<br>vragen.</h2>
+    <div class="faq">
+      <div><h3>Hoe richt je Microsoft Fabric in?</h3><p>Met een wizard in de browser: negen stappen invullen en op Uitrollen klikken. De wizard zet het platform klaar in Microsoft Azure en Fabric, met een afgeschermd netwerk, toegang per rol, een test- en een productieomgeving en budgetbewaking. Dat kost ongeveer een uur mensenwerk.</p></div>
+      <div><h3>Wat is een Fabric data agent?</h3><p>Een AI-assistent in Microsoft Fabric die vragen in gewone taal beantwoordt op basis van je data. In dit platform heet hij de Verkenner. Hij werkt op de goudlaag en is ook bereikbaar via Teams, Microsoft 365 Copilot en MCP.</p></div>
+      <div><h3>Wat is de medallion-architectuur?</h3><p>Een manier om data in drie lagen te verwerken. Brons bevat ruwe data zoals die binnenkomt. Zilver is opgeschoond: dubbelingen en fouten zijn eruit. Goud is klaar voor gebruik in rapporten en voor vragen aan de data agent.</p></div>
+      <div><h3>Hoe houd je de kosten van Microsoft Fabric laag?</h3><p>Door de rekenkracht automatisch te pauzeren buiten kantoortijd en een maandbudget met waarschuwingen in te stellen. Beide worden bij de inrichting meteen geregeld.</p></div>
+      <div><h3>Wat doet een AI-agent bij data engineering?</h3><p>De Bouwer, een AI-agent op basis van Claude Code, haalt data op, schoont die op, controleert de kwaliteit en levert een rapport met bewijs. Hij werkt via GitHub-issues en pull requests, alleen in de testomgeving. Een mens keurt goed voordat iets naar productie gaat.</p></div>
+      <div><h3>Is een AI-gestuurd dataplatform veilig?</h3><p>Het platform staat in een afgeschermd netwerk, er staan geen wachtwoorden in de code en iedereen krijgt alleen toegang die bij zijn rol hoort. De AI werkt eerst in een testomgeving en niets gaat live zonder goedkeuring van een mens.</p></div>
+    </div>
   </div>
 </section>
 
@@ -595,15 +660,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
     kosten: '<circle cx="22" cy="22" r="22" fill="#ff9f0a"/><path d="M26 15 q-8 -4 -10 4 q-1 8 10 7 M13 20 h9 M13 24 h9" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
     eerlijk: '<circle cx="22" cy="22" r="22" fill="#ff375f"/><path d="M22 12 v12 M22 30 v1" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
   };
-  const trust = [
-    ['regie', 'Mens houdt de regie.', 'Niets gaat live zonder goedkeuring van een mens.'],
-    ['test', 'Eerst testen, dan pas echt.', 'De AI werkt alleen in een testomgeving; productie gaat pas na goedkeuring.'],
-    ['bewijs', 'Bewijs, geen beloftes.', 'Elke oplevering bevat cijfers, controles en voorbeelden.'],
-    ['veilig', 'Veilig ingericht.', 'Afgeschermd netwerk, geen wachtwoorden in de code, alleen toegang voor de juiste mensen.'],
-    ['kosten', 'Kosten onder controle.', 'Budgetbewaking, en het platform pauzeert automatisch buiten kantoortijd.'],
-    ['eerlijk', 'Verzint niets.', 'Kan de Verkenner iets niet beantwoorden, dan zegt hij dat eerlijk.']
-  ];
-  document.getElementById('trust').innerHTML = trust.map(([k, t, p]) => `<div class="tr"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[k]}</svg><h3>${t}</h3><p>${p}</p></div>`).join('');
+  document.querySelectorAll('#trust .tr').forEach(el => el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 44 44" aria-hidden="true">${ic[el.dataset.ic] || ''}</svg>`));
 
   /* chat demo */
   const nl = (n, d = 0) => n.toLocaleString('nl-NL', {minimumFractionDigits: d, maximumFractionDigits: d});
