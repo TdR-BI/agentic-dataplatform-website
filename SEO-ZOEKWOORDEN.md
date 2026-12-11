@@ -67,9 +67,12 @@ Sterkst stijgend: power bi mcp (+850% tot +1.100%), data governance frameworks (
 
 - Titel: "Microsoft Fabric inrichten met AI-agents | Agentic Dataplatform"
 - Meta description, canonical-URL, Open Graph-tags
-- Gestructureerde data (JSON-LD): WebPage en FAQPage
-- Zoekwoorden in de koppen van inrichting, bouwen, medallion-architectuur en ontsluiting
-- Nieuwe sectie Veelgestelde vragen, één vraag per zoekwoord
+- Hoofdzoekwoord "Microsoft Fabric inrichten met AI-agents" boven de H1 van de homepage
+- Gestructureerde data (JSON-LD): WebSite, Organization, WebPage en FAQPage op de homepage; Article, FAQPage en BreadcrumbList op de artikelen (inrichten ook HowTo). Let op: Google toont FAQ- en HowTo-rich results sinds 2023 niet meer voor gewone bedrijfssites; de waarde zit in de zichtbare tekst.
+- Zoekwoorden in de koppen van inrichting, bouwen en ontsluiting
+- Compacte sectie Veelgestelde vragen op de homepage (inklapbaar), één vraag per zoekwoord met link naar het artikel
+- Blok "Lees verder" en menu-item "Artikelen" op elke pagina, zodat alle artikelen in één klik bereikbaar zijn
+- Share-afbeelding per pagina (`og:image`), favicon
 - De vertrouwenspunten staan nu direct in de HTML in plaats van via JavaScript
 - `sitemap.xml` en `robots.txt`
 
@@ -79,4 +82,5 @@ Sterkst stijgend: power bi mcp (+850% tot +1.100%), data governance frameworks (
 2. Controleer na 4 tot 8 weken in Search Console op welke zoektermen de site echt verschijnt.
 3. ~~Schrijf per hoofdzoekwoord een eigen, uitgebreide pagina.~~ Gedaan: vijf pagina's (zie README), elk met eigen titel, beschrijving, FAQ en gestructureerde data. Breid ze uit met eigen ervaringen en echte cijfers zodra de demo draait.
 4. Check absolute zoekvolumes in Google Keyword Planner (gratis met een Google Ads-account, zonder advertenties te kopen).
-5. Bij een eigen domein: pas de URL aan in `index.html` (canonical, og:url, JSON-LD), `sitemap.xml` en `robots.txt`.
+5. Bij een eigen domein: pas de URL aan in alle HTML-pagina's (canonical, og:url, og:image, JSON-LD), `sitemap.xml` en `robots.txt`, en voeg een `CNAME`-bestand toe.
+6. Zie `VERBETERPLAN-WEBSITE.md` voor de openstaande punten (P3).

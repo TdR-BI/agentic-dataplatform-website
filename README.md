@@ -1,8 +1,18 @@
 # Agentic Dataplatform – website
 
-Een one-page website die het Agentic Dataplatform uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond.
+Een website die het Agentic Dataplatform uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus vijf artikelpagina's.
 
-De website bestaat uit één bestand, `index.html`, met alle opmaak, illustraties en interactie erin. Er is geen build-stap en er zijn geen afhankelijkheden nodig. Alleen het lettertype Inter wordt geladen via Google Fonts; zonder internet valt de pagina terug op het systeemlettertype.
+Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankelijkheden. Het lettertype Inter staat in de repo zelf (`assets/fonts/`), dus er gaan geen verzoeken naar Google.
+
+| Bestand of map | Wat |
+|---|---|
+| `index.html` | Hoofdpagina, met eigen opmaak en interactie (wizard, chatdemo) erin |
+| `*.html` (vijf) | Artikelpagina's, één per zoekwoord |
+| `assets/basis.css`, `assets/menu.js` | Gedeeld door alle pagina's: lettertype, menu (met mobiel menu en uitklapmenu Artikelen), skiplink |
+| `assets/artikel.css` | Opmaak van de artikelpagina's |
+| `assets/og/` | Share-afbeeldingen (1200×630) per pagina |
+| `assets/favicon.svg`, `assets/apple-touch-icon.png` | Pictogrammen |
+| `VERBETERPLAN-WEBSITE.md` | Verbeterplan met status per punt |
 
 ## Lokaal starten vanuit VS Code
 
@@ -18,19 +28,23 @@ Liever via de terminal:
 npm start
 ```
 
-Je kunt `index.html` ook gewoon dubbelklikken om hem in een browser te openen.
+Je kunt `index.html` ook dubbelklikken; dan werkt alles behalve het lettertype mogelijk niet in elke browser (lokale bestanden). Gebruik bij voorkeur `npm start`.
 
 ## Inhoud
 
 | Sectie | Wat staat erin |
 |---|---|
-| Overzicht | Hero met productbeeld (fundament + brons, zilver, goud) en kerncijfers |
-| Highlights | Carrousel met vijf kaarten |
-| Inrichting | Klikbare wizard van 9 stappen met "Uitrollen", architectuurplaat en tegels over netwerk, toegang, geheimen, kosten en pauzeschema |
-| Bouwen | De drie rolspelers, de vier stappen en de lagen brons, zilver en goud |
+| Overzicht | Hero met productbeeld (fundament + brons, zilver, goud) en doelcijfers |
+| Highlights | Carrousel met vijf kaarten, elk naar een artikel |
+| Inrichting | Klikbare wizard van 9 stappen met "Uitrollen" |
+| Werkwijze | De drie rolspelers en de vier stappen |
 | Ontsluiting | Chatdemo met de Verkenner op New Yorkse taxidata |
 | Vertrouwen | Zes uitgangspunten |
-| Roadmap | Fase 0 t/m 4 en een inklapbaar blok "Voor techneuten" |
+| Roadmap | Fase 0 t/m 4 |
+| Vragen | Vijf inklapbare vragen, één per zoekwoord |
+| Lees verder | Vijf kaarten naar de artikelen |
+
+De details (architectuur, kosten, medallion-lagen, techniek) staan op de artikelpagina's.
 
 ## Extra pagina's (één per zoekwoord)
 
@@ -42,7 +56,7 @@ Je kunt `index.html` ook gewoon dubbelklikken om hem in een browser te openen.
 | `microsoft-fabric-kosten-besparen.html` | Microsoft Fabric kosten besparen |
 | `ai-data-engineering.html` | AI data engineering / dataplatform bouwen met AI-agents |
 
-De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden staat in `SEO-ZOEKWOORDEN.md`. Voeg je een pagina toe, zet hem dan ook in `sitemap.xml`, in het menu en de footer van de andere pagina's en voeg op `index.html` een "Meer over ›"-link toe in de sectie waar het onderwerp past.
+De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden staat in `SEO-ZOEKWOORDEN.md`. Voeg je een pagina toe, zet hem dan ook in `sitemap.xml`, in het uitklapmenu Artikelen en de footer van alle pagina's, in het blok "Lees verder" op `index.html`, en maak een share-afbeelding in `assets/og/`.
 
 ## Let op: voorbeeldinhoud
 
@@ -56,4 +70,4 @@ De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden st
 3. Kies bij *Source* de branch `main` en de map `/ (root)`, en klik op **Save**.
 4. Na een minuut staat de site op `https://<jouw-gebruikersnaam>.github.io/<repo-naam>/`.
 
-Met Azure Static Web Apps of een andere statische host werkt het op dezelfde manier: `index.html` is het enige bestand dat nodig is.
+Met Azure Static Web Apps of een andere statische host werkt het op dezelfde manier: zet de hele map online.
