@@ -35,3 +35,8 @@
   .mh{display:block;font-size:13px;font-weight:600;color:#6e6e73;margin:20px 0 0}
 }
 @media(max-width:380px){.lnav .brand{font-size:15px}}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:#0071e3;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+footer a{display:inline-block;padding:12px 0}
+@media(max-width:600px){footer a{padding:14px 0}}
