@@ -28,7 +28,7 @@ Liever via de terminal:
 npm start
 ```
 
-Je kunt `index.html` ook dubbelklikken; dan werkt alles behalve het lettertype mogelijk niet in elke browser (lokale bestanden). Gebruik bij voorkeur `npm start`.
+Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige browsers ontbreken. Gebruik bij voorkeur `npm start`.
 
 ## Inhoud
 
