@@ -22,6 +22,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/basis.css">
+<script src="assets/menu.js" defer></script>
 <link rel="stylesheet" href="assets/artikel.css">
 <script type="application/ld+json">
 {
@@ -49,8 +51,15 @@
 <nav class="lnav" aria-label="Hoofdmenu">
   <div class="in">
     <a class="brand" href="index.html">Agentic Dataplatform</a>
-    <div class="lk"><a href="index.html#inrichting">Inrichting</a><a href="index.html#bouwen">Werkwijze</a><a href="index.html#vertrouwen">Vertrouwen</a></div>
+    <div class="lk" id="menu">
+      <a href="index.html#inrichting">Inrichting</a><a href="index.html#bouwen">Werkwijze</a><a href="index.html#vertrouwen">Vertrouwen</a>
+      <div class="dd">
+        <button type="button" class="ddb" aria-expanded="false" aria-controls="artikelen">Artikelen</button>
+        <div class="ddp" id="artikelen"><span class="mh">Artikelen</span><a href="microsoft-fabric-inrichten.html">Microsoft Fabric inrichten</a><a href="fabric-data-agent.html">Fabric data agent</a><a href="medallion-architectuur.html" aria-current="page">Medallion-architectuur</a><a href="microsoft-fabric-kosten-besparen.html">Microsoft Fabric kosten besparen</a><a href="ai-data-engineering.html">AI data engineering</a></div>
+      </div>
+    </div>
     <a class="btn" href="index.html#ontsluiting">Probeer de demo</a>
+    <button type="button" class="mbtn" aria-expanded="false" aria-controls="menu"><span class="vh">Menu openen</span><svg class="h" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="x" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
 </nav>
 

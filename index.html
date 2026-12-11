@@ -39,6 +39,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/basis.css">
+<script src="assets/menu.js" defer></script>
 <style>
 :root{color-scheme:light;--lt:#f5f5f7;--lt2:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:#d2d2d7;--blue:#0071e3;--link:#0066cc;--br:#CD7F32;--si:#C0C0C0;--go:#FFD700}
 *{box-sizing:border-box;min-width:0}
@@ -71,14 +73,6 @@ a.more:hover{text-decoration:underline}
 .role a.rl{display:inline-block;margin-top:14px}
 .tile a.more{margin-top:10px}
 :focus-visible{outline:3px solid #2997ff;outline-offset:3px}
-/* local nav */
-.lnav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--lt2) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
-.lnav .in{display:flex;align-items:center;gap:20px;min-height:52px;flex-wrap:wrap}
-.lnav b{font-size:21px;letter-spacing:-.02em;margin-right:auto}
-.lnav .lk{display:flex;gap:22px;font-size:13px}
-.lnav .lk a{color:var(--ink);text-decoration:none;opacity:.8;padding:8px 0}
-.lnav .lk a:hover{opacity:1}
-.lnav .btn{min-height:30px;padding:0 14px;font-size:13px}
 /* hero */
 .hero{padding-bottom:0;text-align:center}
 .hero h1{font-size:clamp(48px,8.4vw,112px);font-weight:800;letter-spacing:-.04em;max-width:12ch;margin:0 auto}
@@ -261,7 +255,6 @@ footer{background:var(--lt);color:var(--mut);font-size:13px;padding:24px max(5vw
 footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
 @media(prefers-reduced-motion:reduce){.float,.dots i{animation:none!important}html{scroll-behavior:auto}.prog i{transition:none}}
 @media(max-width:960px){
-.lnav .lk{display:none}
 .wz{grid-template-columns:minmax(0,1fr)}
 .wl{border-right:0;border-bottom:1px solid #333336;display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}
 .wl li{flex:none}
@@ -315,11 +308,18 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
   </defs>
 </svg>
 
-<nav class="lnav" aria-label="Paginamenu">
+<nav class="lnav" aria-label="Hoofdmenu">
   <div class="in">
-    <b>Agentic Dataplatform</b>
-    <div class="lk"><a href="#inrichting">Inrichting</a><a href="#bouwen">Werkwijze</a><a href="#vertrouwen">Vertrouwen</a></div>
+    <a class="brand" href="index.html">Agentic Dataplatform</a>
+    <div class="lk" id="menu">
+      <a href="#inrichting">Inrichting</a><a href="#bouwen">Werkwijze</a><a href="#vertrouwen">Vertrouwen</a>
+      <div class="dd">
+        <button type="button" class="ddb" aria-expanded="false" aria-controls="artikelen">Artikelen</button>
+        <div class="ddp" id="artikelen"><span class="mh">Artikelen</span><a href="microsoft-fabric-inrichten.html">Microsoft Fabric inrichten</a><a href="fabric-data-agent.html">Fabric data agent</a><a href="medallion-architectuur.html">Medallion-architectuur</a><a href="microsoft-fabric-kosten-besparen.html">Microsoft Fabric kosten besparen</a><a href="ai-data-engineering.html">AI data engineering</a></div>
+      </div>
+    </div>
     <a class="btn" href="#ontsluiting">Probeer de demo</a>
+    <button type="button" class="mbtn" aria-expanded="false" aria-controls="menu"><span class="vh">Menu openen</span><svg class="h" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="x" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
 </nav>
 
