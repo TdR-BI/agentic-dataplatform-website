@@ -362,6 +362,8 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
 .bento .w2.h{grid-column:span 2}
 .brow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}
 .card{min-height:400px}
+.wf small{flex-basis:100%;margin:0}
+.wf .btn{flex:1;justify-content:center}
 }
 </style>
 </head>
@@ -682,7 +684,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
     if (e.target.id === 'wback') showStep(cur - 1, 'wback');
     if (e.target.id === 'wgo') deploy();
   });
-  showStep(4);
+  showStep(0);
 
   /* trust */
   const ic = {
