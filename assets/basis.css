@@ -1,4 +1,24 @@
 @font-face{font-family:Inter;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/inter-latin-var.woff2) format("woff2")}
+/* Gedeelde basis: kleuren, vlakken, knoppen, kaarten en footer */
+:root{color-scheme:light;--lt:#f5f5f7;--lt2:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--line:#d2d2d7;--blue:#0071e3;--link:#0066cc;--br:#CD7F32;--si:#C0C0C0;--go:#FFD700}
+*{box-sizing:border-box;min-width:0}
+img,svg{max-width:100%}
+.in{max-width:1180px;margin:0 auto}
+.dark{background:#000;color:#f5f5f7;--mut:#a1a1a6;--line:#333336;--link:#2997ff;--tile:#1d1d1f}
+.light{background:var(--lt);--tile:var(--lt2)}
+.white{background:var(--lt2);--tile:var(--lt)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:500;text-decoration:none;background:var(--blue);color:#fff;border:0;font-size:17px;cursor:pointer;font-family:inherit}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.out{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px currentColor}
+:focus-visible{outline:3px solid #2997ff;outline-offset:3px}
+footer a{color:var(--mut)}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:40px}
+.rel a{display:block;border-radius:22px;background:var(--tile);padding:24px;text-decoration:none;color:var(--ink);min-height:150px}
+.rel a b{display:block;font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
+.rel a span{color:var(--mut);font-size:15px}
+.rel a:hover b{color:var(--link)}
+footer{background:var(--lt);color:var(--mut);font-size:13px;padding:24px max(5vw,16px)}
+footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
 /* Gedeeld door alle pagina's: menu, skiplink, hulpklassen */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lnav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #d2d2d7;padding:0 max(5vw,16px)}
