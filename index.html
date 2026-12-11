@@ -170,6 +170,8 @@ a.more:hover{text-decoration:underline}
 .card p{color:var(--mut)}
 .card svg{margin-top:auto;width:100%;height:200px}
 .ctrl{display:flex;gap:10px}
+.rprog{height:3px;border-radius:2px;background:var(--line);margin-top:18px;max-width:240px;overflow:hidden}
+.rprog i{display:block;height:100%;background:var(--ink);border-radius:2px;width:20%}
 .ctrl button:disabled{opacity:.35;cursor:default}
 .ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:20px;cursor:pointer}
 /* chapter split */
@@ -443,6 +445,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
       <article class="card"><h3>Van ruw naar goud.</h3><p>Data reist door drie lagen. Pas het goud wordt gebruikt voor antwoorden.</p><a class="more go" href="medallion-architectuur.html">Meer over de medallion-architectuur ›</a>
         <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="30" y="120" width="70" height="50" rx="12" fill="#CD7F32"/><rect x="115" y="90" width="70" height="80" rx="12" fill="#C0C0C0"/><rect x="200" y="50" width="70" height="120" rx="12" fill="#FFD700"/></svg></article>
     </div>
+    <div class="rprog" aria-hidden="true"><i id="rbar"></i></div>
   </div>
 </section>
 
@@ -620,7 +623,12 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
   document.getElementById('prev').addEventListener('click', () => go(-1));
   document.getElementById('next').addEventListener('click', () => go(1));
   const pv = document.getElementById('prev'), nx = document.getElementById('next');
-  const ends = () => { pv.disabled = rail.scrollLeft <= 4; nx.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4; };
+  const rbar = document.getElementById('rbar');
+  const ends = () => {
+    pv.disabled = rail.scrollLeft <= 4; nx.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+    const f = Math.min(1, rail.clientWidth / rail.scrollWidth), m = rail.scrollWidth - rail.clientWidth;
+    rbar.style.width = (f * 100) + '%'; rbar.style.transform = `translateX(${m > 0 ? rail.scrollLeft / m * (1 / f - 1) * 100 : 0}%)`;
+  };
   rail.addEventListener('scroll', ends, {passive: true}); addEventListener('resize', ends); ends();
   rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
 
