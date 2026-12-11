@@ -28,6 +28,7 @@
       {"@type": "Question", "name": "Welke AI gebruikt de Bouwer?", "acceptedAnswer": {"@type": "Answer", "text": "De Bouwer is Claude Code, een AI-agent die code kan schrijven en uitvoeren. Hij krijgt zijn opdrachten via GitHub-issues en levert zijn werk op via pull requests."}},
       {"@type": "Question", "name": "Kan ik zien wat de AI-agent heeft gedaan?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Elke oplevering is een pull request met een rapport: welke cijfers eruit kwamen, welke controles zijn gedaan en voorbeelden van de data. Alles is terug te lezen."}},
       {"@type": "Question", "name": "Kan de AI-agent zelf iets in productie zetten?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. De Bouwer werkt alleen in de testomgeving. Pas als een mens de oplevering heeft goedgekeurd, gaat het naar productie."}},
+      {"@type": "Question", "name": "Is een AI-gestuurd dataplatform veilig?", "acceptedAnswer": {"@type": "Answer", "text": "Het platform staat in een afgeschermd netwerk, er staan geen wachtwoorden in de code en iedereen krijgt alleen toegang die bij zijn rol hoort. De AI werkt eerst in een testomgeving en niets gaat live zonder goedkeuring van een mens."}},
       {"@type": "Question", "name": "Vervangt dit data engineers?", "acceptedAnswer": {"@type": "Answer", "text": "Het platform is ontworpen met de mens aan het roer. Mensen bepalen welke data nodig is, beoordelen het werk van de AI en keuren goed. Het repetitieve bouwwerk verschuift naar de AI-agent."}}
     ]},
     {"@type": "BreadcrumbList", "itemListElement": [
@@ -43,8 +44,8 @@
 <nav class="lnav" aria-label="Hoofdmenu">
   <div class="in">
     <a class="brand" href="index.html">Agentic Dataplatform</a>
-    <div class="lk"><a href="microsoft-fabric-inrichten.html">Fabric inrichten</a><a href="fabric-data-agent.html">Data agent</a><a href="medallion-architectuur.html">Medallion</a><a href="microsoft-fabric-kosten-besparen.html">Kosten</a><a href="ai-data-engineering.html" aria-current="page">AI-engineering</a></div>
-    <a class="btn" href="index.html#ontsluiting">Bekijk demo</a>
+    <div class="lk"><a href="index.html#inrichting">Inrichting</a><a href="index.html#bouwen">Werkwijze</a><a href="index.html#vertrouwen">Vertrouwen</a></div>
+    <a class="btn" href="index.html#ontsluiting">Probeer de demo</a>
   </div>
 </nav>
 
@@ -140,6 +141,7 @@ Vragen:
       <div><h3>Welke AI gebruikt de Bouwer?</h3><p>De Bouwer is Claude Code, een AI-agent die code kan schrijven en uitvoeren. Hij krijgt zijn opdrachten via GitHub-issues en levert zijn werk op via pull requests.</p></div>
       <div><h3>Kan ik zien wat de AI-agent heeft gedaan?</h3><p>Ja. Elke oplevering is een pull request met een rapport: welke cijfers eruit kwamen, welke controles zijn gedaan en voorbeelden van de data. Alles is terug te lezen.</p></div>
       <div><h3>Kan de AI-agent zelf iets in productie zetten?</h3><p>Nee. De Bouwer werkt alleen in de testomgeving. Pas als een mens de oplevering heeft goedgekeurd, gaat het naar productie.</p></div>
+      <div><h3>Is een AI-gestuurd dataplatform veilig?</h3><p>Het platform staat in een afgeschermd netwerk, er staan geen wachtwoorden in de code en iedereen krijgt alleen toegang die bij zijn rol hoort. De AI werkt eerst in een testomgeving en niets gaat live zonder goedkeuring van een mens.</p></div>
       <div><h3>Vervangt dit data engineers?</h3><p>Het platform is ontworpen met de mens aan het roer. Mensen bepalen welke data nodig is, beoordelen het werk van de AI en keuren goed. Het repetitieve bouwwerk verschuift naar de AI-agent.</p></div>
     </div>
     <div class="rel">

@@ -54,8 +54,8 @@
 <nav class="lnav" aria-label="Hoofdmenu">
   <div class="in">
     <a class="brand" href="index.html">Agentic Dataplatform</a>
-    <div class="lk"><a href="microsoft-fabric-inrichten.html" aria-current="page">Fabric inrichten</a><a href="fabric-data-agent.html">Data agent</a><a href="medallion-architectuur.html">Medallion</a><a href="microsoft-fabric-kosten-besparen.html">Kosten</a><a href="ai-data-engineering.html">AI-engineering</a></div>
-    <a class="btn" href="index.html#ontsluiting">Bekijk demo</a>
+    <div class="lk"><a href="index.html#inrichting">Inrichting</a><a href="index.html#bouwen">Werkwijze</a><a href="index.html#vertrouwen">Vertrouwen</a></div>
+    <a class="btn" href="index.html#ontsluiting">Probeer de demo</a>
   </div>
 </nav>
 
@@ -83,6 +83,7 @@
         <li><a href="#resultaat">Wat er daarna klaarstaat</a></li>
         <li><a href="#fouten">Veelgemaakte fouten</a></li>
         <li><a href="#daarna">En dan?</a></li>
+        <li><a href="#techniek">Voor techneuten</a></li>
       </ol>
     </aside>
     <article class="prose">
@@ -147,6 +148,17 @@
 
       <h2 id="daarna">En dan?</h2>
       <p>Na het uitrollen schrijf je in een kort datacontract welke gegevens je nodig hebt en welke vragen je wilt kunnen stellen. De Bouwer gaat daarmee aan de slag in de testomgeving. Hoe dat werkt, lees je in <a href="ai-data-engineering.html">een dataplatform bouwen met AI-agents</a>. Daarna beantwoordt de <a href="fabric-data-agent.html">Fabric data agent</a> je vragen in gewone taal.</p>
+
+      <h2 id="techniek">Voor techneuten</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Onderdeel</th><th>Techniek</th></tr></thead>
+        <tbody>
+          <tr><td>Platform</td><td>Microsoft Azure en Microsoft Fabric</td></tr>
+          <tr><td>Inrichting</td><td>Webwizard die de infrastructuur uitrolt met Terraform</td></tr>
+          <tr><td>De Bouwer</td><td>Claude Code, aangestuurd via GitHub-issues en pull requests; logt in via OIDC, zonder opgeslagen geheimen</td></tr>
+          <tr><td>De Verkenner</td><td>Fabric data agent op de goudlaag, ook bereikbaar via Teams, Microsoft 365 Copilot en MCP</td></tr>
+        </tbody>
+      </table></div>
     </article>
   </div>
 </main>
