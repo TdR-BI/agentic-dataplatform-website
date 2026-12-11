@@ -21,12 +21,19 @@ const types = {
 };
 
 http.createServer((req, res) => {
-  let urlPath = decodeURIComponent(req.url.split('?')[0]);
+  let urlPath;
+  try { urlPath = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400); return res.end('Ongeldig adres'); }
   if (urlPath.endsWith('/')) urlPath += 'index.html';
   const file = path.normalize(path.join(root, urlPath));
-  if (!file.startsWith(root)) { res.writeHead(403); return res.end('Geen toegang'); }
+  if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403); return res.end('Geen toegang'); }
   fs.readFile(file, (err, data) => {
-    if (err) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Niet gevonden'); }
+    if (err) {
+      // Net als GitHub Pages: toon 404.html als die er is.
+      return fs.readFile(path.join(root, '404.html'), (e2, page) => {
+        res.writeHead(404, { 'Content-Type': e2 ? 'text/plain; charset=utf-8' : types['.html'] });
+        res.end(e2 ? 'Niet gevonden' : page);
+      });
+    }
     res.writeHead(200, { 'Content-Type': types[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(data);
   });
