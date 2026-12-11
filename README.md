@@ -42,7 +42,7 @@ Je kunt `index.html` ook gewoon dubbelklikken om hem in een browser te openen.
 | `microsoft-fabric-kosten-besparen.html` | Microsoft Fabric kosten besparen |
 | `ai-data-engineering.html` | AI data engineering / dataplatform bouwen met AI-agents |
 
-De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden staat in `SEO-ZOEKWOORDEN.md`. Voeg je een pagina toe, zet hem dan ook in `sitemap.xml`, in het menu en de footer van de andere pagina's en in het blok "Lees verder" op `index.html`.
+De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden staat in `SEO-ZOEKWOORDEN.md`. Voeg je een pagina toe, zet hem dan ook in `sitemap.xml`, in het menu en de footer van de andere pagina's en voeg op `index.html` een "Meer over ›"-link toe in de sectie waar het onderwerp past.
 
 ## Let op: voorbeeldinhoud
 

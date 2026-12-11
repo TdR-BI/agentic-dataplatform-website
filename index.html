@@ -78,6 +78,12 @@ img,svg{max-width:100%}
 .btn.out{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px currentColor}
 a.more{color:var(--link);text-decoration:none;font-weight:500}
 a.more:hover{text-decoration:underline}
+.links{display:flex;gap:10px 28px;flex-wrap:wrap;margin:18px 0 0;font-size:clamp(17px,1.6vw,19px)}
+.card a.go{margin-top:2px}
+.card a.go::after{content:"";position:absolute;inset:0;border-radius:28px}
+.card:hover a.go{text-decoration:underline}
+.role a.rl{display:inline-block;margin-top:14px}
+.tile a.more{margin-top:10px}
 :focus-visible{outline:3px solid #2997ff;outline-offset:3px}
 /* local nav */
 .lnav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--lt2) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
@@ -241,11 +247,6 @@ a.more:hover{text-decoration:underline}
 .tr p{color:var(--mut);margin:0}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:48px}
 .faq h3{font-size:22px;margin-bottom:10px}
-.more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:40px}
-.more-grid a{display:block;border-radius:22px;background:var(--lt2);padding:24px;text-decoration:none;color:var(--ink);min-height:160px}
-.more-grid b{display:block;font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
-.more-grid span{color:var(--mut);font-size:15px}
-.more-grid a:hover b{color:var(--link)}
 footer a{color:var(--mut)}
 .faq p{color:var(--mut);margin:0}
 .lh{font-size:clamp(22px,2.4vw,30px);margin:56px 0 0}
@@ -357,15 +358,15 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
       <div class="ctrl"><button type="button" id="prev" aria-label="Vorige">‹</button><button type="button" id="next" aria-label="Volgende">›</button></div>
     </div>
     <div class="rail" id="rail" tabindex="0" aria-label="Highlights">
-      <article class="card"><h3>Infra in negen klikken.</h3><p>Een wizard in de browser zet het hele platform klaar in Azure en Fabric. Invullen, op Uitrollen drukken, klaar.</p>
+      <article class="card"><h3>Infra in negen klikken.</h3><p>Een wizard in de browser zet het hele platform klaar in Azure en Fabric. Invullen, op Uitrollen drukken, klaar.</p><a class="more go" href="microsoft-fabric-inrichten.html">Meer over Fabric inrichten ›</a>
         <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="40" y="30" width="220" height="150" rx="14" fill="#1d1d1f"/><rect x="40" y="30" width="220" height="24" rx="12" fill="#2c2c2e"/><circle cx="56" cy="42" r="4" fill="#ff5f57"/><circle cx="70" cy="42" r="4" fill="#febc2e"/><circle cx="84" cy="42" r="4" fill="#28c840"/><g fill="#30d158"><circle cx="66" cy="76" r="7"/><circle cx="66" cy="100" r="7"/><circle cx="66" cy="124" r="7"/></g><circle cx="66" cy="148" r="7" fill="#0071e3"/><g fill="#3a3a3c"><rect x="84" y="72" width="80" height="8" rx="4"/><rect x="84" y="96" width="100" height="8" rx="4"/><rect x="84" y="120" width="70" height="8" rx="4"/><rect x="84" y="144" width="90" height="8" rx="4"/></g><rect x="190" y="150" width="56" height="20" rx="10" fill="#0071e3"/></svg></article>
-      <article class="card"><h3>AI bouwt. Jij keurt.</h3><p>De Bouwer haalt data op, maakt hem schoon en levert op met bewijs. Niets gaat live zonder jouw akkoord.</p>
+      <article class="card"><h3>AI bouwt. Jij keurt.</h3><p>De Bouwer haalt data op, maakt hem schoon en levert op met bewijs. Niets gaat live zonder jouw akkoord.</p><a class="more go" href="ai-data-engineering.html">Meer over AI data engineering ›</a>
         <svg viewBox="-150 -60 300 200" aria-hidden="true"><use href="#robot"/><path d="M-32 -12 q32 -30 64 0 z" fill="#F7C600"/><rect x="-36" y="-14" width="72" height="7" rx="3" fill="#d9a900"/><circle cx="90" cy="20" r="30" fill="#30d158"/><path d="M76 20 l10 10 20 -22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg></article>
-      <article class="card"><h3>Vraag het gewoon.</h3><p>De Verkenner antwoordt in Nederlands of Engels, ook in Teams en Copilot.</p>
+      <article class="card"><h3>Vraag het gewoon.</h3><p>De Verkenner antwoordt in Nederlands of Engels, ook in Teams en Copilot.</p><a class="more go" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a>
         <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="120" y="30" width="160" height="40" rx="20" fill="#0071e3"/><rect x="140" y="46" width="110" height="8" rx="4" fill="#fff" opacity=".85"/><rect x="20" y="86" width="200" height="90" rx="20" fill="#3a3a3c"/><g fill="#636366"><rect x="40" y="104" width="60" height="8" rx="4"/></g><rect x="40" y="124" width="150" height="10" rx="5" fill="#FFD700"/><rect x="40" y="140" width="110" height="10" rx="5" fill="#8e8e93"/><rect x="40" y="156" width="80" height="10" rx="5" fill="#8e8e93"/></svg></article>
-      <article class="card"><h3>Slaapt buiten kantoortijd.</h3><p>Budgetbewaking en automatisch pauzeren houden de kosten laag.</p>
+      <article class="card"><h3>Slaapt buiten kantoortijd.</h3><p>Budgetbewaking en automatisch pauzeren houden de kosten laag.</p><a class="more go" href="microsoft-fabric-kosten-besparen.html">Zo bespaar je op Fabric ›</a>
         <svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="74" fill="none" stroke="#3a3a3c" stroke-width="22"/><path d="M150 26 A74 74 0 0 1 214 137" fill="none" stroke="#30d158" stroke-width="22"/><path d="M128 84 a26 26 0 1 0 34 34 a22 22 0 0 1 -34 -34z" fill="#FFD700"/></svg></article>
-      <article class="card"><h3>Van ruw naar goud.</h3><p>Data reist door drie lagen. Pas het goud wordt gebruikt voor antwoorden.</p>
+      <article class="card"><h3>Van ruw naar goud.</h3><p>Data reist door drie lagen. Pas het goud wordt gebruikt voor antwoorden.</p><a class="more go" href="medallion-architectuur.html">Meer over de medallion-architectuur ›</a>
         <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="30" y="120" width="70" height="50" rx="12" fill="#CD7F32"/><rect x="115" y="90" width="70" height="80" rx="12" fill="#C0C0C0"/><rect x="200" y="50" width="70" height="120" rx="12" fill="#FFD700"/></svg></article>
     </div>
   </div>
@@ -387,6 +388,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
     <p class="eyebrow">Microsoft Fabric inrichten</p>
     <h2 class="hd">Het fundament.<br>Negen stappen. Eén klik.</h2>
     <p class="sub">Een eenvoudige wizard in de browser richt Microsoft Fabric en Azure voor je in. Eén keer, door een mens. Klik maar door.</p>
+    <p class="links"><a class="more" href="microsoft-fabric-inrichten.html">Meer over Microsoft Fabric inrichten ›</a></p>
     <div class="win">
       <div class="bar"><i></i><i></i><i></i><span>Inrichtingswizard</span></div>
       <div class="wz">
@@ -403,6 +405,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
     <p class="eyebrow">Na het uitrollen</p>
     <h2 class="hd" id="archt">Alles staat klaar.<br>Netjes afgeschermd.</h2>
     <p class="sub">Dit zet de wizard voor je neer. De Bouwer werkt alleen in de testomgeving; productie komt pas na goedkeuring van een mens.</p>
+    <p class="links"><a class="more" href="ai-data-engineering.html#grenzen">Wat de AI wel en niet mag ›</a></p>
     <div class="arch">
       <div class="node">
         <svg viewBox="-60 -50 120 160" aria-hidden="true"><use href="#robot"/><path d="M-32 -12 q32 -30 64 0 z" fill="#F7C600"/></svg>
@@ -439,6 +442,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
       <div class="tile w4">
         <h3>Slaapt als jij slaapt.</h3>
         <p>Zo bespaar je op Microsoft Fabric: buiten kantoortijd pauzeert de rekenkracht automatisch. Budgetbewaking waarschuwt voordat er iets misgaat.</p>
+        <a class="more" href="microsoft-fabric-kosten-besparen.html">Zo bespaar je op Microsoft Fabric ›</a>
         <div class="day"><div class="dbar" id="dbar"></div><div class="dax"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
         <div class="dkey"><span class="on">Aan</span><span>Gepauzeerd</span><span>Voorbeeldschema: werkdagen 07:00–19:00</span></div></div>
       </div>
@@ -466,11 +470,11 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
       </article>
       <article class="role">
         <svg viewBox="-80 -50 160 160" aria-hidden="true"><use href="#robot"/><path d="M-32 -12 q32 -30 64 0 z" fill="#F7C600"/><rect x="-36" y="-14" width="72" height="7" rx="3" fill="#d9a900"/><path d="M26 50 l26 16" stroke="#a7b0c0" stroke-width="8" stroke-linecap="round"/><path d="M52 66 l16 -20 M62 40 a8 8 0 1 0 12 10" stroke="#6e6e73" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
-        <h3>De Bouwer</h3><div class="who">Data Engineering Agent (Claude)</div><p>Haalt de data op, maakt hem schoon, controleert de kwaliteit en levert alles op mét bewijs.</p>
+        <h3>De Bouwer</h3><div class="who">Data Engineering Agent (Claude)</div><p>Haalt de data op, maakt hem schoon, controleert de kwaliteit en levert alles op mét bewijs.</p><a class="more rl" href="ai-data-engineering.html">Meer over AI data engineering ›</a>
       </article>
       <article class="role">
         <svg viewBox="-80 -50 160 160" aria-hidden="true"><use href="#robot"/><circle cx="-50" cy="40" r="16" fill="none" stroke="#e0b400" stroke-width="6"/><path d="M-38 52 l12 10" stroke="#e0b400" stroke-width="7" stroke-linecap="round"/><rect x="30" y="-46" width="48" height="30" rx="12" fill="#0071e3"/><circle cx="44" cy="-31" r="3" fill="#fff"/><circle cx="54" cy="-31" r="3" fill="#fff"/><circle cx="64" cy="-31" r="3" fill="#fff"/></svg>
-        <h3>De Verkenner</h3><div class="who">Data Exploration Agent in Microsoft Fabric</div><p>Beantwoordt je vragen in gewoon Nederlands of Engels, ook via Teams en Copilot.</p>
+        <h3>De Verkenner</h3><div class="who">Data Exploration Agent in Microsoft Fabric</div><p>Beantwoordt je vragen in gewoon Nederlands of Engels, ook via Teams en Copilot.</p><a class="more rl" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a>
       </article>
     </div>
   </div>
@@ -482,6 +486,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
       <div class="step"><div class="n">Stap 4</div><h3>Vragen stellen</h3><p>Stel je vraag in gewone taal en krijg direct antwoord, met een tabelletje erbij.</p></div>
     </div>
     <h3 class="lh">Medallion-architectuur: van brons via zilver naar goud.</h3>
+    <p class="links"><a class="more" href="medallion-architectuur.html">Lees hoe de medallion-architectuur werkt ›</a></p>
     <div class="layers">
       <div class="layer l1"><h3>Brons</h3><p>Ruwe data, precies zoals het binnenkomt.</p><div class="eg">Alle taxiritten, ook de dubbele en foute.</div></div>
       <div class="layer l2"><h3>Zilver</h3><p>Opgeschoond: dubbelingen eruit, fouten verwijderd.</p><div class="eg">Ritten met een negatieve prijs zijn eruit.</div></div>
@@ -495,6 +500,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
     <p class="eyebrow">Ontsluiting met de Fabric data agent</p>
     <h2 class="hd">Miljoenen taxiritten.<br>Eén vraag.</h2>
     <p class="sub">Gedemonstreerd met openbare gegevens van New Yorkse taxiritten. Zonder dat een mens één regel code schrijft. Kies een vraag.</p>
+    <p class="links"><a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a></p>
     <div class="dgrid">
       <div>
         <div class="qs" id="qs"></div>
@@ -526,25 +532,12 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
   <div class="in">
     <h2 class="hd" id="faqt">Veelgestelde<br>vragen.</h2>
     <div class="faq">
-      <div><h3>Hoe richt je Microsoft Fabric in?</h3><p>Met een wizard in de browser: negen stappen invullen en op Uitrollen klikken. De wizard zet het platform klaar in Microsoft Azure en Fabric, met een afgeschermd netwerk, toegang per rol, een test- en een productieomgeving en budgetbewaking. Dat kost ongeveer een uur mensenwerk.</p></div>
-      <div><h3>Wat is een Fabric data agent?</h3><p>Een AI-assistent in Microsoft Fabric die vragen in gewone taal beantwoordt op basis van je data. In dit platform heet hij de Verkenner. Hij werkt op de goudlaag en is ook bereikbaar via Teams, Microsoft 365 Copilot en MCP.</p></div>
-      <div><h3>Wat is de medallion-architectuur?</h3><p>Een manier om data in drie lagen te verwerken. Brons bevat ruwe data zoals die binnenkomt. Zilver is opgeschoond: dubbelingen en fouten zijn eruit. Goud is klaar voor gebruik in rapporten en voor vragen aan de data agent.</p></div>
-      <div><h3>Hoe houd je de kosten van Microsoft Fabric laag?</h3><p>Door de rekenkracht automatisch te pauzeren buiten kantoortijd en een maandbudget met waarschuwingen in te stellen. Beide worden bij de inrichting meteen geregeld.</p></div>
-      <div><h3>Wat doet een AI-agent bij data engineering?</h3><p>De Bouwer, een AI-agent op basis van Claude Code, haalt data op, schoont die op, controleert de kwaliteit en levert een rapport met bewijs. Hij werkt via GitHub-issues en pull requests, alleen in de testomgeving. Een mens keurt goed voordat iets naar productie gaat.</p></div>
-      <div><h3>Is een AI-gestuurd dataplatform veilig?</h3><p>Het platform staat in een afgeschermd netwerk, er staan geen wachtwoorden in de code en iedereen krijgt alleen toegang die bij zijn rol hoort. De AI werkt eerst in een testomgeving en niets gaat live zonder goedkeuring van een mens.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band light" id="verdieping" aria-labelledby="vt">
-  <div class="in">
-    <h2 class="hd" id="vt">Lees verder.</h2>
-    <div class="more-grid">
-      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>In één middag, met een wizard van negen stappen.</span></a>
-      <a href="fabric-data-agent.html"><b>Fabric data agent</b><span>Vragen stellen aan je data, ook in Teams en Copilot.</span></a>
-      <a href="medallion-architectuur.html"><b>Medallion-architectuur</b><span>Brons, zilver en goud in gewone taal uitgelegd.</span></a>
-      <a href="microsoft-fabric-kosten-besparen.html"><b>Microsoft Fabric kosten besparen</b><span>Pauzeren buiten kantoortijd, budget en de juiste grootte.</span></a>
-      <a href="ai-data-engineering.html"><b>AI data engineering</b><span>Een dataplatform bouwen met AI-agents.</span></a>
+      <div><h3>Hoe richt je Microsoft Fabric in?</h3><p>Met een wizard in de browser: negen stappen invullen en op Uitrollen klikken. De wizard zet het platform klaar in Microsoft Azure en Fabric, met een afgeschermd netwerk, toegang per rol, een test- en een productieomgeving en budgetbewaking. Dat kost ongeveer een uur mensenwerk. <a class="more" href="microsoft-fabric-inrichten.html">Lees meer ›</a></p></div>
+      <div><h3>Wat is een Fabric data agent?</h3><p>Een AI-assistent in Microsoft Fabric die vragen in gewone taal beantwoordt op basis van je data. In dit platform heet hij de Verkenner. Hij werkt op de goudlaag en is ook bereikbaar via Teams, Microsoft 365 Copilot en MCP. <a class="more" href="fabric-data-agent.html">Lees meer ›</a></p></div>
+      <div><h3>Wat is de medallion-architectuur?</h3><p>Een manier om data in drie lagen te verwerken. Brons bevat ruwe data zoals die binnenkomt. Zilver is opgeschoond: dubbelingen en fouten zijn eruit. Goud is klaar voor gebruik in rapporten en voor vragen aan de data agent. <a class="more" href="medallion-architectuur.html">Lees meer ›</a></p></div>
+      <div><h3>Hoe houd je de kosten van Microsoft Fabric laag?</h3><p>Door de rekenkracht automatisch te pauzeren buiten kantoortijd en een maandbudget met waarschuwingen in te stellen. Beide worden bij de inrichting meteen geregeld. <a class="more" href="microsoft-fabric-kosten-besparen.html">Lees meer ›</a></p></div>
+      <div><h3>Wat doet een AI-agent bij data engineering?</h3><p>De Bouwer, een AI-agent op basis van Claude Code, haalt data op, schoont die op, controleert de kwaliteit en levert een rapport met bewijs. Hij werkt via GitHub-issues en pull requests, alleen in de testomgeving. Een mens keurt goed voordat iets naar productie gaat. <a class="more" href="ai-data-engineering.html">Lees meer ›</a></p></div>
+      <div><h3>Is een AI-gestuurd dataplatform veilig?</h3><p>Het platform staat in een afgeschermd netwerk, er staan geen wachtwoorden in de code en iedereen krijgt alleen toegang die bij zijn rol hoort. De AI werkt eerst in een testomgeving en niets gaat live zonder goedkeuring van een mens. <a class="more" href="ai-data-engineering.html#grenzen">Lees meer ›</a></p></div>
     </div>
   </div>
 </section>
