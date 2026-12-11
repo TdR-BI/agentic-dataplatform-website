@@ -2,7 +2,7 @@
 
 Technische review van de repo `TdR-BI/agentic-dataplatform-website` (commit `97cdb3f`, 11 december 2026), inclusief een test in Chrome op desktop (1440px) en mobiel (390px).
 
-Status per punt staat in de tabel. P1 en P2 zijn uitgevoerd; P3 en "Later" staan nog open.
+Status per punt staat in de tabel. P1, P2 en het deel van P3 dat zonder extra input kan, zijn uitgevoerd. Wat nog open staat, vraagt een besluit, een account of eigen materiaal van de eigenaar.
 
 ## Prioriteitenoverzicht
 
@@ -19,10 +19,10 @@ Status per punt staat in de tabel. P1 en P2 zijn uitgevoerd; P3 en "Later" staan
 | 9 | Wizard: start bij stap 1, knopvolgorde mobiel | P2 | Gedaan |
 | 10 | Geloofwaardigheid van claims en cijfers | P2 | Deels: cijfers staan als doel; bewijs (video, voorbeeldrapport) en echte demo-uitkomsten volgen zodra de demo draait |
 | 11 | Google Fonts zelf hosten | P2 | Gedaan |
-| 12 | Artikelen verdiepen met echte beelden en cijfers | P3 | Open |
-| 13 | Gedeelde CSS en opruimen dode code | P3 | Deels: menu, skiplink en lettertype staan in `assets/basis.css`; ongebruikte CSS in `index.html` staat er nog |
-| 14 | 404-pagina, eigen domein, analytics, Search Console | P3 | Open |
-| 15 | Kleinere punten (carrousel, server.js, docs) | P3 | Deels: docs bijgewerkt, `server.js` kent nu `.woff2` |
+| 12 | Artikelen verdiepen met echte beelden en cijfers | P3 | Deels: prijstabel Fabric-capaciteiten (West-Europa, met bron en datum) en rekenvoorbeeld op de kostenpagina. Open: echte schermafbeeldingen, eigen praktijkervaring, Engelstalige versies |
+| 13 | Gedeelde CSS en opruimen dode code | P3 | Gedaan: gedeelde basis in `assets/basis.css`, ongebruikte CSS weg, hero-stapel als vaste SVG |
+| 14 | 404-pagina, eigen domein, analytics, Search Console | P3 | Deels: `404.html` gedaan. Open: eigen domein, analytics en Search Console (vragen een keuze of account) |
+| 15 | Kleinere punten (carrousel, server.js, docs) | P3 | Gedaan: voortgangsbalk onder de carrousel, strengere padcontrole en 404 in `server.js`, docs bijgewerkt |
 
 ## P1
 
@@ -41,12 +41,11 @@ Status per punt staat in de tabel. P1 en P2 zijn uitgevoerd; P3 en "Later" staan
 10. **Claims.** Tijdscijfers op de homepage en de artikelen als doel benoemd, het kostencijfer als voorbeeld.
 11. **Lettertype.** Inter (variabel, latin) zelf gehost in `assets/fonts/`, met preload; geen verzoeken meer naar Google.
 
-## P3 (nog te doen, eerst bevestigen)
+## P3 (nog open)
 
-12. Artikelen verdiepen: echte schermafbeeldingen, prijstabel Fabric-capaciteiten met datum en bron, eigen praktijkervaring, eventueel Engelstalige versies met `hreflang`.
-13. Rest van de gedeelde CSS naar `assets/basis.css`; hero-stapel als statische SVG.
-14. `404.html`, eigen domein (+ `CNAME`, alle URL's aanpassen), cookieloze analytics, Search Console en Bing Webmaster Tools.
-15. Carrousel-voortgangsindicator, padcontrole in `server.js` (`root + path.sep`), `lastmod` per pagina.
+12. Echte schermafbeeldingen (Fabric-werkruimtes, wizard, data agent in Teams) als WebP met `alt`, `width`/`height` en `loading="lazy"`; per artikel een stuk eigen praktijkervaring; eventueel Engelstalige versies met `hreflang`. De prijstabel moet je periodiek bijwerken (bron: Azure Retail Prices API).
+14. Eigen domein (+ `CNAME`, alle URL's aanpassen), cookieloze analytics (bijvoorbeeld GoatCounter of Plausible), Search Console en Bing Webmaster Tools.
+15. `lastmod` in `sitemap.xml` per pagina bijwerken wanneer die pagina verandert.
 
 ## Later (bewust niet in deze ronde)
 

@@ -12,6 +12,7 @@ Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankel
 | `assets/artikel.css` | Opmaak van de artikelpagina's |
 | `assets/og/` | Share-afbeeldingen (1200×630) per pagina |
 | `assets/favicon.svg`, `assets/apple-touch-icon.png` | Pictogrammen |
+| `404.html` | Foutpagina; GitHub Pages en `server.js` tonen hem bij elk onbekend adres |
 | `VERBETERPLAN-WEBSITE.md` | Verbeterplan met status per punt |
 
 ## Lokaal starten vanuit VS Code
@@ -56,7 +57,7 @@ De details (architectuur, kosten, medallion-lagen, techniek) staan op de artikel
 | `microsoft-fabric-kosten-besparen.html` | Microsoft Fabric kosten besparen |
 | `ai-data-engineering.html` | AI data engineering / dataplatform bouwen met AI-agents |
 
-De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden staat in `SEO-ZOEKWOORDEN.md`. Voeg je een pagina toe, zet hem dan ook in `sitemap.xml`, in het uitklapmenu Artikelen en de footer van alle pagina's, in het blok "Lees verder" op `index.html`, en maak een share-afbeelding in `assets/og/`.
+De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden staat in `SEO-ZOEKWOORDEN.md`. Pas je een pagina aan, zet dan de datum bij die pagina in `sitemap.xml` (`lastmod`) op de dag van de wijziging. De prijzen op de kostenpagina zijn een momentopname; werk ze af en toe bij. Voeg je een pagina toe, zet hem dan ook in `sitemap.xml`, in het uitklapmenu Artikelen en de footer van alle pagina's, in het blok "Lees verder" op `index.html`, en maak een share-afbeelding in `assets/og/`.
 
 ## Let op: voorbeeldinhoud
 

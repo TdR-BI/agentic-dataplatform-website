@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-  // GitHub Pages toont deze pagina op elk ontbrekend adres; zet de basis zodat links en opmaak altijd kloppen.
-  { const p = '/agentic-dataplatform-website/'; document.write('<base href="' + (location.pathname.startsWith(p) ? p : '/') + '">'); }
+  // GitHub Pages toont deze pagina op elk ontbrekend adres, ook in submappen.
+  // Zet eerst de basis en laad pas daarna opmaak en scripts, zodat alle paden kloppen.
+  { const p = '/agentic-dataplatform-website/', b = location.pathname.startsWith(p) ? p : '/';
+    document.write('<base href="' + b + '">' +
+      '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">' +
+      '<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">' +
+      '<link rel="stylesheet" href="assets/basis.css">' +
+      '<link rel="stylesheet" href="assets/artikel.css">' +
+      '<script src="assets/menu.js" defer><\/script>'); }
 </script>
 <title>Pagina niet gevonden | Agentic Dataplatform</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/basis.css">
-<script src="assets/menu.js" defer></script>
-<link rel="stylesheet" href="assets/artikel.css">
+
 </head>
 <body>
 
