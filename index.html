@@ -235,6 +235,11 @@ a.more:hover{text-decoration:underline}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:48px}
 .faq h3{font-size:22px;margin-bottom:10px}
 footer a{color:var(--mut)}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:40px}
+.rel a{display:block;border-radius:22px;background:var(--lt2);padding:24px;text-decoration:none;color:var(--ink);min-height:150px}
+.rel a b{display:block;font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
+.rel a span{color:var(--mut);font-size:15px}
+.rel a:hover b{color:var(--link)}
 .faq p{color:var(--mut);margin:0}
 .lh{font-size:clamp(22px,2.4vw,30px);margin:56px 0 0}
 /* roadmap */
@@ -455,11 +460,25 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
   </div>
 </section>
 
+<section class="band light" id="artikelen" aria-labelledby="lv">
+  <div class="in">
+    <h2 class="hd" id="lv">Lees verder.</h2>
+    <p class="sub">Vijf onderwerpen, elk op een eigen pagina uitgelegd.</p>
+    <div class="rel">
+      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>In één middag, met een wizard van negen stappen.</span></a>
+      <a href="fabric-data-agent.html"><b>Fabric data agent</b><span>Vragen stellen aan je data, ook in Teams en Copilot.</span></a>
+      <a href="medallion-architectuur.html"><b>Medallion-architectuur</b><span>Brons, zilver en goud in gewone taal uitgelegd.</span></a>
+      <a href="microsoft-fabric-kosten-besparen.html"><b>Microsoft Fabric kosten besparen</b><span>Pauzeren, budget en de juiste grootte.</span></a>
+      <a href="ai-data-engineering.html"><b>AI data engineering</b><span>Een dataplatform bouwen met AI-agents.</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="band dark">
   <div class="in c">
     <h2 class="hd">Wat wil jij <span class="grad">weten?</span></h2>
     <p class="sub">Zet het fundament neer, schrijf je eerste wens op en stel je vraag. Vanmiddag nog.</p>
-    <div class="btns"><a class="btn" href="#inrichting">Start met de inrichting</a><a class="btn out" href="#ontsluiting">Probeer de demo</a></div>
+    <div class="btns"><a class="btn" href="microsoft-fabric-inrichten.html">Lees hoe je Fabric inricht</a><a class="btn out" href="#ontsluiting">Probeer de demo</a></div>
   </div>
 </section>
 
