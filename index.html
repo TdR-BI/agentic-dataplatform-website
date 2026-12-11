@@ -59,6 +59,53 @@
         "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#website"
       },
       "primaryImageOfPage": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/og/home.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#vragen",
+      "inLanguage": "nl-NL",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hoe richt je Microsoft Fabric in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Met een wizard in de browser: negen stappen invullen en op Uitrollen klikken. De wizard zet Microsoft Azure en Fabric klaar met een afgeschermd netwerk, toegang per rol, een test- en een productieomgeving en budgetbewaking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat is een Fabric data agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Een AI-assistent in Microsoft Fabric die vragen in gewone taal beantwoordt op basis van je data. In dit platform heet hij de Verkenner. Hij werkt op de goudlaag en is ook bereikbaar via Teams, Microsoft 365 Copilot en MCP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat is de medallion-architectuur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Een manier om data in drie lagen te verwerken. Brons bevat ruwe data zoals die binnenkomt, zilver is opgeschoond en goud is klaar voor gebruik in rapporten en voor vragen aan de data agent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hoe houd je de kosten van Microsoft Fabric laag?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Door de rekenkracht automatisch te pauzeren buiten kantoortijd, klein te beginnen en een maandbudget met waarschuwingen in te stellen. Pauzeschema en budget worden bij de inrichting meteen geregeld."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat doet een AI-agent bij data engineering?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De Bouwer, een AI-agent op basis van Claude Code, haalt data op, schoont die op, controleert de kwaliteit en levert een rapport met bewijs. Hij werkt alleen in de testomgeving; een mens keurt goed voordat iets naar productie gaat."
+          }
+        }
+      ]
     }
   ]
 }
@@ -255,7 +302,7 @@ a.more:hover{text-decoration:underline}
 .faq h3{font-size:22px;margin-bottom:10px}
 footer a{color:var(--mut)}
 .rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:40px}
-.rel a{display:block;border-radius:22px;background:var(--lt2);padding:24px;text-decoration:none;color:var(--ink);min-height:150px}
+.rel a{display:block;border-radius:22px;background:var(--tile);padding:24px;text-decoration:none;color:var(--ink);min-height:150px}
 .rel a b{display:block;font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
 .rel a span{color:var(--mut);font-size:15px}
 .rel a:hover b{color:var(--link)}
@@ -277,6 +324,11 @@ summary{cursor:pointer;font-weight:600;min-height:60px;display:flex;align-items:
 summary::after{content:"+";margin-left:auto;font-size:26px;font-weight:400}
 details[open] summary::after{content:"−"}
 details p{color:var(--mut);max-width:70ch;padding-bottom:16px}
+.faqs{margin-top:40px}
+.faqs details{margin-top:0;border-top:0}
+.faqs details:first-child{border-top:1px solid var(--line)}
+.faqs details p{padding-bottom:0;margin-bottom:12px}
+.faqs details p:last-child{padding-bottom:18px}
 footer{background:var(--lt);color:var(--mut);font-size:13px;padding:24px max(5vw,16px)}
 footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
 @media(prefers-reduced-motion:reduce){.float,.dots i{animation:none!important}html{scroll-behavior:auto}.prog i{transition:none}}
@@ -351,7 +403,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
 
 <header class="band dark hero" id="overzicht">
   <div class="in">
-    <p class="eyebrow">Agentic Dataplatform</p>
+    <p class="eyebrow">Microsoft Fabric inrichten met AI-agents</p>
     <h1>Stel je vraag. De AI bouwt het <span class="grad">antwoord.</span></h1>
     <p class="sub" style="margin-inline:auto">Een dataplatform op Microsoft Fabric dat door AI-agents wordt ingericht, gebouwd en beheerd. Met de mens aan het roer.</p>
     <div class="btns" style="justify-content:center"><a class="btn" href="#inrichting">Zo zet je het neer</a><a class="btn out" href="#ontsluiting">Probeer de demo</a></div>
@@ -485,7 +537,20 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
   </div>
 </section>
 
-<section class="band light" id="artikelen" aria-labelledby="lv">
+<section class="band light" id="vragen" aria-labelledby="faqt">
+  <div class="in">
+    <h2 class="hd" id="faqt">Veelgestelde<br>vragen.</h2>
+    <div class="faqs">
+      <details><summary>Hoe richt je Microsoft Fabric in?</summary><p>Met een wizard in de browser: negen stappen invullen en op Uitrollen klikken. De wizard zet Microsoft Azure en Fabric klaar met een afgeschermd netwerk, toegang per rol, een test- en een productieomgeving en budgetbewaking.</p><p><a class="more" href="microsoft-fabric-inrichten.html">Lees meer over Microsoft Fabric inrichten ›</a></p></details>
+      <details><summary>Wat is een Fabric data agent?</summary><p>Een AI-assistent in Microsoft Fabric die vragen in gewone taal beantwoordt op basis van je data. In dit platform heet hij de Verkenner. Hij werkt op de goudlaag en is ook bereikbaar via Teams, Microsoft 365 Copilot en MCP.</p><p><a class="more" href="fabric-data-agent.html">Lees meer over Fabric data agent ›</a></p></details>
+      <details><summary>Wat is de medallion-architectuur?</summary><p>Een manier om data in drie lagen te verwerken. Brons bevat ruwe data zoals die binnenkomt, zilver is opgeschoond en goud is klaar voor gebruik in rapporten en voor vragen aan de data agent.</p><p><a class="more" href="medallion-architectuur.html">Lees meer over medallion-architectuur ›</a></p></details>
+      <details><summary>Hoe houd je de kosten van Microsoft Fabric laag?</summary><p>Door de rekenkracht automatisch te pauzeren buiten kantoortijd, klein te beginnen en een maandbudget met waarschuwingen in te stellen. Pauzeschema en budget worden bij de inrichting meteen geregeld.</p><p><a class="more" href="microsoft-fabric-kosten-besparen.html">Lees meer over Microsoft Fabric kosten besparen ›</a></p></details>
+      <details><summary>Wat doet een AI-agent bij data engineering?</summary><p>De Bouwer, een AI-agent op basis van Claude Code, haalt data op, schoont die op, controleert de kwaliteit en levert een rapport met bewijs. Hij werkt alleen in de testomgeving; een mens keurt goed voordat iets naar productie gaat.</p><p><a class="more" href="ai-data-engineering.html">Lees meer over AI data engineering ›</a></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="artikelen" aria-labelledby="lv">
   <div class="in">
     <h2 class="hd" id="lv">Lees verder.</h2>
     <p class="sub">Vijf onderwerpen, elk op een eigen pagina uitgelegd.</p>
