@@ -62,6 +62,7 @@ img,svg{max-width:100%}
 .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
 .c .btns{justify-content:center}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:500;text-decoration:none;background:var(--blue);color:#fff;border:0;font-size:17px;cursor:pointer;font-family:inherit}
+.btn:disabled{opacity:.5;cursor:default}
 .btn.out{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px currentColor}
 a.more{color:var(--link);text-decoration:none;font-weight:500}
 a.more:hover{text-decoration:underline}
@@ -557,13 +558,18 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
     const wl0 = wl.querySelector('[aria-current]'); if (wl0 && wl.scrollWidth > wl.clientWidth) wl.scrollLeft = wl0.parentElement.offsetLeft - 20;
   };
   const deploy = () => {
+    clearInterval(dt);
+    const go = document.getElementById('wgo');
+    if (!go || go.disabled) return;
+    go.disabled = true; go.setAttribute('aria-disabled', 'true');
     deployed = false;
     const lis = [...document.querySelectorAll('#res li')], pg = document.getElementById('pg');
     lis.forEach(l => l.classList.remove('ok')); pg.style.width = '0%';
     let n = 0;
     const tick = () => {
+      if (n >= lis.length) return;
       lis[n].classList.add('ok'); n++; pg.style.width = (n / lis.length * 100) + '%';
-      if (n >= lis.length) { clearInterval(dt); deployed = true; const p = wp.querySelector('.d'); p.textContent = 'Klaar. Het fundament staat. De Bouwer kan aan de slag.'; document.getElementById('wgo').textContent = 'Opnieuw uitrollen'; wl.querySelectorAll('button').forEach(b => { b.classList.add('ok'); b.querySelector('b').textContent = '✓'; }); }
+      if (n >= lis.length) { clearInterval(dt); deployed = true; const p = wp.querySelector('.d'); p.textContent = 'Klaar. Het fundament staat. De Bouwer kan aan de slag.'; const g = document.getElementById('wgo'); if (g) { g.textContent = 'Opnieuw uitrollen'; g.disabled = false; g.removeAttribute('aria-disabled'); } wl.querySelectorAll('button').forEach(b => { b.classList.add('ok'); b.querySelector('b').textContent = '✓'; }); }
     };
     if (reduce) { while (n < lis.length) tick(); } else dt = setInterval(tick, 550);
   };
