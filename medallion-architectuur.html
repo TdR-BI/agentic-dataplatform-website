@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medallion-architectuur: brons, zilver en goud uitgelegd | Agentic Dataplatform</title>
+<meta name="description" content="De medallion-architectuur in gewone taal: wat er gebeurt in de lagen brons, zilver en goud, waarom drie lagen werken en hoe je het toepast in Microsoft Fabric.">
+<link rel="canonical" href="https://tdr-bi.github.io/agentic-dataplatform-website/medallion-architectuur.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Agentic Dataplatform">
+<meta property="og:title" content="Medallion-architectuur: van brons via zilver naar goud">
+<meta property="og:description" content="Wat er in elke laag gebeurt, waarom drie lagen werken, en een voorbeeld met taxiritten.">
+<meta property="og:url" content="https://tdr-bi.github.io/agentic-dataplatform-website/medallion-architectuur.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/artikel.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Article", "headline": "Medallion-architectuur: van brons via zilver naar goud", "inLanguage": "nl-NL", "datePublished": "2026-12-11", "dateModified": "2026-12-11",
+     "description": "De medallion-architectuur in gewone taal: wat er gebeurt in de lagen brons, zilver en goud, waarom drie lagen werken en hoe je het toepast in Microsoft Fabric.",
+     "mainEntityOfPage": "https://tdr-bi.github.io/agentic-dataplatform-website/medallion-architectuur.html",
+     "publisher": {"@type": "Organization", "name": "Agentic Dataplatform"}},
+    {"@type": "FAQPage", "inLanguage": "nl-NL", "mainEntity": [
+      {"@type": "Question", "name": "Wat is het verschil tussen brons, zilver en goud?", "acceptedAnswer": {"@type": "Answer", "text": "Brons is ruwe data zoals die binnenkomt. Zilver is opgeschoond: dubbelingen en fouten zijn eruit en alles heeft het juiste formaat. Goud is klaar voor gebruik: overzichtelijk ingedeeld rond de vragen die het bedrijf stelt."}},
+      {"@type": "Question", "name": "Waarom niet meteen schone data opslaan?", "acceptedAnswer": {"@type": "Answer", "text": "Omdat je dan niet meer terug kunt naar het origineel. Met een bronslaag kun je een fout in het opschonen herstellen zonder alle data opnieuw op te halen."}},
+      {"@type": "Question", "name": "Is de medallion-architectuur alleen voor Microsoft Fabric?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Het is een algemene werkwijze die ook op andere dataplatforms wordt gebruikt. In Microsoft Fabric past hij goed omdat alle lagen in dezelfde opslag, OneLake, kunnen staan."}}
+    ]},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Agentic Dataplatform", "item": "https://tdr-bi.github.io/agentic-dataplatform-website/"},
+      {"@type": "ListItem", "position": 2, "name": "Medallion-architectuur", "item": "https://tdr-bi.github.io/agentic-dataplatform-website/medallion-architectuur.html"}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="lnav" aria-label="Hoofdmenu">
+  <div class="in">
+    <a class="brand" href="index.html">Agentic Dataplatform</a>
+    <div class="lk"><a href="microsoft-fabric-inrichten.html">Fabric inrichten</a><a href="fabric-data-agent.html">Data agent</a><a href="medallion-architectuur.html" aria-current="page">Medallion</a><a href="microsoft-fabric-kosten-besparen.html">Kosten</a><a href="ai-data-engineering.html">AI-engineering</a></div>
+    <a class="btn" href="index.html#ontsluiting">Bekijk demo</a>
+  </div>
+</nav>
+
+<header class="band dark top">
+  <div class="in">
+    <div class="crumbs"><a href="index.html">Agentic Dataplatform</a><span>›</span><span>Medallion-architectuur</span></div>
+    <h1>Medallion-architectuur: van brons via zilver naar goud.</h1>
+    <p class="lead">Data reist door drie lagen, net als erts dat tot goud wordt verwerkt. Zo houd je het origineel, herstel je fouten makkelijk en krijgt iedereen betrouwbare cijfers.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="in art">
+    <aside class="toc" aria-label="Op deze pagina">
+      <b>Op deze pagina</b>
+      <ol>
+        <li><a href="#lagen">De drie lagen</a></li>
+        <li><a href="#voorbeeld">Voorbeeld met taxiritten</a></li>
+        <li><a href="#waarom">Waarom drie lagen werken</a></li>
+        <li><a href="#fabric">Medallion in Microsoft Fabric</a></li>
+        <li><a href="#controles">Controles tussen de lagen</a></li>
+        <li><a href="#fouten">Veelgemaakte fouten</a></li>
+      </ol>
+    </aside>
+    <article class="prose">
+      <h2 id="lagen">De drie lagen</h2>
+      <figure class="fig">
+        <div class="tiers">
+          <div class="tier t1"><b>Brons</b><p>Ruwe data, precies zoals het binnenkomt.</p><small>Niets weggooien, niets aanpassen</small></div>
+          <div class="tier t2"><b>Zilver</b><p>Opgeschoond: dubbelingen eruit, fouten verwijderd.</p><small>Eén nette, gecontroleerde versie</small></div>
+          <div class="tier t3"><b>Goud</b><p>Klaar voor gebruik: overzichtelijk en betrouwbaar.</p><small>Ingedeeld rond de vragen van het bedrijf</small></div>
+        </div>
+        <figcaption>Elke laag bouwt voort op de vorige. Rapporten en de data agent gebruiken alleen goud.</figcaption>
+      </figure>
+      <h3>Brons: alles bewaren zoals het binnenkomt</h3>
+      <p>In de bronslaag komt de data precies zoals de bron hem aanlevert: een export uit een systeem, een bestand of een koppeling. Er wordt niets aangepast of weggegooid, ook geen dubbele of foute regels. Zo heb je altijd het origineel om op terug te vallen.</p>
+      <h3>Zilver: opschonen en controleren</h3>
+      <p>In de zilverlaag wordt de data opgeschoond. Dubbele regels gaan eruit, onmogelijke waarden worden verwijderd en alles krijgt het juiste formaat: datums als datum, bedragen als getal. Vaak worden hier ook gegevens uit verschillende bronnen aan elkaar gekoppeld.</p>
+      <h3>Goud: klaar voor de vragen van het bedrijf</h3>
+      <p>De goudlaag is ingedeeld rond de vragen die mensen stellen, zoals omzet per regio per maand. Namen zijn begrijpelijk en definities vastgelegd. Rapporten en de <a href="fabric-data-agent.html">Fabric data agent</a> werken alleen met deze laag.</p>
+
+      <h2 id="voorbeeld">Voorbeeld met taxiritten</h2>
+      <p>In de demo van het Agentic Dataplatform gebruiken we openbare gegevens van miljoenen New Yorkse taxiritten.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Laag</th><th>Wat erin staat</th></tr></thead>
+        <tbody>
+          <tr><td>Brons</td><td>Alle taxiritten zoals ze binnenkomen, ook de dubbele en foute.</td></tr>
+          <tr><td>Zilver</td><td>Dezelfde ritten, maar opgeschoond. Ritten met een negatieve prijs zijn er bijvoorbeeld uit.</td></tr>
+          <tr><td>Goud</td><td>Overzichten zoals omzet per wijk per maand, klaar om te bevragen.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Een vraag als "Welke 10 wijken hadden de meeste omzet vorige maand?" wordt beantwoord vanuit goud. Zo weet je zeker dat er geen dubbele of foute ritten in het antwoord zitten.</p>
+
+      <h2 id="waarom">Waarom drie lagen werken</h2>
+      <ul>
+        <li><strong>Je kunt altijd terug.</strong> Zit er een fout in het opschonen, dan herstel je die vanuit brons. Opnieuw ophalen bij de bron is niet nodig.</li>
+        <li><strong>Fouten blijven klein.</strong> Elke laag heeft één taak. Gaat er iets mis, dan weet je waar je moet kijken.</li>
+        <li><strong>Eén versie van de waarheid.</strong> Iedereen rekent met dezelfde goudlaag, dus met dezelfde definitie van omzet.</li>
+        <li><strong>Veilig voor AI.</strong> Een data agent die alleen goud ziet, kan geen antwoord geven op basis van ruwe of foute data.</li>
+      </ul>
+
+      <h2 id="fabric">Medallion in Microsoft Fabric</h2>
+      <p>In Microsoft Fabric staat alle data in één opslag: OneLake. Je kunt de drie lagen daarom naast elkaar zetten, bijvoorbeeld als aparte lakehouses voor brons, zilver en goud. In het Agentic Dataplatform zet de <a href="microsoft-fabric-inrichten.html">inrichtingswizard</a> die lagen automatisch klaar, in zowel de test- als de productieomgeving.</p>
+      <div class="callout"><b>Test en productie, allebei met drie lagen</b><p>Wijzigingen worden eerst in de testomgeving gebouwd, met eigen brons, zilver en goud. Pas na goedkeuring van een mens gaan ze naar productie.</p></div>
+
+      <h2 id="controles">Controles tussen de lagen</h2>
+      <p>Tussen elke laag hoort een controle. Kloppen de aantallen nog? Zijn er lege waarden waar dat niet mag? Zijn de dubbelingen echt weg? In het Agentic Dataplatform doet <a href="ai-data-engineering.html">de Bouwer, een AI-agent</a>, die controles en levert hij de uitkomsten op in een rapport met bewijs: cijfers, controles en voorbeelden. Een mens beoordeelt dat rapport.</p>
+
+      <h2 id="fouten">Veelgemaakte fouten</h2>
+      <ul>
+        <li><strong>Al opschonen in brons.</strong> Dan ben je het origineel kwijt.</li>
+        <li><strong>Rapporten op zilver bouwen.</strong> Zilver is netjes, maar nog niet ingedeeld rond bedrijfsvragen. Iedereen gaat dan zelf rekenen, met verschillende uitkomsten.</li>
+        <li><strong>Geen controles tussen de lagen.</strong> Een fout in zilver valt pas op als iemand een raar getal in een rapport ziet.</li>
+        <li><strong>Te veel lagen.</strong> Drie is genoeg voor de meeste organisaties. Meer lagen maken het lastiger te volgen.</li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<section class="band light" aria-labelledby="faqt">
+  <div class="in">
+    <h2 class="hd" id="faqt">Veelgestelde vragen.</h2>
+    <div class="faq">
+      <div><h3>Wat is het verschil tussen brons, zilver en goud?</h3><p>Brons is ruwe data zoals die binnenkomt. Zilver is opgeschoond: dubbelingen en fouten zijn eruit en alles heeft het juiste formaat. Goud is klaar voor gebruik: overzichtelijk ingedeeld rond de vragen die het bedrijf stelt.</p></div>
+      <div><h3>Waarom niet meteen schone data opslaan?</h3><p>Omdat je dan niet meer terug kunt naar het origineel. Met een bronslaag kun je een fout in het opschonen herstellen zonder alle data opnieuw op te halen.</p></div>
+      <div><h3>Is de medallion-architectuur alleen voor Microsoft Fabric?</h3><p>Nee. Het is een algemene werkwijze die ook op andere dataplatforms wordt gebruikt. In Microsoft Fabric past hij goed omdat alle lagen in dezelfde opslag, OneLake, kunnen staan.</p></div>
+    </div>
+    <div class="rel">
+      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>In één middag, met een wizard.</span></a>
+      <a href="fabric-data-agent.html"><b>Fabric data agent</b><span>Vragen stellen aan je data, ook in Teams.</span></a>
+      <a href="microsoft-fabric-kosten-besparen.html"><b>Kosten besparen</b><span>Pauzeren, budget en de juiste grootte.</span></a>
+      <a href="ai-data-engineering.html"><b>AI data engineering</b><span>Een dataplatform bouwen met AI-agents.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band dark end">
+  <div class="in">
+    <h2 class="hd">Zie de lagen in actie.</h2>
+    <p class="lead">Op de hoofdpagina zie je hoe de Bouwer de taxidata van brons naar goud brengt en hoe de Verkenner er vragen over beantwoordt.</p>
+    <div class="btns"><a class="btn" href="index.html#bouwen">Bekijk hoe het werkt</a><a class="btn out" href="index.html">Naar de hoofdpagina</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="in"><span>Agentic Dataplatform. Mens aan het roer, AI aan het werk.</span><span><a href="index.html">Home</a> · <a href="microsoft-fabric-inrichten.html">Fabric inrichten</a> · <a href="fabric-data-agent.html">Data agent</a> · <a href="medallion-architectuur.html">Medallion</a> · <a href="microsoft-fabric-kosten-besparen.html">Kosten</a> · <a href="ai-data-engineering.html">AI-engineering</a></span></div>
+</footer>
+</body>
+</html>

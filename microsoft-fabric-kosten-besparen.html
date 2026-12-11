@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Fabric kosten besparen: pauzeren en budget | Agentic Dataplatform</title>
+<meta name="description" content="Zo bespaar je op Microsoft Fabric: capaciteit automatisch pauzeren buiten kantoortijd, klein beginnen, budgetwaarschuwingen en test apart van productie.">
+<link rel="canonical" href="https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-kosten-besparen.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Agentic Dataplatform">
+<meta property="og:title" content="Microsoft Fabric kosten besparen">
+<meta property="og:description" content="Pauzeer de rekenkracht buiten kantoortijd en houd je budget in de gaten. Vijf praktische tips.">
+<meta property="og:url" content="https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-kosten-besparen.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/artikel.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Article", "headline": "Microsoft Fabric kosten besparen", "inLanguage": "nl-NL", "datePublished": "2026-12-11", "dateModified": "2026-12-11",
+     "description": "Zo bespaar je op Microsoft Fabric: capaciteit automatisch pauzeren buiten kantoortijd, klein beginnen, budgetwaarschuwingen en test apart van productie.",
+     "mainEntityOfPage": "https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-kosten-besparen.html",
+     "publisher": {"@type": "Organization", "name": "Agentic Dataplatform"}},
+    {"@type": "FAQPage", "inLanguage": "nl-NL", "mainEntity": [
+      {"@type": "Question", "name": "Wat gebeurt er met mijn data als de Fabric-capaciteit gepauzeerd is?", "acceptedAnswer": {"@type": "Answer", "text": "De data blijft gewoon bewaard in OneLake. Wel kun je de rapporten en andere onderdelen op die capaciteit niet gebruiken totdat de capaciteit weer aan staat."}},
+      {"@type": "Question", "name": "Kan ik een Fabric-capaciteit automatisch pauzeren?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, met een vast schema dat de capaciteit pauzeert en weer aanzet. In het Agentic Dataplatform stel je dat schema in tijdens de inrichting."}},
+      {"@type": "Question", "name": "Hoeveel bespaar ik met pauzeren?", "acceptedAnswer": {"@type": "Answer", "text": "Dat hangt af van je gebruik. Staat de capaciteit alleen op werkdagen van 07:00 tot 19:00 aan, dan draait hij 60 van de 168 uur per week, ongeveer 36 procent van de tijd. Opslag betaal je wel altijd."}}
+    ]},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Agentic Dataplatform", "item": "https://tdr-bi.github.io/agentic-dataplatform-website/"},
+      {"@type": "ListItem", "position": 2, "name": "Microsoft Fabric kosten besparen", "item": "https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-kosten-besparen.html"}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="lnav" aria-label="Hoofdmenu">
+  <div class="in">
+    <a class="brand" href="index.html">Agentic Dataplatform</a>
+    <div class="lk"><a href="microsoft-fabric-inrichten.html">Fabric inrichten</a><a href="fabric-data-agent.html">Data agent</a><a href="medallion-architectuur.html">Medallion</a><a href="microsoft-fabric-kosten-besparen.html" aria-current="page">Kosten</a><a href="ai-data-engineering.html">AI-engineering</a></div>
+    <a class="btn" href="index.html#ontsluiting">Bekijk demo</a>
+  </div>
+</nav>
+
+<header class="band dark top">
+  <div class="in">
+    <div class="crumbs"><a href="index.html">Agentic Dataplatform</a><span>›</span><span>Microsoft Fabric kosten besparen</span></div>
+    <h1>Microsoft Fabric kosten besparen.</h1>
+    <p class="lead">Rekenkracht die niemand gebruikt, hoef je niet te betalen. Vijf manieren om je Fabric-rekening in de hand te houden, zonder in te leveren op snelheid.</p>
+    <div class="meta">
+      <div><b>60 van 168</b><span>uur per week aan, bij kantooruren</span></div>
+      <div><b>≈ 36%</b><span>van de tijd draait de rekenkracht</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="in art">
+    <aside class="toc" aria-label="Op deze pagina">
+      <b>Op deze pagina</b>
+      <ol>
+        <li><a href="#waarvoor">Waar betaal je voor?</a></li>
+        <li><a href="#pauzeren">1. Pauzeer buiten kantoortijd</a></li>
+        <li><a href="#klein">2. Begin klein</a></li>
+        <li><a href="#budget">3. Budget met waarschuwingen</a></li>
+        <li><a href="#test">4. Test apart van productie</a></li>
+        <li><a href="#reserveren">5. Reserveren bij continu gebruik</a></li>
+      </ol>
+    </aside>
+    <article class="prose">
+      <h2 id="waarvoor">Waar betaal je voor in Microsoft Fabric?</h2>
+      <p>De kosten van Microsoft Fabric bestaan grofweg uit twee delen:</p>
+      <ul>
+        <li><strong>Rekenkracht (capaciteit).</strong> Bij betalen naar gebruik betaal je voor de tijd dat de capaciteit aan staat. Hoe groter de capaciteit, hoe hoger het tarief.</li>
+        <li><strong>Opslag.</strong> De data in OneLake. Die betaal je ook als de capaciteit gepauzeerd is.</li>
+      </ul>
+      <p>De rekenkracht is meestal de grootste post, en daar valt ook het meest te besparen.</p>
+
+      <h2 id="pauzeren">1. Pauzeer de rekenkracht buiten kantoortijd</h2>
+      <p>Een capaciteit die je per uur betaalt, kun je pauzeren. Zolang hij gepauzeerd is, betaal je niet voor rekenkracht. Gebruikt niemand het platform 's nachts of in het weekend, dan kun je hem die uren dus net zo goed laten slapen.</p>
+      <figure class="fig">
+        <div class="week" id="week"></div>
+        <div class="dax"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        <figcaption>Voorbeeldschema: alleen aan op werkdagen van 07:00 tot 19:00. Groen is aan, grijs is gepauzeerd. Dat is 60 van de 168 uur per week.</figcaption>
+      </figure>
+      <div class="callout"><b>Let op</b><p>Terwijl de capaciteit gepauzeerd is, zijn rapporten en andere onderdelen op die capaciteit niet beschikbaar. Kies het schema dus rond de uren dat mensen echt werken, en laat geplande taken binnen die uren draaien.</p></div>
+
+      <h2 id="klein">2. Begin klein en schaal op</h2>
+      <p>Fabric-capaciteiten zijn er in verschillende groottes. Begin met een kleine capaciteit voor een eerste onderwerp of een demo, en vergroot hem pas als je merkt dat het nodig is. Een capaciteit van formaat veranderen kan later.</p>
+
+      <h2 id="budget">3. Stel een budget in met waarschuwingen</h2>
+      <p>In Azure kun je een maandbudget instellen met waarschuwingen, bijvoorbeeld bij 80 procent. Dan hoor je het voordat de rekening uit de hand loopt, en niet pas aan het eind van de maand.</p>
+
+      <h2 id="test">4. Houd test apart van productie</h2>
+      <p>Een testomgeving heeft meestal minder rekenkracht nodig dan productie, en mag vaker slapen. Door ze gescheiden te houden, kun je per omgeving de juiste grootte en het juiste schema kiezen.</p>
+
+      <h2 id="reserveren">5. Reserveren bij continu gebruik</h2>
+      <p>Draait een capaciteit vrijwel de hele dag en week, dan kan een reservering voor langere tijd goedkoper zijn dan per uur betalen. Pauzeren levert dan weinig meer op. Reken beide opties door voordat je kiest.</p>
+
+      <h2 id="platform">Hoe het Agentic Dataplatform dit regelt</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Maatregel</th><th>Wanneer ingesteld</th></tr></thead>
+        <tbody>
+          <tr><td>Automatisch pauzeren buiten kantoortijd</td><td>Stap 5 van de <a href="microsoft-fabric-inrichten.html">inrichtingswizard</a></td></tr>
+          <tr><td>Maandbudget met waarschuwing</td><td>Stap 7 van de wizard</td></tr>
+          <tr><td>Gescheiden test- en productieomgeving</td><td>Stap 2 van de wizard</td></tr>
+          <tr><td>Grootte van de rekenkracht</td><td>Stap 5, later aan te passen</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Bedragen en schema's op deze pagina zijn voorbeelden. Kijk voor actuele prijzen op de prijspagina van Microsoft Fabric.</p>
+    </article>
+  </div>
+</main>
+
+<section class="band light" aria-labelledby="faqt">
+  <div class="in">
+    <h2 class="hd" id="faqt">Veelgestelde vragen.</h2>
+    <div class="faq">
+      <div><h3>Wat gebeurt er met mijn data als de Fabric-capaciteit gepauzeerd is?</h3><p>De data blijft gewoon bewaard in OneLake. Wel kun je de rapporten en andere onderdelen op die capaciteit niet gebruiken totdat de capaciteit weer aan staat.</p></div>
+      <div><h3>Kan ik een Fabric-capaciteit automatisch pauzeren?</h3><p>Ja, met een vast schema dat de capaciteit pauzeert en weer aanzet. In het Agentic Dataplatform stel je dat schema in tijdens de inrichting.</p></div>
+      <div><h3>Hoeveel bespaar ik met pauzeren?</h3><p>Dat hangt af van je gebruik. Staat de capaciteit alleen op werkdagen van 07:00 tot 19:00 aan, dan draait hij 60 van de 168 uur per week, ongeveer 36 procent van de tijd. Opslag betaal je wel altijd.</p></div>
+    </div>
+    <div class="rel">
+      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>In één middag, met een wizard.</span></a>
+      <a href="fabric-data-agent.html"><b>Fabric data agent</b><span>Vragen stellen aan je data, ook in Teams.</span></a>
+      <a href="medallion-architectuur.html"><b>Medallion-architectuur</b><span>Brons, zilver en goud uitgelegd.</span></a>
+      <a href="ai-data-engineering.html"><b>AI data engineering</b><span>Een dataplatform bouwen met AI-agents.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band dark end">
+  <div class="in">
+    <h2 class="hd">Zuinig vanaf dag één.</h2>
+    <p class="lead">Pauzeschema en budget zitten in de inrichtingswizard. Klik er zelf doorheen op de hoofdpagina.</p>
+    <div class="btns"><a class="btn" href="index.html#inrichting">Open de wizard</a><a class="btn out" href="index.html">Naar de hoofdpagina</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="in"><span>Agentic Dataplatform. Mens aan het roer, AI aan het werk.</span><span><a href="index.html">Home</a> · <a href="microsoft-fabric-inrichten.html">Fabric inrichten</a> · <a href="fabric-data-agent.html">Data agent</a> · <a href="medallion-architectuur.html">Medallion</a> · <a href="microsoft-fabric-kosten-besparen.html">Kosten</a> · <a href="ai-data-engineering.html">AI-engineering</a></span></div>
+</footer>
+
+<script>
+{
+  const days = ['Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za', 'Zo'];
+  document.getElementById('week').innerHTML = days.map((d, i) =>
+    `<div><span>${d}</span><span class="dbar">${Array.from({length: 24}, (_, h) => `<i class="${i < 5 && h >= 7 && h < 19 ? 'on' : ''}"></i>`).join('')}</span></div>`).join('');
+}
+</script>
+</body>
+</html>

@@ -32,6 +32,18 @@ Je kunt `index.html` ook gewoon dubbelklikken om hem in een browser te openen.
 | Vertrouwen | Zes uitgangspunten |
 | Roadmap | Fase 0 t/m 4 en een inklapbaar blok "Voor techneuten" |
 
+## Extra pagina's (één per zoekwoord)
+
+| Bestand | Zoekwoord |
+|---|---|
+| `microsoft-fabric-inrichten.html` | Microsoft Fabric inrichten |
+| `fabric-data-agent.html` | Fabric data agent |
+| `medallion-architectuur.html` | Medallion-architectuur |
+| `microsoft-fabric-kosten-besparen.html` | Microsoft Fabric kosten besparen |
+| `ai-data-engineering.html` | AI data engineering / dataplatform bouwen met AI-agents |
+
+De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden staat in `SEO-ZOEKWOORDEN.md`. Voeg je een pagina toe, zet hem dan ook in `sitemap.xml`, in het menu en de footer van de andere pagina's en in het blok "Lees verder" op `index.html`.
+
 ## Let op: voorbeeldinhoud
 
 - **Wizard:** de namen van de 9 stappen en de ingevulde waarden (zoals maandbudget en pauzeschema) zijn ter illustratie. Vervang ze door de echte stappen in de array `W` onderin `index.html`.

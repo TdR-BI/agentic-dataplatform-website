@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Fabric inrichten in één middag | Agentic Dataplatform</title>
+<meta name="description" content="Zo richt je Microsoft Fabric en Azure in met een wizard van negen stappen: afgeschermd netwerk, test en productie, toegang per rol en kostenbewaking.">
+<link rel="canonical" href="https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-inrichten.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Agentic Dataplatform">
+<meta property="og:title" content="Microsoft Fabric inrichten in één middag">
+<meta property="og:description" content="Negen stappen, één klik op Uitrollen: netwerk, test en productie, toegang en budget in één keer goed.">
+<meta property="og:url" content="https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-inrichten.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/artikel.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Article", "headline": "Microsoft Fabric inrichten in één middag", "inLanguage": "nl-NL", "datePublished": "2026-12-11", "dateModified": "2026-12-11",
+     "description": "Zo richt je Microsoft Fabric en Azure in met een wizard van negen stappen: afgeschermd netwerk, test en productie, toegang per rol en kostenbewaking.",
+     "mainEntityOfPage": "https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-inrichten.html",
+     "publisher": {"@type": "Organization", "name": "Agentic Dataplatform"}},
+    {"@type": "HowTo", "name": "Microsoft Fabric inrichten met de wizard", "inLanguage": "nl-NL", "totalTime": "PT1H",
+     "step": [
+       {"@type": "HowToStep", "position": 1, "name": "Abonnement", "text": "Kies het Azure-abonnement en de regio."},
+       {"@type": "HowToStep", "position": 2, "name": "Naam en omgevingen", "text": "Geef het platform een naam; er komen altijd een test- en een productieomgeving."},
+       {"@type": "HowToStep", "position": 3, "name": "Netwerk", "text": "Zet het platform in een afgeschermd netwerk."},
+       {"@type": "HowToStep", "position": 4, "name": "Toegang", "text": "Bepaal wie beheerder is en wie alleen leest."},
+       {"@type": "HowToStep", "position": 5, "name": "Rekenkracht", "text": "Kies de grootte van de Fabric-capaciteit en het pauzeschema."},
+       {"@type": "HowToStep", "position": 6, "name": "Datalagen", "text": "Laat brons, zilver en goud klaarzetten in beide omgevingen."},
+       {"@type": "HowToStep", "position": 7, "name": "Budget", "text": "Stel een maandbudget met waarschuwingen in."},
+       {"@type": "HowToStep", "position": 8, "name": "De Bouwer koppelen", "text": "Geef de AI-agent toegang tot de testomgeving, zonder opgeslagen wachtwoorden."},
+       {"@type": "HowToStep", "position": 9, "name": "Controleren en uitrollen", "text": "Controleer alles en klik op Uitrollen."}
+     ]},
+    {"@type": "FAQPage", "inLanguage": "nl-NL", "mainEntity": [
+      {"@type": "Question", "name": "Hoe lang duurt het om Microsoft Fabric in te richten?", "acceptedAnswer": {"@type": "Answer", "text": "Met de wizard ongeveer een uur mensenwerk. Daarna kan de AI-agent in één tot twee uur de eerste datalagen bouwen, zodat je in één middag van een lege cloud naar antwoorden gaat."}},
+      {"@type": "Question", "name": "Heb ik programmeerkennis nodig om Fabric in te richten?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. De wizard vraagt keuzes in gewone taal. Op de achtergrond wordt de inrichting vastgelegd als code, zodat je hem later precies zo kunt herhalen."}},
+      {"@type": "Question", "name": "Kan ik later een extra omgeving of team toevoegen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. De inrichting is een herhaalbaar recept: dezelfde wizard geeft voor een nieuw team of een nieuwe omgeving hetzelfde resultaat."}}
+    ]},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Agentic Dataplatform", "item": "https://tdr-bi.github.io/agentic-dataplatform-website/"},
+      {"@type": "ListItem", "position": 2, "name": "Microsoft Fabric inrichten", "item": "https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-inrichten.html"}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="lnav" aria-label="Hoofdmenu">
+  <div class="in">
+    <a class="brand" href="index.html">Agentic Dataplatform</a>
+    <div class="lk"><a href="microsoft-fabric-inrichten.html" aria-current="page">Fabric inrichten</a><a href="fabric-data-agent.html">Data agent</a><a href="medallion-architectuur.html">Medallion</a><a href="microsoft-fabric-kosten-besparen.html">Kosten</a><a href="ai-data-engineering.html">AI-engineering</a></div>
+    <a class="btn" href="index.html#ontsluiting">Bekijk demo</a>
+  </div>
+</nav>
+
+<header class="band dark top">
+  <div class="in">
+    <div class="crumbs"><a href="index.html">Agentic Dataplatform</a><span>›</span><span>Microsoft Fabric inrichten</span></div>
+    <h1>Microsoft Fabric inrichten in één middag.</h1>
+    <p class="lead">Negen keuzes in een wizard, één klik op Uitrollen. Daarna staan netwerk, test en productie, toegang en kostenbewaking in één keer goed.</p>
+    <div class="meta">
+      <div><b>9 stappen</b><span>in de wizard</span></div>
+      <div><b>≈ 1 uur</b><span>mensenwerk</span></div>
+      <div><b>2 omgevingen</b><span>test en productie</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="in art">
+    <aside class="toc" aria-label="Op deze pagina">
+      <b>Op deze pagina</b>
+      <ol>
+        <li><a href="#waarom">Waarom de inrichting telt</a></li>
+        <li><a href="#vooraf">Wat je vooraf nodig hebt</a></li>
+        <li><a href="#stappen">De negen stappen</a></li>
+        <li><a href="#resultaat">Wat er daarna klaarstaat</a></li>
+        <li><a href="#fouten">Veelgemaakte fouten</a></li>
+        <li><a href="#daarna">En dan?</a></li>
+      </ol>
+    </aside>
+    <article class="prose">
+      <h2 id="waarom">Waarom de inrichting telt</h2>
+      <p>Microsoft Fabric is snel aangezet: een werkruimte aanmaken kost een paar klikken. Maar een platform waar je bedrijfsdata aan toevertrouwt, vraagt meer. Wie mag erbij? Waar test je wijzigingen voordat collega's erop vertrouwen? En wie zorgt dat de rekening niet doorloopt als niemand werkt?</p>
+      <p>Die vragen beantwoord je het makkelijkst aan het begin. Achteraf netwerk, rechten of een testomgeving toevoegen is veel meer werk dan het meteen goed neerzetten. Daarom begint het Agentic Dataplatform met een wizard die al die keuzes in één keer met je doorloopt.</p>
+
+      <h2 id="vooraf">Wat je vooraf nodig hebt</h2>
+      <ul>
+        <li><strong>Een Azure-abonnement</strong> waarin je resources mag aanmaken.</li>
+        <li><strong>Rechten voor Microsoft Fabric</strong>: een bestaande Fabric-capaciteit, of toestemming om er een te maken.</li>
+        <li><strong>Twee groepen mensen</strong>: wie beheert het platform, en wie mag alleen lezen.</li>
+        <li><strong>Een maandbudget</strong> waarbinnen het platform moet blijven.</li>
+      </ul>
+      <p>Programmeerkennis is niet nodig. De wizard vraagt alles in gewone taal.</p>
+
+      <h2 id="stappen">De negen stappen</h2>
+      <figure class="fig">
+        <div class="flow g3">
+          <div><b>Abonnement</b><span>Azure-abonnement en regio</span></div>
+          <div><b>Naam en omgevingen</b><span>Altijd test en productie</span></div>
+          <div><b>Netwerk</b><span>Afgeschermd, niet open op internet</span></div>
+          <div><b>Toegang</b><span>Beheerders en lezers</span></div>
+          <div><b>Rekenkracht</b><span>Grootte en pauzeschema</span></div>
+          <div><b>Datalagen</b><span>Brons, zilver en goud</span></div>
+          <div><b>Budget</b><span>Maandbudget met waarschuwing</span></div>
+          <div><b>De Bouwer koppelen</b><span>Toegang tot test, zonder wachtwoord</span></div>
+          <div><b>Uitrollen</b><span>Controleren en één klik</span></div>
+        </div>
+        <figcaption>De negen stappen van de inrichtingswizard. De precieze invulling hangt af van je organisatie.</figcaption>
+      </figure>
+      <h3>1 t/m 3: de basis</h3>
+      <p>Je kiest het Azure-abonnement en de regio, geeft het platform een naam en bevestigt dat er twee omgevingen komen: een testomgeving en een productieomgeving. Daarna komt alles in een afgeschermd netwerk, zodat het platform niet open op internet hangt.</p>
+      <h3>4 en 5: wie mag wat, en hoeveel rekenkracht</h3>
+      <p>Je wijst beheerders en lezers aan. Iedereen ziet alleen wat bij zijn rol hoort. Daarna kies je hoe groot de Fabric-capaciteit wordt en wanneer die mag slapen, bijvoorbeeld buiten kantoortijd en in het weekend. Meer daarover lees je in <a href="microsoft-fabric-kosten-besparen.html">Microsoft Fabric kosten besparen</a>.</p>
+      <h3>6 en 7: datalagen en budget</h3>
+      <p>In beide omgevingen worden de lagen brons, zilver en goud klaargezet, volgens de <a href="medallion-architectuur.html">medallion-architectuur</a>. Je stelt een maandbudget in en krijgt een seintje voordat het op is.</p>
+      <h3>8 en 9: de AI-agent koppelen en uitrollen</h3>
+      <p>De Bouwer, de AI-agent die straks je data klaarzet, krijgt toegang tot de testomgeving. Dat gaat zonder opgeslagen wachtwoorden. Productie mag hij niet zelf aanraken. Je controleert alles nog één keer en klikt op Uitrollen.</p>
+
+      <h2 id="resultaat">Wat er daarna klaarstaat</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Onderdeel</th><th>Wat het voor je doet</th></tr></thead>
+        <tbody>
+          <tr><td>Afgeschermd netwerk</td><td>Het platform is niet vrij bereikbaar vanaf internet.</td></tr>
+          <tr><td>Toegang per rol</td><td>Beheerders, bouwers en lezers zien alleen wat bij hun rol hoort.</td></tr>
+          <tr><td>Testomgeving</td><td>Hier bouwt en test de AI-agent, met brons, zilver en goud.</td></tr>
+          <tr><td>Productieomgeving</td><td>Hier komt alleen wat een mens heeft goedgekeurd.</td></tr>
+          <tr><td>Budget en pauzeschema</td><td>Kosten worden bewaakt en de rekenkracht slaapt buiten kantoortijd.</td></tr>
+          <tr><td>Koppeling voor de Bouwer</td><td>De AI-agent kan aan de slag, zonder wachtwoorden in de code.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><b>Herhaalbaar</b><p>De hele inrichting wordt vastgelegd. Een nieuw team of een extra omgeving? Dezelfde wizard geeft hetzelfde resultaat.</p></div>
+
+      <h2 id="fouten">Veelgemaakte fouten bij het inrichten van Fabric</h2>
+      <ul>
+        <li><strong>Alles in één werkruimte.</strong> Zonder aparte testomgeving zien collega's halve of foute cijfers zodra iemand iets aanpast.</li>
+        <li><strong>Wachtwoorden in scripts.</strong> Wat in de code staat, kan uitlekken. Gebruik inloggen zonder opgeslagen geheimen.</li>
+        <li><strong>Capaciteit dag en nacht aan.</strong> Rekenkracht die niemand gebruikt, kost wel geld.</li>
+        <li><strong>Iedereen beheerder.</strong> Handig in het begin, lastig zodra er echte data in staat.</li>
+      </ul>
+
+      <h2 id="daarna">En dan?</h2>
+      <p>Na het uitrollen schrijf je in een kort datacontract welke gegevens je nodig hebt en welke vragen je wilt kunnen stellen. De Bouwer gaat daarmee aan de slag in de testomgeving. Hoe dat werkt, lees je in <a href="ai-data-engineering.html">een dataplatform bouwen met AI-agents</a>. Daarna beantwoordt de <a href="fabric-data-agent.html">Fabric data agent</a> je vragen in gewone taal.</p>
+    </article>
+  </div>
+</main>
+
+<section class="band light" aria-labelledby="faqt">
+  <div class="in">
+    <h2 class="hd" id="faqt">Veelgestelde vragen.</h2>
+    <div class="faq">
+      <div><h3>Hoe lang duurt het om Microsoft Fabric in te richten?</h3><p>Met de wizard ongeveer een uur mensenwerk. Daarna kan de AI-agent in één tot twee uur de eerste datalagen bouwen, zodat je in één middag van een lege cloud naar antwoorden gaat.</p></div>
+      <div><h3>Heb ik programmeerkennis nodig om Fabric in te richten?</h3><p>Nee. De wizard vraagt keuzes in gewone taal. Op de achtergrond wordt de inrichting vastgelegd als code, zodat je hem later precies zo kunt herhalen.</p></div>
+      <div><h3>Kan ik later een extra omgeving of team toevoegen?</h3><p>Ja. De inrichting is een herhaalbaar recept: dezelfde wizard geeft voor een nieuw team of een nieuwe omgeving hetzelfde resultaat.</p></div>
+    </div>
+    <div class="rel">
+      <a href="fabric-data-agent.html"><b>Fabric data agent</b><span>Vragen stellen aan je data, ook in Teams.</span></a>
+      <a href="medallion-architectuur.html"><b>Medallion-architectuur</b><span>Brons, zilver en goud uitgelegd.</span></a>
+      <a href="microsoft-fabric-kosten-besparen.html"><b>Kosten besparen</b><span>Pauzeren, budget en de juiste grootte.</span></a>
+      <a href="ai-data-engineering.html"><b>AI data engineering</b><span>Een dataplatform bouwen met AI-agents.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band dark end">
+  <div class="in">
+    <h2 class="hd">Klik zelf door de wizard.</h2>
+    <p class="lead">Op de hoofdpagina staat een interactieve versie van alle negen stappen, inclusief Uitrollen.</p>
+    <div class="btns"><a class="btn" href="index.html#inrichting">Open de wizard</a><a class="btn out" href="index.html">Naar de hoofdpagina</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="in"><span>Agentic Dataplatform. Mens aan het roer, AI aan het werk.</span><span><a href="index.html">Home</a> · <a href="microsoft-fabric-inrichten.html">Fabric inrichten</a> · <a href="fabric-data-agent.html">Data agent</a> · <a href="medallion-architectuur.html">Medallion</a> · <a href="microsoft-fabric-kosten-besparen.html">Kosten</a> · <a href="ai-data-engineering.html">AI-engineering</a></span></div>
+</footer>
+</body>
+</html>

@@ -241,6 +241,12 @@ a.more:hover{text-decoration:underline}
 .tr p{color:var(--mut);margin:0}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:48px}
 .faq h3{font-size:22px;margin-bottom:10px}
+.more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:40px}
+.more-grid a{display:block;border-radius:22px;background:var(--lt2);padding:24px;text-decoration:none;color:var(--ink);min-height:160px}
+.more-grid b{display:block;font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
+.more-grid span{color:var(--mut);font-size:15px}
+.more-grid a:hover b{color:var(--link)}
+footer a{color:var(--mut)}
 .faq p{color:var(--mut);margin:0}
 .lh{font-size:clamp(22px,2.4vw,30px);margin:56px 0 0}
 /* roadmap */
@@ -530,6 +536,19 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
   </div>
 </section>
 
+<section class="band light" id="verdieping" aria-labelledby="vt">
+  <div class="in">
+    <h2 class="hd" id="vt">Lees verder.</h2>
+    <div class="more-grid">
+      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>In één middag, met een wizard van negen stappen.</span></a>
+      <a href="fabric-data-agent.html"><b>Fabric data agent</b><span>Vragen stellen aan je data, ook in Teams en Copilot.</span></a>
+      <a href="medallion-architectuur.html"><b>Medallion-architectuur</b><span>Brons, zilver en goud in gewone taal uitgelegd.</span></a>
+      <a href="microsoft-fabric-kosten-besparen.html"><b>Microsoft Fabric kosten besparen</b><span>Pauzeren buiten kantoortijd, budget en de juiste grootte.</span></a>
+      <a href="ai-data-engineering.html"><b>AI data engineering</b><span>Een dataplatform bouwen met AI-agents.</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="band white" id="roadmap">
   <div class="in">
     <h2 class="hd">Wat er nog komt.</h2>
@@ -556,7 +575,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
 </section>
 
 <footer>
-  <div class="in"><span>Agentic Dataplatform. Mens aan het roer, AI aan het werk.</span><span>Gebouwd op Microsoft Azure en Microsoft Fabric.</span></div>
+  <div class="in"><span>Agentic Dataplatform. Mens aan het roer, AI aan het werk.</span><span><a href="microsoft-fabric-inrichten.html">Fabric inrichten</a> · <a href="fabric-data-agent.html">Data agent</a> · <a href="medallion-architectuur.html">Medallion</a> · <a href="microsoft-fabric-kosten-besparen.html">Kosten</a> · <a href="ai-data-engineering.html">AI-engineering</a></span></div>
 </footer>
 
 <script>

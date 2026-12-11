@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://tdr-bi.github.io/agentic-dataplatform-website/</loc>
-    <lastmod>2026-12-11</lastmod>
-  </url>
+  <url><loc>https://tdr-bi.github.io/agentic-dataplatform-website/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-inrichten.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://tdr-bi.github.io/agentic-dataplatform-website/fabric-data-agent.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://tdr-bi.github.io/agentic-dataplatform-website/medallion-architectuur.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-kosten-besparen.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://tdr-bi.github.io/agentic-dataplatform-website/ai-data-engineering.html</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>

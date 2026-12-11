@@ -77,6 +77,6 @@ Sterkst stijgend: power bi mcp (+850% tot +1.100%), data governance frameworks (
 
 1. Meld de site aan bij Google Search Console en Bing Webmaster Tools en dien `sitemap.xml` in.
 2. Controleer na 4 tot 8 weken in Search Console op welke zoektermen de site echt verschijnt.
-3. Schrijf per hoofdzoekwoord een eigen, uitgebreide pagina (bijvoorbeeld "Microsoft Fabric inrichten: stap voor stap").
+3. ~~Schrijf per hoofdzoekwoord een eigen, uitgebreide pagina.~~ Gedaan: vijf pagina's (zie README), elk met eigen titel, beschrijving, FAQ en gestructureerde data. Breid ze uit met eigen ervaringen en echte cijfers zodra de demo draait.
 4. Check absolute zoekvolumes in Google Keyword Planner (gratis met een Google Ads-account, zonder advertenties te kopen).
 5. Bij een eigen domein: pas de URL aan in `index.html` (canonical, og:url, JSON-LD), `sitemap.xml` en `robots.txt`.
