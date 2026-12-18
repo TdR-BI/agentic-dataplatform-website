@@ -28,7 +28,7 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    {"@type": "Article", "image": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/og/microsoft-fabric-kosten-besparen.png", "headline": "Microsoft Fabric kosten besparen", "inLanguage": "nl-NL", "datePublished": "2026-12-11", "dateModified": "2026-12-11",
+    {"@type": "Article", "image": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/og/microsoft-fabric-kosten-besparen.png", "headline": "Microsoft Fabric kosten besparen", "inLanguage": "nl-NL", "datePublished": "2026-12-11", "dateModified": "2026-12-18",
      "description": "Zo bespaar je op Microsoft Fabric: capaciteit automatisch pauzeren buiten kantoortijd, klein beginnen, budgetwaarschuwingen en test apart van productie.",
      "mainEntityOfPage": "https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-kosten-besparen.html",
      "publisher": {"@type": "Organization", "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#organisatie", "name": "Agentic Dataplatform", "logo": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/apple-touch-icon.png"}, "isPartOf": {"@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#website"}},
@@ -58,7 +58,7 @@
         <div class="ddp" id="artikelen"><span class="mh">Artikelen</span><a href="microsoft-fabric-inrichten.html">Microsoft Fabric inrichten</a><a href="fabric-data-agent.html">Fabric data agent</a><a href="medallion-architectuur.html">Medallion-architectuur</a><a href="microsoft-fabric-kosten-besparen.html" aria-current="page">Microsoft Fabric kosten besparen</a><a href="ai-data-engineering.html">AI data engineering</a></div>
       </div>
     </div>
-    <a class="btn" href="index.html#ontsluiting">Probeer de demo</a>
+    <a class="btn" href="index.html#ontsluiting">Probeer de agent</a>
     <button type="button" class="mbtn" aria-expanded="false" aria-controls="menu"><span class="vh">Menu openen</span><svg class="h" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="x" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
 </nav>
@@ -92,6 +92,8 @@
       </ol>
     </aside>
     <article class="prose">
+      <p class="callout">Wil je weten wat een compleet platform per maand kost? <a href="index.html#kosten">Kies je bedrijfsgrootte op de hoofdpagina</a> en bekijk de kosten per onderdeel.</p>
+
       <h2 id="waarvoor">Waar betaal je voor in Microsoft Fabric?</h2>
       <p>De kosten van Microsoft Fabric bestaan grofweg uit twee delen:</p>
       <ul>
@@ -102,7 +104,7 @@
 
       <h2 id="prijzen">Wat kost een Fabric-capaciteit?</h2>
       <p>Een capaciteit heet F2, F4, F8 en zo verder: het getal is het aantal capaciteitseenheden (CU). Bij betalen naar gebruik kost één CU in West-Europa € 0,2005 per uur. Een F2 kost dus € 0,40 per uur, een F64 € 12,83.</p>
-      <div class="tbl"><table>
+      <div class="tbl" tabindex="0" role="region" aria-label="Prijzen per capaciteit"><table>
         <thead><tr><th>Capaciteit</th><th>Per uur</th><th>Per maand, altijd aan</th><th>Per maand, met pauzeschema</th><th>Per maand, 1 jaar gereserveerd</th></tr></thead>
         <tbody>
           <tr><td>F2</td><td>€ 0,40</td><td>€ 293</td><td>€ 105</td><td>€ 174</td></tr>
@@ -119,7 +121,7 @@
       <figure class="fig">
         <div class="week" id="week"></div>
         <div class="dax"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
-        <figcaption>Voorbeeldschema: alleen aan op werkdagen van 07:00 tot 19:00. Groen is aan, grijs is gepauzeerd. Dat is 60 van de 168 uur per week.</figcaption>
+        <figcaption>Voorbeeldschema: alleen aan op werkdagen van 07:00 tot 19:00. Zeegroen is aan, grijs is gepauzeerd. Dat is 60 van de 168 uur per week.</figcaption>
       </figure>
       <div class="callout"><b>Let op</b><p>Terwijl de capaciteit gepauzeerd is, zijn rapporten en andere onderdelen op die capaciteit niet beschikbaar. Kies het schema dus rond de uren dat mensen echt werken, en laat geplande taken binnen die uren draaien.</p></div>
 
@@ -137,12 +139,12 @@
 
       <h2 id="platform">Hoe het Agentic Dataplatform dit regelt</h2>
       <div class="tbl"><table>
-        <thead><tr><th>Maatregel</th><th>Wanneer ingesteld</th></tr></thead>
+        <thead><tr><th>Maatregel</th><th>Hoe het is geregeld</th></tr></thead>
         <tbody>
-          <tr><td>Automatisch pauzeren buiten kantoortijd</td><td>Stap 5 van de <a href="microsoft-fabric-inrichten.html">inrichtingswizard</a></td></tr>
-          <tr><td>Maandbudget met waarschuwing</td><td>Stap 7 van de wizard</td></tr>
-          <tr><td>Gescheiden test- en productieomgeving</td><td>Stap 2 van de wizard</td></tr>
-          <tr><td>Grootte van de rekenkracht</td><td>Stap 5, later aan te passen</td></tr>
+          <tr><td>Automatisch pauzeren buiten kantoortijd</td><td>Ingesteld bij de <a href="microsoft-fabric-inrichten.html">inrichting</a></td></tr>
+          <tr><td>Maandbudget met waarschuwing</td><td>Ingesteld bij de inrichting</td></tr>
+          <tr><td>Omgevingen naar keuze</td><td>Je kiest zelf welke omgevingen je wilt</td></tr>
+          <tr><td>Grootte van de rekenkracht</td><td>Gekozen bij de inrichting, later aan te passen</td></tr>
         </tbody>
       </table></div>
       <p class="note">Het pauzeschema en de groottes op deze pagina zijn voorbeelden. De prijzen zijn een momentopname; zie de bron bij de tabel.</p>
@@ -159,7 +161,7 @@
       <div><h3>Hoeveel bespaar ik met pauzeren?</h3><p>Dat hangt af van je gebruik. Staat de capaciteit alleen op werkdagen van 07:00 tot 19:00 aan, dan draait hij 60 van de 168 uur per week, ongeveer 36 procent van de tijd. Voor een F2 in West-Europa is dat ongeveer € 105 in plaats van € 293 per maand. Opslag betaal je wel altijd.</p></div>
     </div>
     <div class="rel">
-      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>In één middag, met een wizard.</span></a>
+      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>In één ochtend, in zes stappen.</span></a>
       <a href="fabric-data-agent.html"><b>Fabric data agent</b><span>Vragen stellen aan je data, ook in Teams.</span></a>
       <a href="medallion-architectuur.html"><b>Medallion-architectuur</b><span>Brons, zilver en goud uitgelegd.</span></a>
       <a href="ai-data-engineering.html"><b>AI data engineering</b><span>Een dataplatform bouwen met AI-agents.</span></a>
@@ -170,8 +172,8 @@
 <section class="band dark end">
   <div class="in">
     <h2 class="hd">Zuinig vanaf dag één.</h2>
-    <p class="lead">Pauzeschema en budget zitten in de inrichtingswizard. Klik er zelf doorheen op de hoofdpagina.</p>
-    <div class="btns"><a class="btn" href="index.html#inrichting">Open de wizard</a><a class="btn out" href="index.html">Naar de hoofdpagina</a></div>
+    <p class="lead">Pauzeschema en budget regelen we meteen bij de inrichting. Bekijk op de hoofdpagina wat het platform per maand kost.</p>
+    <div class="btns"><a class="btn" href="index.html#kosten">Bekijk de kosten</a><a class="btn out" href="index.html">Naar de hoofdpagina</a></div>
   </div>
 </section>
 </main>

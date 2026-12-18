@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI data engineering: dataplatform bouwen met AI-agents | Agentic Dataplatform</title>
-<meta name="description" content="Hoe een AI-agent data ophaalt, opschoont, controleert en oplevert met bewijs, terwijl een mens goedkeurt. Een dataplatform bouwen met AI-agents, stap voor stap.">
+<meta name="description" content="Hoe een AI-agent data ophaalt, opschoont en controleert, terwijl jij goedkeurt. Een dataplatform bouwen met AI-agents, in zes stappen uitgelegd.">
 <link rel="canonical" href="https://tdr-bi.github.io/agentic-dataplatform-website/ai-data-engineering.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Agentic Dataplatform">
 <meta property="og:title" content="Een dataplatform bouwen met AI-agents">
-<meta property="og:description" content="De AI-agent bouwt, test en levert op met bewijs. De mens bepaalt en keurt goed.">
+<meta property="og:description" content="De AI-agent bouwt en controleert. Jij bepaalt wat er nodig is en keurt goed.">
 <meta property="og:url" content="https://tdr-bi.github.io/agentic-dataplatform-website/ai-data-engineering.html">
 <meta property="og:image" content="https://tdr-bi.github.io/agentic-dataplatform-website/assets/og/ai-data-engineering.png">
 <meta property="og:image:width" content="1200">
@@ -28,15 +28,15 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    {"@type": "Article", "image": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/og/ai-data-engineering.png", "headline": "Een dataplatform bouwen met AI-agents", "inLanguage": "nl-NL", "datePublished": "2026-12-11", "dateModified": "2026-12-11",
-     "description": "Hoe een AI-agent data ophaalt, opschoont, controleert en oplevert met bewijs, terwijl een mens goedkeurt. Een dataplatform bouwen met AI-agents, stap voor stap.",
+    {"@type": "Article", "image": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/og/ai-data-engineering.png", "headline": "Een dataplatform bouwen met AI-agents", "inLanguage": "nl-NL", "datePublished": "2026-12-11", "dateModified": "2026-12-18",
+     "description": "Hoe een AI-agent data ophaalt, opschoont en controleert, terwijl jij goedkeurt. Een dataplatform bouwen met AI-agents, in zes stappen uitgelegd.",
      "mainEntityOfPage": "https://tdr-bi.github.io/agentic-dataplatform-website/ai-data-engineering.html",
      "publisher": {"@type": "Organization", "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#organisatie", "name": "Agentic Dataplatform", "logo": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/apple-touch-icon.png"}, "isPartOf": {"@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#website"}},
     {"@type": "FAQPage", "inLanguage": "nl-NL", "mainEntity": [
-      {"@type": "Question", "name": "Welke AI gebruikt de Bouwer?", "acceptedAnswer": {"@type": "Answer", "text": "De Bouwer is Claude Code, een AI-agent die code kan schrijven en uitvoeren. Hij krijgt zijn opdrachten via GitHub-issues en levert zijn werk op via pull requests."}},
-      {"@type": "Question", "name": "Kan ik zien wat de AI-agent heeft gedaan?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Elke oplevering is een pull request met een rapport: welke cijfers eruit kwamen, welke controles zijn gedaan en voorbeelden van de data. Alles is terug te lezen."}},
-      {"@type": "Question", "name": "Kan de AI-agent zelf iets in productie zetten?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. De Bouwer werkt alleen in de testomgeving. Pas als een mens de oplevering heeft goedgekeurd, gaat het naar productie."}},
-      {"@type": "Question", "name": "Is een AI-gestuurd dataplatform veilig?", "acceptedAnswer": {"@type": "Answer", "text": "Het platform staat in een afgeschermd netwerk, er staan geen wachtwoorden in de code en iedereen krijgt alleen toegang die bij zijn rol hoort. De AI werkt eerst in een testomgeving en niets gaat live zonder goedkeuring van een mens."}},
+      {"@type": "Question", "name": "Welke AI gebruikt de Bouwer?", "acceptedAnswer": {"@type": "Answer", "text": "De Bouwer is gebaseerd op Claude, een AI van Anthropic. Hij krijgt zijn opdracht in de vorm van een datacontract en legt zijn werk aan jou voor."}},
+      {"@type": "Question", "name": "Kan ik zien wat de AI-agent heeft gedaan?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Bij elke oplevering hoort een rapport: welke cijfers eruit kwamen, welke controles zijn gedaan en voorbeelden van de data. Alles is terug te lezen."}},
+      {"@type": "Question", "name": "Kan de AI-agent zelf iets in productie zetten?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Je kiest zelf welke omgevingen je wilt, en productie verandert pas nadat jij de oplevering hebt goedgekeurd."}},
+      {"@type": "Question", "name": "Is een AI-gestuurd dataplatform veilig?", "acceptedAnswer": {"@type": "Answer", "text": "Het platform staat afgeschermd in je eigen Microsoft-omgeving en iedereen krijgt alleen toegang die bij zijn rol hoort. De AI ziet alleen een kleine steekproef, alleen tijdens het bouwen, en niets gaat live zonder jouw akkoord."}},
       {"@type": "Question", "name": "Vervangt dit data engineers?", "acceptedAnswer": {"@type": "Answer", "text": "Het platform is ontworpen met de mens aan het roer. Mensen bepalen welke data nodig is, beoordelen het werk van de AI en keuren goed. Het repetitieve bouwwerk verschuift naar de AI-agent."}}
     ]},
     {"@type": "BreadcrumbList", "itemListElement": [
@@ -60,7 +60,7 @@
         <div class="ddp" id="artikelen"><span class="mh">Artikelen</span><a href="microsoft-fabric-inrichten.html">Microsoft Fabric inrichten</a><a href="fabric-data-agent.html">Fabric data agent</a><a href="medallion-architectuur.html">Medallion-architectuur</a><a href="microsoft-fabric-kosten-besparen.html">Microsoft Fabric kosten besparen</a><a href="ai-data-engineering.html" aria-current="page">AI data engineering</a></div>
       </div>
     </div>
-    <a class="btn" href="index.html#ontsluiting">Probeer de demo</a>
+    <a class="btn" href="index.html#ontsluiting">Probeer de agent</a>
     <button type="button" class="mbtn" aria-expanded="false" aria-controls="menu"><span class="vh">Menu openen</span><svg class="h" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="x" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
 </nav>
@@ -71,10 +71,10 @@
   <div class="in">
     <div class="crumbs"><a href="index.html">Agentic Dataplatform</a><span>›</span><span>AI data engineering</span></div>
     <h1>Een dataplatform bouwen met AI-agents.</h1>
-    <p class="lead">De AI-agent haalt data op, schoont hem op, controleert de kwaliteit en levert op met bewijs. De mens bepaalt wat er nodig is en keurt goed.</p>
+    <p class="lead">De AI-agent haalt data op, schoont die op en controleert de kwaliteit. Jij bepaalt wat er nodig is en keurt goed.</p>
     <div class="meta">
-      <div><b>Weken → uren</b><span>doel: van vraag tot antwoord</span></div>
-      <div><b>1–2 uur</b><span>doel: waarin de AI bouwt</span></div>
+      <div><b>1 dag</b><span>per databron</span></div>
+      <div><b>6 stappen</b><span>van kennismaken tot beheer</span></div>
       <div><b>100%</b><span>van de opleveringen door een mens gekeurd</span></div>
     </div>
   </div>
@@ -90,40 +90,37 @@
         <li><a href="#contract">Het datacontract</a></li>
         <li><a href="#bewijs">Opleveren met bewijs</a></li>
         <li><a href="#grenzen">Wat de AI niet mag</a></li>
-        <li><a href="#verder">Wat er nog komt</a></li>
       </ol>
     </aside>
     <article class="prose">
       <h2 id="wat">Wat is AI data engineering?</h2>
       <p>Data engineering is het werk dat nodig is voordat iemand een vraag aan data kan stellen: gegevens ophalen, opschonen, controleren en klaarzetten. Vandaag is dat vaak handwerk van een paar specialisten. Een eenvoudige vraag kan daardoor weken duren.</p>
-      <p>Bij AI data engineering doet een AI-agent dat bouwwerk. In het Agentic Dataplatform heet die agent <strong>de Bouwer</strong>. Hij is gebaseerd op Claude Code: een AI die code kan schrijven, uitvoeren en testen. Mensen doen wat mensen goed kunnen: bepalen wat belangrijk is en goedkeuren.</p>
+      <p>Bij AI data engineering doet een AI-agent dat bouwwerk. In het Agentic Dataplatform heet die agent <strong>de Bouwer</strong>. Mensen doen wat mensen goed kunnen: bepalen wat belangrijk is en goedkeuren.</p>
 
       <h2 id="samenwerking">Hoe de samenwerking werkt</h2>
       <figure class="fig">
-        <div class="flow">
-          <div><b>Wens</b><span>Een mens schrijft een kort datacontract</span></div>
-          <div><b>Opdracht</b><span>Het contract wordt een GitHub-issue</span></div>
-          <div><b>Bouwen</b><span>De Bouwer werkt in de testomgeving</span></div>
-          <div><b>Opleveren</b><span>Pull request met rapport en bewijs</span></div>
-          <div><b>Keuren</b><span>Een mens beoordeelt en keurt goed</span></div>
+        <div class="flow g3">
+          <div><b>Kennismaken</b><span>Doelen en bronnen vastleggen</span></div>
+          <div><b>Inrichten</b><span>Platform in één ochtend</span></div>
+          <div><b>Ontsluiten</b><span>Jij beschrijft, de Bouwer zet klaar</span></div>
+          <div><b>Overdragen</b><span>Training en documentatie</span></div>
+          <div><b>Vooruit sturen</b><span>Vragen stellen aan de Verkenner</span></div>
+          <div><b>Beheer (optioneel)</b><span>Wij houden het up-to-date</span></div>
         </div>
-        <figcaption>Pas na de laatste stap gaat het werk naar productie.</figcaption>
+        <figcaption>De zes stappen van onze samenwerking. In stap 3 gaat de Bouwer aan het werk.</figcaption>
       </figure>
-      <p>De Bouwer krijgt zijn opdrachten via GitHub-issues en levert zijn werk op via pull requests. Dat is dezelfde manier waarop softwareteams al jaren samenwerken. Alles wat de AI doet, is daardoor terug te lezen en terug te draaien.</p>
+      <ol>
+        <li><strong>Kennismaken.</strong> We bespreken je doelen en leggen samen vast welke bronnen we koppelen.</li>
+        <li><strong>Inrichten.</strong> Met onze vaste werkwijze staat je platform in één ochtend in je eigen Microsoft-omgeving.</li>
+        <li><strong>Ontsluiten.</strong> Je beschrijft in gewone taal welke data je nodig hebt; een agent zet dat om in een datacontract. De Bouwer zet de data klaar, en jij keurt goed.</li>
+        <li><strong>Overdragen.</strong> We trainen je team en leveren documentatie, zodat je zelf verder kunt.</li>
+        <li><strong>Vooruit sturen.</strong> Je stelt je vragen aan de Verkenner en krijgt in seconden antwoord.</li>
+        <li><strong>Beheer (optioneel).</strong> Met een abonnement houden wij het platform up-to-date en lossen we problemen voor je op.</li>
+      </ol>
+      <p>Alles wat de Bouwer doet, is terug te lezen en terug te draaien.</p>
 
       <h2 id="contract">Het datacontract: de wens op papier</h2>
-      <p>Alles begint met een kort lijstje: welke gegevens heb je nodig, en welke vragen wil je kunnen stellen? Geen code. Bijvoorbeeld voor de taxidemo:</p>
-      <figure class="fig">
-        <div class="contract">Onderwerp:  Taxiritten New York
-Bron:       Openbare ritgegevens
-Gegevens:   ritten, tijden, bedragen, fooien, wijken
-Vragen:
-  - Hoeveel ritten waren er per maand?
-  - Welke 10 wijken hadden de meeste omzet vorige maand?
-  - Wat is het gemiddelde fooipercentage per stadsdeel?
-  - Op welk uur van de dag duurt een rit het langst?</div>
-        <figcaption>Een vereenvoudigd voorbeeld van een datacontract.</figcaption>
-      </figure>
+      <p>Je beschrijft in gewone taal welke gegevens je nodig hebt en welke vragen je wilt kunnen stellen. Geen code. Een agent zet dat om in een datacontract: de afspraak over wat er in het platform komt en aan welke regels de data moet voldoen.</p>
       <p>Met dit contract weet de Bouwer wat er in de <a href="medallion-architectuur.html">goudlaag</a> moet komen, zodat de <a href="fabric-data-agent.html">Fabric data agent</a> die vragen straks kan beantwoorden.</p>
 
       <h2 id="bewijs">Opleveren met bewijs, geen beloftes</h2>
@@ -139,15 +136,12 @@ Vragen:
       <div class="tbl"><table>
         <thead><tr><th>De Bouwer mag</th><th>De Bouwer mag niet</th></tr></thead>
         <tbody>
-          <tr><td>Bouwen en testen in de testomgeving</td><td>Zelf iets in productie zetten</td></tr>
-          <tr><td>Inloggen zonder opgeslagen wachtwoorden</td><td>Wachtwoorden in de code zetten</td></tr>
-          <tr><td>Werk voorstellen via een pull request</td><td>Zijn eigen werk goedkeuren</td></tr>
+          <tr><td>Bouwen en controleren met een kleine steekproef</td><td>Zelf iets in productie zetten</td></tr>
+          <tr><td>Werken met de data die in het datacontract staat</td><td>Productiedata bekijken</td></tr>
+          <tr><td>Werk aan jou voorleggen</td><td>Zijn eigen werk goedkeuren</td></tr>
         </tbody>
       </table></div>
       <p>Deze grenzen worden vastgelegd bij het <a href="microsoft-fabric-inrichten.html">inrichten van Microsoft Fabric</a>.</p>
-
-      <h2 id="verder">Wat er nog komt</h2>
-      <p>De volgende stappen op de roadmap: een Bouwer die zichzelf test en fouten automatisch repareert, een assistent die helpt de wens op te schrijven, een assistent die het werk nakijkt, en assistenten per vakgebied. Daarna volgt werken met meerdere teams, met automatische privacy- en kostenbewaking.</p>
     </article>
   </div>
 </div>
@@ -156,14 +150,14 @@ Vragen:
   <div class="in">
     <h2 class="hd" id="faqt">Veelgestelde vragen.</h2>
     <div class="faq">
-      <div><h3>Welke AI gebruikt de Bouwer?</h3><p>De Bouwer is Claude Code, een AI-agent die code kan schrijven en uitvoeren. Hij krijgt zijn opdrachten via GitHub-issues en levert zijn werk op via pull requests.</p></div>
-      <div><h3>Kan ik zien wat de AI-agent heeft gedaan?</h3><p>Ja. Elke oplevering is een pull request met een rapport: welke cijfers eruit kwamen, welke controles zijn gedaan en voorbeelden van de data. Alles is terug te lezen.</p></div>
-      <div><h3>Kan de AI-agent zelf iets in productie zetten?</h3><p>Nee. De Bouwer werkt alleen in de testomgeving. Pas als een mens de oplevering heeft goedgekeurd, gaat het naar productie.</p></div>
-      <div><h3>Is een AI-gestuurd dataplatform veilig?</h3><p>Het platform staat in een afgeschermd netwerk, er staan geen wachtwoorden in de code en iedereen krijgt alleen toegang die bij zijn rol hoort. De AI werkt eerst in een testomgeving en niets gaat live zonder goedkeuring van een mens.</p></div>
+      <div><h3>Welke AI gebruikt de Bouwer?</h3><p>De Bouwer is gebaseerd op Claude, een AI van Anthropic. Hij krijgt zijn opdracht in de vorm van een datacontract en legt zijn werk aan jou voor.</p></div>
+      <div><h3>Kan ik zien wat de AI-agent heeft gedaan?</h3><p>Ja. Bij elke oplevering hoort een rapport: welke cijfers eruit kwamen, welke controles zijn gedaan en voorbeelden van de data. Alles is terug te lezen.</p></div>
+      <div><h3>Kan de AI-agent zelf iets in productie zetten?</h3><p>Nee. Je kiest zelf welke omgevingen je wilt, en productie verandert pas nadat jij de oplevering hebt goedgekeurd.</p></div>
+      <div><h3>Is een AI-gestuurd dataplatform veilig?</h3><p>Het platform staat afgeschermd in je eigen Microsoft-omgeving en iedereen krijgt alleen toegang die bij zijn rol hoort. De AI ziet alleen een kleine steekproef, alleen tijdens het bouwen, en niets gaat live zonder jouw akkoord.</p></div>
       <div><h3>Vervangt dit data engineers?</h3><p>Het platform is ontworpen met de mens aan het roer. Mensen bepalen welke data nodig is, beoordelen het werk van de AI en keuren goed. Het repetitieve bouwwerk verschuift naar de AI-agent.</p></div>
     </div>
     <div class="rel">
-      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>In één middag, met een wizard.</span></a>
+      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>In één ochtend, in zes stappen.</span></a>
       <a href="fabric-data-agent.html"><b>Fabric data agent</b><span>Vragen stellen aan je data, ook in Teams.</span></a>
       <a href="medallion-architectuur.html"><b>Medallion-architectuur</b><span>Brons, zilver en goud uitgelegd.</span></a>
       <a href="microsoft-fabric-kosten-besparen.html"><b>Kosten besparen</b><span>Pauzeren, budget en de juiste grootte.</span></a>

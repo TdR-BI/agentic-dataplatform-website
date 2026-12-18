@@ -6,9 +6,9 @@ Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankel
 
 | Bestand of map | Wat |
 |---|---|
-| `index.html` | Hoofdpagina, met eigen opmaak en interactie (wizard, chatdemo) erin |
+| `index.html` | Hoofdpagina, met eigen opmaak en interactie (kostenkeuze, chatdemo) erin |
 | `*.html` (vijf) | Artikelpagina's, één per zoekwoord |
-| `assets/basis.css`, `assets/menu.js` | Gedeeld door alle pagina's: lettertype, menu (met mobiel menu en uitklapmenu Artikelen), skiplink |
+| `assets/basis.css`, `assets/menu.js` | Gedeeld door alle pagina's: kleurenpalet (CSS-variabelen), lettertype, menu (met mobiel menu en uitklapmenu Artikelen), skiplink |
 | `assets/artikel.css` | Opmaak van de artikelpagina's |
 | `assets/og/` | Share-afbeeldingen (1200×630) per pagina |
 | `assets/favicon.svg`, `assets/apple-touch-icon.png` | Pictogrammen |
@@ -35,17 +35,21 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 
 | Sectie | Wat staat erin |
 |---|---|
-| Overzicht | Hero met productbeeld (fundament + brons, zilver, goud) en doelcijfers |
-| Highlights | Carrousel met vijf kaarten, elk naar een artikel |
-| Inrichting | Klikbare wizard van 9 stappen met "Uitrollen" |
-| Werkwijze | De drie rolspelers en de vier stappen |
-| Ontsluiting | Chatdemo met de Verkenner op New Yorkse taxidata |
+| Overzicht | Hero met productbeeld (fundament + brons, zilver, goud) en vier kerncijfers |
+| Wat het je oplevert | Drie blokken |
+| Wat je daarvoor krijgt | Voor wie, hoe snel, welke bronnen, en de tabel "Nu" tegenover "Na de overstap" |
+| Demo | Chatdemo met de Verkenner op New Yorkse taxidata |
+| Zo werken we samen | Procesbalk met zes stappen |
+| Rolspelers | De mens, de Bouwer en de Verkenner, plus vier stappen |
 | Vertrouwen | Zes uitgangspunten |
-| Roadmap | Fase 0 t/m 4 |
+| Wat kost het? | Keuzeknop Klein, Middelgroot of Groot met kosten per post |
+| Van jou | Eigendom, zelf verder bouwen, hulp |
+| Highlights | Carrousel met vijf kaarten, elk naar een artikel |
 | Vragen | Vijf inklapbare vragen, één per zoekwoord |
 | Lees verder | Vijf kaarten naar de artikelen |
+| Waarom nu? | Afsluiting |
 
-De details (architectuur, kosten, medallion-lagen, techniek) staan op de artikelpagina's.
+De details (inrichting, kosten, medallion-lagen) staan op de artikelpagina's.
 
 ## Extra pagina's (één per zoekwoord)
 
@@ -61,7 +65,7 @@ De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden st
 
 ## Let op: voorbeeldinhoud
 
-- **Wizard:** de namen van de 9 stappen en de ingevulde waarden (zoals maandbudget en pauzeschema) zijn ter illustratie. Vervang ze door de echte stappen in de array `W` onderin `index.html`.
+- **Kosten:** de bedragen staan in het object `KOSTEN` onderin `index.html`. Pas je een bedrag aan, werk dan ook de totalen per maand en per jaar in dat object bij, en de datum in de kleine lettertjes.
 - **Chatdemo:** de antwoorden en cijfers zijn voorbeelden, geen echte uitkomsten. Ze staan in de array `Q` onderin `index.html`.
 
 ## Online zetten met GitHub Pages

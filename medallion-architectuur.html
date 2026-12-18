@@ -28,7 +28,7 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    {"@type": "Article", "image": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/og/medallion-architectuur.png", "headline": "Medallion-architectuur: van brons via zilver naar goud", "inLanguage": "nl-NL", "datePublished": "2026-12-11", "dateModified": "2026-12-11",
+    {"@type": "Article", "image": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/og/medallion-architectuur.png", "headline": "Medallion-architectuur: van brons via zilver naar goud", "inLanguage": "nl-NL", "datePublished": "2026-12-11", "dateModified": "2026-12-18",
      "description": "De medallion-architectuur in gewone taal: wat er gebeurt in de lagen brons, zilver en goud, waarom drie lagen werken en hoe je het toepast in Microsoft Fabric.",
      "mainEntityOfPage": "https://tdr-bi.github.io/agentic-dataplatform-website/medallion-architectuur.html",
      "publisher": {"@type": "Organization", "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#organisatie", "name": "Agentic Dataplatform", "logo": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/apple-touch-icon.png"}, "isPartOf": {"@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#website"}},
@@ -58,7 +58,7 @@
         <div class="ddp" id="artikelen"><span class="mh">Artikelen</span><a href="microsoft-fabric-inrichten.html">Microsoft Fabric inrichten</a><a href="fabric-data-agent.html">Fabric data agent</a><a href="medallion-architectuur.html" aria-current="page">Medallion-architectuur</a><a href="microsoft-fabric-kosten-besparen.html">Microsoft Fabric kosten besparen</a><a href="ai-data-engineering.html">AI data engineering</a></div>
       </div>
     </div>
-    <a class="btn" href="index.html#ontsluiting">Probeer de demo</a>
+    <a class="btn" href="index.html#ontsluiting">Probeer de agent</a>
     <button type="button" class="mbtn" aria-expanded="false" aria-controls="menu"><span class="vh">Menu openen</span><svg class="h" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="x" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
 </nav>
@@ -124,8 +124,8 @@
       </ul>
 
       <h2 id="fabric">Medallion in Microsoft Fabric</h2>
-      <p>In Microsoft Fabric staat alle data in één opslag: OneLake. Je kunt de drie lagen daarom naast elkaar zetten, bijvoorbeeld als aparte lakehouses voor brons, zilver en goud. In het Agentic Dataplatform zet de <a href="microsoft-fabric-inrichten.html">inrichtingswizard</a> die lagen automatisch klaar, in zowel de test- als de productieomgeving.</p>
-      <div class="callout"><b>Test en productie, allebei met drie lagen</b><p>Wijzigingen worden eerst in de testomgeving gebouwd, met eigen brons, zilver en goud. Pas na goedkeuring van een mens gaan ze naar productie.</p></div>
+      <p>In Microsoft Fabric staat alle data in één opslag: OneLake. Je kunt de drie lagen daarom naast elkaar zetten, bijvoorbeeld als aparte lakehouses voor brons, zilver en goud. In het Agentic Dataplatform staan die lagen meteen klaar na de <a href="microsoft-fabric-inrichten.html">inrichting</a>, in elke omgeving die je kiest.</p>
+      <div class="callout"><b>Omgevingen naar keuze, elk met drie lagen</b><p>Je kiest zelf welke omgevingen je wilt, bijvoorbeeld test en productie. Elke omgeving heeft een eigen brons, zilver en goud. Productie verandert pas na jouw goedkeuring.</p></div>
 
       <h2 id="controles">Controles tussen de lagen</h2>
       <p>Tussen elke laag hoort een controle. Kloppen de aantallen nog? Zijn er lege waarden waar dat niet mag? Zijn de dubbelingen echt weg? In het Agentic Dataplatform doet <a href="ai-data-engineering.html">de Bouwer, een AI-agent</a>, die controles en levert hij de uitkomsten op in een rapport met bewijs: cijfers, controles en voorbeelden. Een mens beoordeelt dat rapport.</p>
@@ -150,7 +150,7 @@
       <div><h3>Is de medallion-architectuur alleen voor Microsoft Fabric?</h3><p>Nee. Het is een algemene werkwijze die ook op andere dataplatforms wordt gebruikt. In Microsoft Fabric past hij goed omdat alle lagen in dezelfde opslag, OneLake, kunnen staan.</p></div>
     </div>
     <div class="rel">
-      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>In één middag, met een wizard.</span></a>
+      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>In één ochtend, in zes stappen.</span></a>
       <a href="fabric-data-agent.html"><b>Fabric data agent</b><span>Vragen stellen aan je data, ook in Teams.</span></a>
       <a href="microsoft-fabric-kosten-besparen.html"><b>Kosten besparen</b><span>Pauzeren, budget en de juiste grootte.</span></a>
       <a href="ai-data-engineering.html"><b>AI data engineering</b><span>Een dataplatform bouwen met AI-agents.</span></a>
