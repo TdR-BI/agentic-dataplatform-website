@@ -35,7 +35,7 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 
 | Sectie | Wat staat erin |
 |---|---|
-| Overzicht | Hero met een voorbeeldantwoord van de Verkenner en vier kerncijfers |
+| Overzicht | Hero met de lagen goud, zilver, brons en fundament (de uitleg opent tijdens het scrollen) en vier kerncijfers |
 | Wat het oplevert | Drie blokken |
 | Wat je krijgt | Voor wie, doorlooptijd, bronnen, en de tabel "Huidige situatie" tegenover "Met het platform" |
 | Onze werkwijze in zes stappen | Procesbalk met zes stappen |
@@ -70,7 +70,7 @@ Zakelijk en feitelijk, met "je". Koppen zijn beschrijvend en hebben geen punt aa
 ## Let op: voorbeeldinhoud
 
 - **Kosten:** de bedragen staan in het object `KOSTEN` onderin `index.html`. Pas je een bedrag aan, werk dan ook de totalen per maand en per jaar in dat object bij, en de datum in de kleine lettertjes.
-- **Demo van de Verkenner:** het bedrijf, de antwoorden en de cijfers zijn fictief. Ze staan in de array `Q` in het laatste script van `index.html`. De kaart in de hero toont dezelfde cijfers als vraag 1; wijzig ze altijd samen.
+- **Demo van de Verkenner:** het bedrijf, de antwoorden en de cijfers zijn fictief. Ze staan in de array `Q` in het laatste script van `index.html`.
 
 ## Online zetten met GitHub Pages
 
