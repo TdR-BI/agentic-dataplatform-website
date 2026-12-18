@@ -133,9 +133,11 @@ a.more:hover{text-decoration:underline}
 .card a.go::after{content:"";position:absolute;inset:0;border-radius:18px}
 .card:hover a.go{text-decoration:underline}
 /* hero */
-.hero{padding-bottom:0}
-.hero h1{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.035em;max-width:30ch;margin:0}
-.vh-kaart{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:16px;padding:16px;max-width:760px;margin-top:28px;color:var(--surface)}
+.hero{padding-bottom:0;text-align:center}
+.hero .sub{margin-inline:auto}
+.hero .btns{justify-content:center}
+.hero h1{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.035em;max-width:30ch;margin:0 auto}
+.vh-kaart{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:16px;padding:16px;max-width:760px;margin:28px auto 0;text-align:left;color:var(--surface)}
 .vh-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted-dark);padding:2px 4px 14px}
 .vh-head b{display:flex;align-items:center;gap:8px;color:var(--surface);font-size:15px}
 .vh-q{display:flex;justify-content:flex-end;margin-bottom:12px}
