@@ -142,7 +142,7 @@ a.more:hover{text-decoration:underline}
 .lstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;max-width:1000px;margin:0 auto;min-height:410px}
 .lstage svg{display:block;width:100%;max-width:400px;margin-left:auto}
 .lstage g{cursor:pointer;transition:transform .5s ease,filter .5s ease}
-.lagen.aan .lstage g:not(.act){filter:brightness(.5) saturate(.7)}
+.lagen.kies .lstage g:not(.act){filter:brightness(.5) saturate(.7)}
 .lagen.aan .lstage g.op{transform:translateY(-32px)}
 .llist{list-style:none;margin:0;padding:0}
 .llist li{border-left:3px solid var(--line-dark);padding-left:18px;transition:border-color .3s}
@@ -155,7 +155,8 @@ a.more:hover{text-decoration:underline}
 .lopen p{margin:0;padding:0 0 14px;color:var(--muted-dark);font-size:15px}
 .lopen b{display:block;color:var(--bg);margin-bottom:2px}
 .lagen.aan li.act{border-color:var(--c)}
-.lagen.aan li.act button{color:var(--bg)}
+.lagen.aan li.act button,.lagen.aan:not(.kies) li button{color:var(--bg)}
+.lagen.aan:not(.kies) li{border-color:var(--c)}
 .lagen.aan li:not(.act) .lopen{grid-template-rows:0fr;visibility:hidden}
 @media(min-height:660px){
 .lagen.aan{min-height:calc(410px + 120vh)}
@@ -632,23 +633,23 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
   const lagen = document.getElementById('lagen'), stage = lagen.querySelector('.lstage');
   const items = [...lagen.querySelectorAll('.llist li')], ruiten = [...lagen.querySelectorAll('g[data-laag]')];
   const vast = matchMedia('(min-height: 660px)');
-  let open = -1;
+  let open = null; /* -1 = nog niet gescrold: alle lagen in kleur, uitleg dicht */
   const toonLaag = n => {
-    if (n === open) return; open = n;
+    if (n === open) return; open = n; lagen.classList.toggle('kies', n >= 0);
     items.forEach((li, k) => { li.classList.toggle('act', k === n); li.querySelector('button').setAttribute('aria-expanded', String(k === n)); });
     ruiten.forEach(g => { const k = +g.dataset.laag; g.classList.toggle('act', k === n); g.classList.toggle('op', k < n); });
   };
   lagen.classList.add('aan');
   const ruimte = () => lagen.offsetHeight - stage.offsetHeight;
   const begin = () => lagen.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(stage).top);
-  const volg = () => { if (vast.matches) toonLaag(Math.max(0, Math.min(3, Math.floor((scrollY - begin()) / ruimte() * 4)))); };
+  const volg = () => { if (vast.matches) toonLaag(scrollY < 4 ? -1 : Math.max(0, Math.min(3, Math.floor((scrollY - begin()) / ruimte() * 4)))); };
   const kies = n => { if (vast.matches) scrollTo({top: begin() + ruimte() * (n + .5) / 4, behavior: reduce ? 'auto' : 'smooth'}); else toonLaag(n); };
   items.forEach((li, k) => li.querySelector('button').addEventListener('click', () => kies(k)));
   ruiten.forEach(g => g.addEventListener('click', () => kies(+g.dataset.laag)));
   let wacht = false;
   const plan = () => { if (!wacht) { wacht = true; requestAnimationFrame(() => { wacht = false; volg(); }); } };
   addEventListener('scroll', plan, {passive: true}); addEventListener('resize', plan);
-  toonLaag(0); volg();
+  toonLaag(-1); volg();
 
   /* highlights rail */
   const rail = document.getElementById('rail');
