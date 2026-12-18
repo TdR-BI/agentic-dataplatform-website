@@ -40,7 +40,7 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 | Wat je daarvoor krijgt | Voor wie, hoe snel, welke bronnen, en de tabel "Nu" tegenover "Na de overstap" |
 | Demo | Chatdemo met de Verkenner op New Yorkse taxidata |
 | Zo werken we samen | Procesbalk met zes stappen |
-| Rolspelers | De mens, de Bouwer en de Verkenner, plus vier stappen |
+| Rolspelers | De mens, de Bouwer en de Verkenner |
 | Vertrouwen | Zes uitgangspunten |
 | Wat kost het? | Keuzeknop Klein, Middelgroot of Groot met kosten per post |
 | Van jou | Eigendom, zelf verder bouwen, hulp |
