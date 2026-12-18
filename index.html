@@ -229,33 +229,69 @@ a.more:hover{text-decoration:underline}
 .step .n{font-size:14px;font-weight:600;color:var(--mut)}
 .step h3{font-size:17px;line-height:1.2;margin:2px 0 4px}
 .step p{color:var(--mut);font-size:15px;margin:0}
-/* demo */
-.dgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;margin-top:26px;align-items:start}
-.qs{display:flex;flex-direction:column;gap:8px}
-.qs button{font:500 15px Inter,sans-serif;text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:0;background:var(--ink-2);color:var(--bg);cursor:pointer}
-.qs button:hover{background:var(--line-dark)}
-.qs button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+/* demo met de Verkenner; de dxa-klassen volgen bewust de opmaak van Fabric */
+.vk{--ink-3:#24375A;border-top:1px solid var(--line-dark)}
+.vk :focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+.vk-steps{display:flex;gap:8px;align-items:center;margin:18px 0 0;color:var(--muted-dark);font-size:14px;flex-wrap:wrap}
+.vk-steps span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-dark)}
+.vk-steps span.on{border-color:var(--accent-dark);color:var(--surface)}
+.vk-steps span.done{color:var(--surface)}
+.vk-steps i{font-style:normal;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:var(--ink-3)}
+.vk-steps span.on i,.vk-steps span.done i{background:var(--accent-dark);color:var(--ink)}
+.vk-steps b{font-weight:400;opacity:.5}
+.vk-grid{display:grid;grid-template-columns:4fr 8fr;gap:24px;margin-top:14px;align-items:start}
+@media (max-width:960px){.vk-grid{grid-template-columns:1fr}}
+.vk-panel{background:var(--ink-2);border-radius:16px;overflow:hidden}
+.vk-ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:12px 18px;border-bottom:1px solid var(--line-dark)}
+.vk-ph b{display:flex;align-items:center;gap:10px;font-size:17px}
+.vk-ph span{color:var(--muted-dark);font-size:13px}
+.vk-body{overflow-y:auto;padding:18px 18px 6px}
+.vk-q{display:flex;justify-content:flex-end;margin:0 0 14px}
+.vk-q span{background:#e9f6ee;color:#242424;border:1px solid #c9ead6;border-radius:8px;padding:9px 16px;max-width:85%;font-family:"Segoe UI",-apple-system,Roboto,Arial,sans-serif;font-size:14px}
+.vk-think{display:flex;align-items:center;gap:8px;color:var(--muted-dark);font-size:13px;margin:0 0 18px}
+.vk-think i{width:6px;height:6px;border-radius:50%;background:var(--muted-dark);display:inline-block;animation:vkb 1s infinite}
+.vk-think i:nth-child(2){animation-delay:.15s}.vk-think i:nth-child(3){animation-delay:.3s}
+@keyframes vkb{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.dxa{--fg:#242424;--fg2:#616161;--line:#e0e0e0;--line2:#d1d1d1;--card:#fff;--link:#0e6a52;--chart:#1f88e5;--chart2:#9fc9f2;font-family:"Segoe UI","Segoe UI Web (West European)",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--fg);font-size:14px;line-height:1.45}
+.dxa *{box-sizing:border-box}
+.dxa-tbl,.dxa-chart{background:#fff}
+.dxa-dec{border:1px solid #c9ead6;background:#f3faf6;border-radius:6px;padding:12px 14px;margin:12px 0}.dxa-dec .h{font-weight:600;margin:0 0 6px}.dxa-dec ol{margin:0 0 8px;padding-left:20px}.dxa-dec li{margin:4px 0}.dxa-dec .eff{margin:8px 0 0;padding-top:8px;border-top:1px solid #d6eee0;font-weight:600}
+.dxa-a{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 16px 12px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.dxa-a p{margin:0 0 10px}.dxa-a ul{margin:0 0 10px;padding-left:22px}.dxa-a li{margin:2px 0}
+.dxa-a .lnk{color:var(--link);text-decoration:underline}
+.dxa-tbl{border:1px solid var(--line2);border-radius:2px;margin:12px 0;overflow-x:auto}
+.dxa-tbl-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line2);background:#fafafa}
+.dxa-tbl-h b{font-weight:600;font-size:13px}
+.dxa-tbl-h .rt{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--fg)}
+.dxa-search{display:flex;align-items:center;gap:6px;border:1px solid #8a8886;border-radius:4px;padding:3px 8px;width:180px;color:var(--fg2);font-size:12px;background:#fff}
+.dxa table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+.dxa th,.dxa td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 9px;text-align:left}
+.dxa th{font-weight:400;background:#fafafa}.dxa th:last-child,.dxa td:last-child{border-right:0}
+.dxa tr:last-child td{border-bottom:0}
+.dxa th sup{font-size:9px;color:var(--fg);margin-right:3px;letter-spacing:-.3px}
+.dxa td.n{width:40px;color:var(--fg)}.dxa th.n{width:40px}
+.dxa-chart{border:1px solid var(--line2);border-radius:4px;padding:14px 18px 10px;margin:12px 0}
+.dxa-chart h4{margin:0 0 8px;font-size:15px;font-weight:600}
+.dxa-chart svg{width:100%;height:auto;display:block}
+.dxa-chart .lg{display:flex;gap:14px;font-size:12px;color:var(--fg2);margin-top:4px}.dxa-chart .lg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.dxa-actions{display:flex;align-items:center;gap:10px;margin-top:6px}
+.dxa-btn{font:inherit;font-size:13px;border:1px solid var(--line2);background:#fff;border-radius:4px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px;color:var(--fg)}
+.dxa-ic{width:16px;height:16px;display:inline-block;color:var(--fg2)}
+.dxa-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #f0f0f0;font-size:13px;color:var(--fg)}
+.dxa-foot span{display:inline-flex;align-items:center;gap:6px}
+.vk-ql{display:flex;flex-direction:column;gap:8px}
+.vk-ql h3{font-size:13px;color:var(--muted-dark);font-weight:600;margin:10px 0 2px;letter-spacing:.02em}
+.vk-ql h3:first-child{margin-top:0}
+.vk-ql button{font:inherit;font-size:15px;min-height:44px;font-weight:600;text-align:left;color:var(--surface);background:var(--ink-2);border:1px solid transparent;border-radius:12px;padding:9px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;line-height:1.3}
+.vk-ql button:hover{border-color:var(--line-dark)}
+.vk-ql button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.vk-ql button.next{border-color:var(--accent-dark)}
+.vk-ql i{font-style:normal;font-size:12px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-dark);display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--muted-dark)}
+.vk-ql button[aria-pressed=true] i{border-color:var(--ink);color:var(--ink)}
+.vk-ql button.seen:not([aria-pressed=true]) i{background:var(--accent-dark);border-color:var(--accent-dark);color:var(--ink)}
+@media(min-width:961px){.vk-body{height:640px}}
+@media(prefers-reduced-motion:reduce){.vk-think i{animation:none}}
 .note{font-size:13px;color:var(--mut);margin-top:14px}
-.chat{background:var(--ink-2);border-radius:18px;overflow:hidden}
-.chead{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line-dark);font-weight:600;font-size:15px}
-.chead small{font-weight:500;color:var(--muted-dark);margin-left:auto;font-size:13px}
-.cbody{padding:16px;min-height:330px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:15px}
-.me{align-self:flex-end;background:var(--accent);color:var(--surface);border-bottom-right-radius:6px}
-.bot{align-self:flex-start;background:var(--line-dark);color:var(--bg);border-bottom-left-radius:6px;width:88%}
-.bars{margin-top:12px;display:grid;gap:6px}
-.brow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
-.brow i{display:block;height:10px;border-radius:5px;background:var(--balk)}
-.brow.top i{background:var(--goud)}
-.brow span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted-dark)}
-.cols{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:12px}
-.cols i{flex:1;background:var(--balk);border-radius:3px 3px 0 0}
-.cols i.top{background:var(--goud)}
-.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted-dark);margin-top:4px}
-.dots{display:inline-flex;gap:4px}
-.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted-dark);animation:blink 1s infinite}
-.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
-@keyframes blink{50%{opacity:.25}}
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
 .tr{border-radius:18px;background:var(--tile);padding:20px}
@@ -273,11 +309,10 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
 .faqs details p{padding-bottom:0;margin-bottom:8px}
 .faqs details p:last-child{padding-bottom:12px}
 @media(min-width:1400px){.ctrl,.rprog{display:none}}
-@media(prefers-reduced-motion:reduce){.dots i{animation:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:960px){
 .roles,.trust,.feiten{grid-template-columns:minmax(0,1fr)}
 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-.dgrid{grid-template-columns:minmax(0,1fr)}
 .proces{grid-template-columns:minmax(0,1fr);margin-top:24px}
 .proces li{padding:5px 0 18px 44px}
 .proces li:not(:last-child)::after{top:30px;bottom:0;left:14px;right:auto;width:2px;height:auto}
@@ -291,7 +326,6 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
 .kl li{grid-template-columns:minmax(0,1fr) auto}
 .kl em{grid-row:2}
 .kl b{grid-row:1/3;grid-column:2}
-.brow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}
 }
 </style>
 </head>
@@ -327,7 +361,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
         <div class="ddp" id="artikelen"><span class="mh">Artikelen</span><a href="microsoft-fabric-inrichten.html">Microsoft Fabric inrichten</a><a href="fabric-data-agent.html">Fabric data agent</a><a href="medallion-architectuur.html">Medallion-architectuur</a><a href="microsoft-fabric-kosten-besparen.html">Microsoft Fabric kosten besparen</a><a href="ai-data-engineering.html">AI data engineering</a></div>
       </div>
     </div>
-    <a class="btn" href="#ontsluiting">Probeer de agent</a>
+    <a class="btn" href="#verkenner">Probeer de agent</a>
     <button type="button" class="mbtn" aria-expanded="false" aria-controls="menu"><span class="vh">Menu openen</span><svg class="h" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="x" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
 </nav>
@@ -339,7 +373,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
     <p class="eyebrow">Microsoft Fabric inrichten met AI-agents</p>
     <h1>Je eigen data, direct te bevragen om <span class="grad">tijdig bij te sturen</span></h1>
     <p class="sub">Leg een plan, order of scenario voor aan je bedrijfsdata en zie direct wat er geregeld moet worden, wat het kost en wanneer. Zonder eigen datateam, in je eigen Microsoft-omgeving.</p>
-    <div class="btns"><a class="btn" href="#ontsluiting">Probeer de agent</a><a class="btn out" href="#inrichting">Bekijk de werkwijze</a></div>
+    <div class="btns"><a class="btn" href="#verkenner">Probeer de agent</a><a class="btn out" href="#inrichting">Bekijk de werkwijze</a></div>
     <aside> onder de tekst van de hero, op de plek van de plaat. -->
     <style>
       .vh{--ink:#0F1E33;--ink-2:#1B2B45;--line-dark:#2C3D58;--muted-dark:#B8C2D0;--accent-dark:#5ED6C0;
@@ -383,6 +417,24 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
   </div>
 </header>
 
+<section class="band dark vk" id="verkenner" aria-labelledby="vk-h">
+  <div class="in">
+    <p class="eyebrow">Ontsluiting met de Fabric data agent</p>
+    <h2 class="hd" id="vk-h">De Verkenner in de praktijk</h2>
+    <p class="sub breed">Een demonstratie op je eigen data verzorgen we graag in een gesprek. Hieronder zie je hoe de Verkenner vragen beantwoordt op basis van voorbeelddata.</p>
+    <p class="links"><a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a></p>
+    <div class="vk-steps" id="vk-steps" aria-hidden="true"></div>
+    <div class="vk-grid">
+      <div class="vk-ql" id="vk-ql"></div>
+      <div class="vk-panel">
+        <div class="vk-ph"><b><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="6" width="12" height="9" rx="3" fill="none" stroke="var(--muted-dark)" stroke-width="1.4"/><circle cx="8" cy="10.5" r="1.2" fill="var(--accent-dark)"/><circle cx="12" cy="10.5" r="1.2" fill="var(--accent-dark)"/><path d="M10 3v3" stroke="var(--muted-dark)" stroke-width="1.4"/></svg>De Verkenner</b><span>Microsoft Fabric · alle gekoppelde bronnen</span></div>
+        <div class="vk-body dxa" id="vk-body" role="region" aria-label="Antwoord van de Verkenner" tabindex="0" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="note">Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026. De antwoorden zijn ter illustratie en geen echte uitkomsten.</p>
+  </div>
+</section>
+
 <section class="band light" id="oplevert" aria-labelledby="opl">
   <div class="in">
     <h2 class="hd" id="opl">Wat het oplevert</h2>
@@ -416,25 +468,6 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
         <tr><td>Toegang geregeld per bestand</td><td>Toegang per rol, in je eigen omgeving</td></tr>
       </tbody>
     </table>
-  </div>
-</section>
-
-<section class="band dark" id="ontsluiting">
-  <div class="in">
-    <p class="eyebrow">Ontsluiting met de Fabric data agent</p>
-    <h2 class="hd">De Verkenner in de praktijk</h2>
-    <p class="sub breed">Een demonstratie op je eigen data verzorgen we graag in een gesprek. Hieronder zie je hoe de Verkenner vragen beantwoordt op basis van voorbeelddata.</p>
-    <p class="links"><a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a></p>
-    <div class="dgrid">
-      <div>
-        <div class="qs" id="qs"></div>
-        <p class="note">De voorbeelddata gaat over taxiritten in New York. De antwoorden zijn ter illustratie en geen echte uitkomsten.</p>
-      </div>
-      <div class="chat">
-        <div class="chead"><svg width="28" height="28" viewBox="-40 -40 80 140" aria-hidden="true"><use href="#robot"/></svg>De Verkenner<small>Teams · Copilot</small></div>
-        <div class="cbody" id="cbody" aria-live="polite"></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -582,7 +615,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
   <div class="in c">
     <h2 class="hd" id="wnt">Waarom nu</h2>
     <p class="sub breed">Elke maand waarin rapportages handmatig worden samengesteld, kost tijd die niet terugkomt. De Verkenner levert direct tijdwinst op in processen die nu veel uren vragen. Die tijd kan je organisatie besteden aan werk dat waarde toevoegt.</p>
-    <div class="btns"><a class="btn" href="#ontsluiting">Probeer de agent</a><a class="btn out" href="#inrichting">Bekijk de werkwijze</a></div>
+    <div class="btns"><a class="btn" href="#verkenner">Probeer de agent</a><a class="btn out" href="#inrichting">Bekijk de werkwijze</a></div>
   </div>
 </section>
 </main>
@@ -644,38 +677,81 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
     stop: '<circle cx="22" cy="22" r="22" fill="var(--accent)"/><path d="M22 11 l10 4 v7 q0 8 -10 12 q-10 -4 -10 -12 v-7z M18 19 l8 8 M26 19 l-8 8" stroke="var(--surface)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
   };
   document.querySelectorAll('#trust .tr').forEach(el => el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 44 44" aria-hidden="true">${ic[el.dataset.ic] || ''}</svg>`));
-
-  /* chat demo */
-  const nl = (n, d = 0) => n.toLocaleString('nl-NL', {minimumFractionDigits: d, maximumFractionDigits: d});
-  const bars = (rows, fmt) => {
-    const max = Math.max(...rows.map(r => r[1]));
-    return '<div class="bars">' + rows.map(r => `<div class="brow${r[1] === max ? ' top' : ''}"><span>${r[0]}</span><i style="width:${(r[1] / max * 100).toFixed(1)}%"></i><span>${fmt(r[1])}</span></div>`).join('') + '</div>';
-  };
-  const hours = [14,13,13,13,14,14,14,15,15,16,16,17,17,17,18,19,18,17,15,14,13,13,14,14];
-  const Q = [
-    {q: 'Hoeveel ritten waren er per maand?', a: 'Mei was de drukste maand, met ongeveer 3,7 miljoen ritten.',
-     x: bars([['Januari',2.96],['Februari',2.99],['Maart',3.58],['April',3.51],['Mei',3.72],['Juni',3.54]], v => nl(v, 2) + ' mln')},
-    {q: 'Welke 10 wijken hadden de meeste omzet vorige maand?', a: 'JFK Airport staat bovenaan, met ruim twee keer zoveel omzet als de nummer twee.',
-     x: bars([['JFK Airport',9.8],['LaGuardia',4.6],['Midtown Center',3.9],['Upper East Side S.',3.5],['Midtown East',3.1],['Times Sq',2.9],['Upper East Side N.',2.8],['Penn Station',2.6],['Murray Hill',2.4],['Lincoln Square E.',2.2]], v => '$' + nl(v, 1) + ' mln')},
-    {q: 'Wat is het gemiddelde fooipercentage per stadsdeel?', a: 'In Manhattan wordt het meeste fooi gegeven: gemiddeld 18,5% van de ritprijs.',
-     x: bars([['Manhattan',18.5],['Brooklyn',15.2],['Queens',13.9],['Bronx',9.1],['Staten Island',8.4]], v => nl(v, 1) + '%')},
-    {q: 'Op welk uur van de dag duurt een rit het langst?', a: 'Tussen 15:00 en 16:00 duurt een rit het langst: gemiddeld circa 19 minuten.',
-     x: '<div class="cols">' + hours.map(h => `<i class="${h === 19 ? 'top' : ''}" style="height:${(h - 10) / 9 * 100}%"></i>`).join('') + '</div><div class="axis"><span>00:00</span><span>12:00</span><span>23:00</span></div>'},
-    {q: 'Wat voor weer was het op 3 maart?', a: 'Deze vraag kan ik niet beantwoorden, omdat weergegevens ontbreken in de beschikbare data. Met een aanvullend datacontract kunnen ze worden ontsloten.', x: ''}
-  ];
-  const qs = document.getElementById('qs'), body = document.getElementById('cbody');
-  qs.innerHTML = Q.map((o, i) => `<button type="button" id="q${i}" data-i="${i}" aria-pressed="false">${o.q}</button>`).join('');
-  let ct = null;
-  const ask = (i, instant) => {
-    const o = Q[i]; clearTimeout(ct);
-    qs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
-    const ans = `<div class="msg bot">${o.a}${o.x}</div>`;
-    body.innerHTML = `<div class="msg me">${o.q}</div>` + (instant || reduce ? ans : '<div class="msg bot" style="width:auto"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="vh">De Verkenner typt…</span></div>');
-    if (!instant && !reduce) ct = setTimeout(() => { body.lastElementChild.outerHTML = ans; }, 900);
-  };
-  qs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(+b.dataset.i, false); });
-  ask(1, true);
 }
+</script>
+<script>
+/* demo met de Verkenner: vragen en antwoorden staan in Q; de kaart in de hero toont dezelfde cijfers als vraag 1 */
+(function(){
+  var Q=[
+   {step:0,q:"Hoe staat het bedrijf er vandaag voor?",steps:6,sec:18,
+    html:"<p>Over alle gekoppelde bronnen heen vragen <b>twee punten aandacht</b>: de marge op open offertes ligt onder de norm, en de retouren deze week liggen boven de norm. De rest is op koers.</p><ul><li><b>Verkoop:</b> 3 open offertes, € 12.130; marge met de inkoopprijzen van vandaag 26,5% (norm 28%)</li><li><b>Inkoop:</b> 3 producten zijn per 1 december duurder geworden</li><li><b>Operatie:</b> 5.764 orders in week 51, 7,9 orders per uur; retouren 4,1% (norm 3,5%)</li><li><b>Volledigheid:</b> 14 van de 15 dagrapporten ontvangen; Utrecht vrijdag ontbreekt</li><li><b>Bronnen:</b> offertes en facturen, inkoopprijzen, dagrapporten van drie vestigingen</li></ul><p>Resultaatbestand: <span class='lnk'>stand_van_zaken.json</span>.</p>",
+    table:{name:"stand_van_zaken.json",cols:[["ABC","domein"],["ABC","kengetal"],["1.2","waarde"],["1.2","norm"],["ABC","status"]],rows:[["Verkoop","marge_open_offertes_pct",26.5,28,"onder norm"],["Verkoop","waarde_open_offertes",12130,"","-"],["Inkoop","prijsstijgingen_deze_maand",3,"","aandacht"],["Operatie","orders_week_51",5764,"","-"],["Operatie","orders_per_uur",7.9,7.9,"op koers"],["Operatie","retour_pct",4.1,3.5,"boven norm"],["Operatie","dagrapporten_ontvangen",14,15,"1 ontbreekt"]]}},
+   {step:1,q:"Welke offertes halen de marge niet meer?",steps:4,sec:12,
+    html:"<p>Twee open offertes komen <b>onder de norm van 28%</b>, omdat ze in november zijn opgesteld met de oude inkoopprijzen. Samen kost dat <b>€ 510 marge</b>.</p><ul><li><b>OF-2627, Bouwbedrijf Hendriks:</b> 25,5% in plaats van 32,3%; softshell jas van Noordtex +10,0%</li><li><b>OF-2623, Transport Bakker:</b> 23,6% in plaats van 29,3%; veiligheidsschoen van SafeStep +8,0%</li><li><b>OF-2630</b> haalt de norm nog (29,4%)</li><li><b>Basis:</b> 2 resultaatrijen</li></ul><p>Resultaatbestand: <span class='lnk'>offertes_onder_norm.json</span>.</p>",
+    table:{name:"offertes_onder_norm.json",cols:[["ABC","offerte_nr"],["ABC","klant"],["1.2","marge_bij_offerte_pct"],["1.2","marge_nu_pct"],["ABC","oorzaak"]],rows:[["OF-2627","Bouwbedrijf Hendriks",32.3,25.5,"inkoop Noordtex +10,0%"],["OF-2623","Transport Bakker",29.3,23.6,"inkoop SafeStep +8,0%"]]}},
+   {step:1,q:"Waarom zijn de retouren hoog?",steps:5,sec:15,
+    html:"<p>De retouren zitten vooral in <b>Zwolle: 6,9%</b> in plaats van gemiddeld 3,2%. Volgens de dagrapporten gaat het om <b>softshell jassen met een maatafwijking</b> uit de nieuwe levering van Noordtex (61 van de 112 retouren).</p><ul><li><b>Verband met inkoop:</b> dezelfde leverancier, Noordtex, verhoogde per 1 december ook de prijs van deze jas met 10%</li><li><b>Groningen en Utrecht:</b> 2,9% en 3,0%, binnen de norm</li><li><b>Basis:</b> 14 dagrapporten van week 51 en 60 van week 47 t/m 50</li></ul><p>Resultaatbestand: <span class='lnk'>retouren_week51.json</span>.</p>",
+    table:{name:"retouren_week51.json",cols:[["ABC","vestiging"],["123","retouren"],["1.2","retour_pct"],["1.2","gemiddeld_wk47_50"],["ABC","belangrijkste_oorzaak"]],rows:[["Zwolle",112,6.9,3.2,"maatafwijking softshell jas, Noordtex"],["Groningen",60,2.9,2.8,"-"],["Utrecht",62,3,3.1,"-"]]}},
+   {step:1,q:"Wat verwacht ik volgende week?",steps:6,sec:19,
+    html:"<p>Voor week 52 (21 t/m 24 december, vier werkdagen) verwacht ik circa <b>4.620 orders</b>. Daarvoor is ongeveer <b>586 uur</b> nodig; er staat <b>640 uur</b> ingepland.</p><ul><li><b>Berekening:</b> orders per dag van week 51, met de daling van 8% in dezelfde week vorig jaar, en 7,9 orders per uur</li><li><b>Ruimte:</b> Groningen 25 uur, Utrecht 21 uur, Zwolle 8 uur</li><li><b>Risico:</b> maandag 21 december komt een nieuwe levering softshell jassen van Noordtex binnen, bestemd voor Zwolle</li><li><b>Basis:</b> 3 resultaatrijen</li></ul><p>Resultaatbestand: <span class='lnk'>prognose_week52.json</span> en de visualisatie <span class='lnk'>uren_week52_chart.json</span>.</p>",
+    table:{name:"prognose_week52.json",cols:[["ABC","vestiging"],["123","verwachte_orders"],["123","uren_nodig"],["123","uren_ingepland"],["123","verschil"]],rows:[["Groningen",1542,195,220,25],["Zwolle",1189,152,160,8],["Utrecht",1891,239,260,21]]},
+    chart:{title:"Uren week 52: nodig en ingepland",labels:["Groningen","Zwolle","Utrecht"],series:[[195,152,239],[220,160,260]],names:["Nodig","Ingepland"],min:0,max:300,ticks:[0,100,200,300],ylab:"Uren"}},
+   {step:2,q:"Wat moet ik nu doen?",steps:5,sec:16,
+    html:"<p>Op basis van de stand van vandaag en de prognose zijn er <b>vier acties</b>, alle vier nog op tijd uit te voeren. Twee ervan raken dezelfde leverancier: Noordtex.</p><ul><li><b>OF-2627:</b> met € 48,13 per jas (+3,5%) haalt de offerte 28,0% marge, +€ 196</li><li><b>OF-2623:</b> met € 61,53 per paar (+6,1%) of de oude inkoopprijs van SafeStep haalt de offerte de norm, +€ 141</li><li><b>Planning week 52:</b> 46 uur minder inplannen in Groningen en Utrecht</li><li><b>Basis:</b> 4 actieregels</li></ul><p>Resultaatbestand: <span class='lnk'>acties_week52.json</span>.</p>",
+    table:{name:"acties_week52.json",cols:[["ABC","actie"],["ABC","uiterlijk"],["ABC","effect"]],rows:[["prijs OF-2627 naar 48,13","2026-12-18","+196 marge"],["SafeStep: oude prijs OF-2623","2026-12-22","+141 marge"],["46 uur minder inplannen","2026-12-18","-46 uur"],["levering Noordtex controleren","2026-12-21","minder retouren"]]},
+    dec:{items:["<b>Vandaag:</b> stuur Bouwbedrijf Hendriks een aangepaste offerte OF-2627 tegen € 48,13 per jas, zonder extra korting.","<b>Vóór 22 december:</b> vraag SafeStep de oude inkoopprijs voor OF-2623; lukt dat niet, pas de prijs aan naar € 61,53.","<b>Vandaag:</b> plan in Groningen 25 uur en in Utrecht 21 uur minder in voor week 52.","<b>Maandag 21 december:</b> controleer de levering softshell jassen op maat voordat die naar Zwolle gaat, en bespreek met Noordtex zowel de prijsstijging als de maatafwijking."],eff:"Effect: +€ 337 marge op de open offertes, 46 uur minder ingepland en minder retouren in de week voor kerst."}}
+  ];
+  function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function table(t){
+    var h='<div class="dxa-tbl" role="region" aria-label="Resultaattabel '+esc(t.name)+'" tabindex="0"><div class="dxa-tbl-h"><b>'+esc(t.name)+'</b><div class="rt">Showing '+t.rows.length+' of '+t.rows.length+' rows<span class="dxa-search" aria-hidden="true"><svg class="dxa-ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor"/><path d="M10.5 10.5l3.5 3.5" stroke="currentColor"/></svg>Search data...</span></div></div><table><thead><tr><th class="n"><svg class="dxa-ic" viewBox="0 0 16 16" role="img" aria-label="rij"><rect x="2.5" y="3.5" width="11" height="9" fill="none" stroke="#424242"/><path d="M2.5 6.5h11M2.5 9.5h11M6.5 3.5v9" stroke="#424242"/></svg></th>';
+    t.cols.forEach(function(c){h+='<th><sup>'+c[0]+'</sup> '+esc(c[1])+'</th>'});
+    h+='</tr></thead><tbody>';
+    t.rows.forEach(function(r,i){h+='<tr><td class="n">'+(i+1)+'</td>';r.forEach(function(v){h+='<td>'+esc(v)+'</td>'});h+='</tr>'});
+    return h+'</tbody></table></div>';
+  }
+  var COL=['var(--chart)','var(--chart2)','#0e6a52'];
+  function chart(c){
+    var W=760,H=300,L=56,R=16,Tp=12,B=40,pw=W-L-R,ph=H-Tp-B,s='';
+    var y=function(v){return Tp+ph-(v-c.min)/(c.max-c.min)*ph};
+    c.ticks.forEach(function(t){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="#e0e0e0"/><text x="'+(L-8)+'" y="'+(y(t)+4)+'" font-size="12" text-anchor="end" fill="#616161">'+t+'</text>'});
+    var n=c.labels.length,slot=pw/n,k=c.series.length,bw=Math.min(46,slot*0.6/k);
+    c.labels.forEach(function(lb,i){
+      var cx=L+slot*i+slot/2;
+      c.series.forEach(function(ser,j){var x=cx-bw*k/2+bw*j,v=ser[i];s+='<rect x="'+x+'" y="'+y(v)+'" width="'+(bw-2)+'" height="'+(y(c.min)-y(v))+'" fill="'+COL[j]+'"><title>'+lb+': '+v+'</title></rect>'});
+      s+='<text x="'+cx+'" y="'+(H-B+18)+'" font-size="12" text-anchor="middle" fill="#616161">'+lb+'</text>';
+    });
+    if(c.norm!=null){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(c.norm)+'" y2="'+y(c.norm)+'" stroke="#c4314b" stroke-dasharray="5 4"/><text x="'+(W-R)+'" y="'+(y(c.norm)-6)+'" font-size="12" text-anchor="end" fill="#c4314b">norm '+c.norm+'%</text>'}
+    s+='<text transform="translate(14 '+(Tp+ph/2)+') rotate(-90)" font-size="12" text-anchor="middle" fill="#424242">'+c.ylab+'</text>';
+    var lg=c.names?'<div class="lg">'+c.names.map(function(nm,j){return '<span><i style="background:'+COL[j]+'"></i>'+nm+'</span>'}).join('')+'</div>':'';
+    return '<div class="dxa-chart"><h4>'+esc(c.title)+'</h4><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(c.title)+'">'+s+'</svg>'+lg+'</div>';
+  }
+  function answer(it){
+    return '<div class="dxa-a">'+it.html+(it.table?table(it.table):'')+(it.chart?chart(it.chart):'')+
+      '<div class="dxa-actions"><span class="dxa-btn"><svg class="dxa-ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" d="M9.5 2.5h4v4M13.5 2.5l-5 5M7 3.5H2.5v10h10V9"/></svg>Expand response</span>'+
+      '<svg class="dxa-ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" d="M2.5 7.5h2.5v6H2.5zM5 7.5l3-5c1 0 1.7.8 1.5 2L9 7h4c.8 0 1.3.7 1.1 1.4l-1.2 4.4c-.2.5-.6.7-1.1.7H5"/></svg>'+
+      '<svg class="dxa-ic" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(180deg)"><path fill="none" stroke="currentColor" d="M2.5 7.5h2.5v6H2.5zM5 7.5l3-5c1 0 1.7.8 1.5 2L9 7h4c.8 0 1.3.7 1.1 1.4l-1.2 4.4c-.2.5-.6.7-1.1.7H5"/></svg></div>'+
+      '<div class="dxa-foot"><span>'+it.steps+' steps completed <svg class="dxa-ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" d="M4 6l4 4 4-4"/></svg></span><span><svg class="dxa-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor"/></svg>Response time: '+it.sec+' sec</span></div></div>';
+  }
+  function decision(d){return '<div class="dxa-dec"><p class="h">Beslissing</p><ol>'+d.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="eff">'+d.eff+'</p></div>'}
+  function full(it){if(!it.dec)return answer(it);var a=answer(it);var i=a.indexOf('<div class="dxa-actions">');return a.slice(0,i)+decision(it.dec)+a.slice(i)}
+  var ql=document.getElementById('vk-ql'),body=document.getElementById('vk-body'),steps=document.getElementById('vk-steps'),seen={},timer=null;
+  var groups=[[0,"Bekijken"],[1,"Doorvragen"],[2,"Beslissen"]];
+  function renderList(active){ql.innerHTML='';
+    groups.forEach(function(g){ql.insertAdjacentHTML('beforeend','<h3>'+g[1]+'</h3>');
+      Q.forEach(function(it,i){if(it.step!==g[0])return;var b=document.createElement('button');b.type='button';
+        b.innerHTML='<i>'+(i+1)+'</i><span>'+esc(it.q)+'</span>';b.setAttribute('aria-pressed',i===active);
+        if(seen[i])b.classList.add('seen');
+        var nxt=-1;for(var j=0;j<Q.length;j++){if(!seen[j]){nxt=j;break}} if(i===nxt)b.classList.add('next');
+        b.onclick=function(){show(i)};ql.appendChild(b)})});}
+  function renderSteps(){var allAsk=seen[1]&&seen[2]&&seen[3];var st=[!!seen[0],!!allAsk,!!seen[4]];var names=['Bekijken','Doorvragen','Beslissen'];
+    var on=st.indexOf(false);steps.innerHTML=names.map(function(n,i){return '<span class="'+(st[i]?'done':(i===on?'on':''))+'"><i>'+(st[i]?'✓':i+1)+'</i>'+n+'</span>'}).join('<b>›</b>');}
+  function show(i,instant){var it=Q[i],reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;clearTimeout(timer);seen[i]=true;renderList(i);renderSteps();
+    if(!instant)ql.querySelector('[aria-pressed=true]').focus({preventScroll:true}); /* de lijst is opnieuw opgebouwd: focus behouden */
+    body.innerHTML='<div class="vk-q"><span>'+esc(it.q)+'</span></div><div class="vk-think"><i></i><i></i><i></i><span>Bezig met analyseren…</span></div>';body.scrollTop=0;
+    if(!instant&&window.innerWidth<=960){document.querySelector('.vk-panel').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
+    timer=setTimeout(function(){body.querySelector('.vk-think').outerHTML=full(it)},(instant||reduce)?0:800);}
+  show(0,true);
+})();
 </script>
 </body>
 </html>
