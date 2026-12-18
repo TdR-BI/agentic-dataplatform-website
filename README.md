@@ -6,7 +6,7 @@ Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankel
 
 | Bestand of map | Wat |
 |---|---|
-| `index.html` | Hoofdpagina, met eigen opmaak en interactie (kostenkeuze, chatdemo) erin |
+| `index.html` | Hoofdpagina, met eigen opmaak en interactie (kostenkeuze, demo van de Verkenner) erin |
 | `*.html` (vijf) | Artikelpagina's, één per zoekwoord |
 | `assets/basis.css`, `assets/menu.js` | Gedeeld door alle pagina's: kleurenpalet (CSS-variabelen), lettertype, menu (met mobiel menu en uitklapmenu Artikelen), skiplink |
 | `assets/artikel.css` | Opmaak van de artikelpagina's |
@@ -35,10 +35,10 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 
 | Sectie | Wat staat erin |
 |---|---|
-| Overzicht | Hero met productbeeld (fundament + brons, zilver, goud) en vier kerncijfers |
+| Overzicht | Hero met een voorbeeldantwoord van de Verkenner en vier kerncijfers |
+| De Verkenner in de praktijk | Demo in drie stappen: bekijken, doorvragen, beslissen |
 | Wat het oplevert | Drie blokken |
 | Wat je krijgt | Voor wie, doorlooptijd, bronnen, en de tabel "Huidige situatie" tegenover "Met het platform" |
-| De Verkenner in de praktijk | Chatdemo met de Verkenner op New Yorkse taxidata |
 | Onze werkwijze in zes stappen | Procesbalk met zes stappen |
 | Mensen bepalen, agents voeren uit | De mens, de Bouwer en de Verkenner |
 | Veiligheid en zeggenschap | Zes uitgangspunten |
@@ -70,7 +70,7 @@ Zakelijk en feitelijk, met "je". Koppen zijn beschrijvend en hebben geen punt aa
 ## Let op: voorbeeldinhoud
 
 - **Kosten:** de bedragen staan in het object `KOSTEN` onderin `index.html`. Pas je een bedrag aan, werk dan ook de totalen per maand en per jaar in dat object bij, en de datum in de kleine lettertjes.
-- **Chatdemo:** de antwoorden en cijfers zijn voorbeelden, geen echte uitkomsten. Ze staan in de array `Q` onderin `index.html`.
+- **Demo van de Verkenner:** het bedrijf, de antwoorden en de cijfers zijn fictief. Ze staan in de array `Q` in het laatste script van `index.html`. De kaart in de hero toont dezelfde cijfers als vraag 1; wijzig ze altijd samen.
 
 ## Online zetten met GitHub Pages
 
