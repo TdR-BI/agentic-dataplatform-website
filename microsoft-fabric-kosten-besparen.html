@@ -10,7 +10,7 @@
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Agentic Dataplatform">
 <meta property="og:title" content="Microsoft Fabric kosten besparen">
-<meta property="og:description" content="Pauzeer de rekenkracht buiten kantoortijd en houd je budget in de gaten. Vijf praktische tips.">
+<meta property="og:description" content="Pauzeer de rekenkracht buiten kantoortijd en bewaak je budget. Vijf maatregelen toegelicht.">
 <meta property="og:url" content="https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-kosten-besparen.html">
 <meta property="og:image" content="https://tdr-bi.github.io/agentic-dataplatform-website/assets/og/microsoft-fabric-kosten-besparen.png">
 <meta property="og:image:width" content="1200">
@@ -33,9 +33,9 @@
      "mainEntityOfPage": "https://tdr-bi.github.io/agentic-dataplatform-website/microsoft-fabric-kosten-besparen.html",
      "publisher": {"@type": "Organization", "@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#organisatie", "name": "Agentic Dataplatform", "logo": "https://tdr-bi.github.io/agentic-dataplatform-website/assets/apple-touch-icon.png"}, "isPartOf": {"@id": "https://tdr-bi.github.io/agentic-dataplatform-website/#website"}},
     {"@type": "FAQPage", "inLanguage": "nl-NL", "mainEntity": [
-      {"@type": "Question", "name": "Wat gebeurt er met mijn data als de Fabric-capaciteit gepauzeerd is?", "acceptedAnswer": {"@type": "Answer", "text": "De data blijft gewoon bewaard in OneLake. Wel kun je de rapporten en andere onderdelen op die capaciteit niet gebruiken totdat de capaciteit weer aan staat."}},
-      {"@type": "Question", "name": "Kan ik een Fabric-capaciteit automatisch pauzeren?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, met een vast schema dat de capaciteit pauzeert en weer aanzet. In het Agentic Dataplatform stel je dat schema in tijdens de inrichting."}},
-      {"@type": "Question", "name": "Hoeveel bespaar ik met pauzeren?", "acceptedAnswer": {"@type": "Answer", "text": "Dat hangt af van je gebruik. Staat de capaciteit alleen op werkdagen van 07:00 tot 19:00 aan, dan draait hij 60 van de 168 uur per week, ongeveer 36 procent van de tijd. Voor een F2 in West-Europa is dat ongeveer € 105 in plaats van € 293 per maand. Opslag betaal je wel altijd."}}
+      {"@type": "Question", "name": "Wat gebeurt er met mijn data als de Fabric-capaciteit gepauzeerd is?", "acceptedAnswer": {"@type": "Answer", "text": "De data blijft bewaard in OneLake. Rapporten en andere onderdelen op die capaciteit zijn pas weer beschikbaar wanneer de capaciteit is ingeschakeld."}},
+      {"@type": "Question", "name": "Kan ik een Fabric-capaciteit automatisch pauzeren?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, met een vast schema dat de capaciteit pauzeert en weer inschakelt. In het Agentic Dataplatform wordt dat schema bij de inrichting ingesteld."}},
+      {"@type": "Question", "name": "Hoeveel bespaar ik met pauzeren?", "acceptedAnswer": {"@type": "Answer", "text": "Dat hangt af van je gebruik. Een capaciteit die alleen op werkdagen van 07:00 tot 19:00 is ingeschakeld, is 60 van de 168 uur per week actief. Voor een F2 in West-Europa is dat ongeveer € 105 in plaats van € 293 per maand. De kosten voor opslag lopen altijd door."}}
     ]},
     {"@type": "BreadcrumbList", "itemListElement": [
       {"@type": "ListItem", "position": 1, "name": "Agentic Dataplatform", "item": "https://tdr-bi.github.io/agentic-dataplatform-website/"},
@@ -68,11 +68,11 @@
 <header class="band dark top">
   <div class="in">
     <div class="crumbs"><a href="index.html">Agentic Dataplatform</a><span>›</span><span>Microsoft Fabric kosten besparen</span></div>
-    <h1>Microsoft Fabric kosten besparen.</h1>
-    <p class="lead">Rekenkracht die niemand gebruikt, hoef je niet te betalen. Vijf manieren om je Fabric-rekening in de hand te houden, zonder in te leveren op snelheid.</p>
+    <h1>Microsoft Fabric kosten besparen</h1>
+    <p class="lead">Ongebruikte rekenkracht leidt tot onnodige kosten. Deze pagina beschrijft vijf maatregelen om de kosten van Microsoft Fabric te beheersen.</p>
     <div class="meta">
-      <div><b>60 van 168</b><span>uur per week aan, in een voorbeeldschema</span></div>
-      <div><b>≈ 36%</b><span>van de tijd draait de rekenkracht</span></div>
+      <div><b>60 van 168</b><span>uur per week ingeschakeld, in een voorbeeldschema</span></div>
+      <div><b>≈ 36%</b><span>van de tijd is de rekenkracht actief</span></div>
     </div>
   </div>
 </header>
@@ -82,27 +82,27 @@
     <aside class="toc" aria-label="Op deze pagina">
       <b>Op deze pagina</b>
       <ol>
-        <li><a href="#waarvoor">Waar betaal je voor?</a></li>
-        <li><a href="#prijzen">Wat kost een capaciteit?</a></li>
+        <li><a href="#waarvoor">Opbouw van de kosten</a></li>
+        <li><a href="#prijzen">Prijzen per capaciteit</a></li>
         <li><a href="#pauzeren">1. Pauzeer buiten kantoortijd</a></li>
-        <li><a href="#klein">2. Begin klein</a></li>
+        <li><a href="#klein">2. Begin met een kleine capaciteit</a></li>
         <li><a href="#budget">3. Budget met waarschuwingen</a></li>
         <li><a href="#test">4. Test apart van productie</a></li>
         <li><a href="#reserveren">5. Reserveren bij continu gebruik</a></li>
       </ol>
     </aside>
     <article class="prose">
-      <p class="callout">Wil je weten wat een compleet platform per maand kost? <a href="index.html#kosten">Kies je bedrijfsgrootte op de hoofdpagina</a> en bekijk de kosten per onderdeel.</p>
+      <p class="callout">De kosten van het volledige platform staan op de hoofdpagina. <a href="index.html#kosten">Kies het profiel van je organisatie</a> en bekijk de kosten per onderdeel.</p>
 
-      <h2 id="waarvoor">Waar betaal je voor in Microsoft Fabric?</h2>
-      <p>De kosten van Microsoft Fabric bestaan grofweg uit twee delen:</p>
+      <h2 id="waarvoor">Opbouw van de kosten van Microsoft Fabric</h2>
+      <p>De kosten van Microsoft Fabric bestaan hoofdzakelijk uit twee delen:</p>
       <ul>
-        <li><strong>Rekenkracht (capaciteit).</strong> Bij betalen naar gebruik betaal je voor de tijd dat de capaciteit aan staat. Hoe groter de capaciteit, hoe hoger het tarief.</li>
+        <li><strong>Rekenkracht (capaciteit).</strong> Bij betalen naar gebruik betaal je voor de tijd dat de capaciteit is ingeschakeld. Een grotere capaciteit heeft een hoger tarief.</li>
         <li><strong>Opslag.</strong> De data in OneLake, in West-Europa € 0,0219 per GB per maand (hot). Die betaal je ook als de capaciteit gepauzeerd is.</li>
       </ul>
-      <p>De rekenkracht is meestal de grootste post, en daar valt ook het meest te besparen.</p>
+      <p>De rekenkracht is doorgaans de grootste kostenpost en biedt ook de meeste ruimte om te besparen.</p>
 
-      <h2 id="prijzen">Wat kost een Fabric-capaciteit?</h2>
+      <h2 id="prijzen">Prijzen per Fabric-capaciteit</h2>
       <p>Een capaciteit heet F2, F4, F8 en zo verder: het getal is het aantal capaciteitseenheden (CU). Bij betalen naar gebruik kost één CU in West-Europa € 0,2005 per uur. Een F2 kost dus € 0,40 per uur, een F64 € 12,83.</p>
       <div class="tbl" tabindex="0" role="region" aria-label="Prijzen per capaciteit"><table>
         <thead><tr><th>Capaciteit</th><th>Per uur</th><th>Per maand, altijd aan</th><th>Per maand, met pauzeschema</th><th>Per maand, 1 jaar gereserveerd</th></tr></thead>
@@ -114,30 +114,30 @@
         </tbody>
       </table></div>
       <p class="note">Bron: Azure Retail Prices API van Microsoft, regio West-Europa, catalogusprijzen in euro zonder btw, opgehaald op 11 december 2026. Een maand is gerekend als 730 uur; het pauzeschema is 60 van de 168 uur per week aan (werkdagen 07:00–19:00). Je eigen prijs kan afwijken door contractkorting of valuta. Actuele prijzen staan op de <a href="https://azure.microsoft.com/nl-nl/pricing/details/microsoft-fabric/" rel="noopener">prijspagina van Microsoft Fabric</a>.</p>
-      <div class="callout"><b>Rekenvoorbeeld</b><p>Een F2 die altijd aan staat, kost ongeveer € 293 per maand. Met het pauzeschema hierboven is dat ongeveer € 105: zo'n 64 procent minder. Een reservering voor een jaar (€ 174) is dan duurder, omdat je die ook betaalt als de capaciteit slaapt.</p></div>
+      <div class="callout"><b>Rekenvoorbeeld</b><p>Een F2 die altijd is ingeschakeld, kost ongeveer € 293 per maand. Met het genoemde pauzeschema is dat ongeveer € 105, circa 64 procent minder. Een reservering voor een jaar (€ 174) is dan duurder, omdat je die ook tijdens pauzes betaalt.</p></div>
 
       <h2 id="pauzeren">1. Pauzeer de rekenkracht buiten kantoortijd</h2>
-      <p>Een capaciteit die je per uur betaalt, kun je pauzeren. Zolang hij gepauzeerd is, betaal je niet voor rekenkracht. Gebruikt niemand het platform 's nachts of in het weekend, dan kun je hem die uren dus net zo goed laten slapen.</p>
+      <p>Een capaciteit die per uur wordt afgerekend, is te pauzeren. Tijdens een pauze betaal je niet voor rekenkracht. Wordt het platform 's nachts en in het weekend niet gebruikt, dan vervallen de kosten voor die uren.</p>
       <figure class="fig">
         <div class="week" id="week"></div>
         <div class="dax"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
-        <figcaption>Voorbeeldschema: alleen aan op werkdagen van 07:00 tot 19:00. Zeegroen is aan, grijs is gepauzeerd. Dat is 60 van de 168 uur per week.</figcaption>
+        <figcaption>Voorbeeldschema: alleen ingeschakeld op werkdagen van 07:00 tot 19:00. Zeegroen is ingeschakeld, donkerblauw is gepauzeerd. Dat is 60 van de 168 uur per week.</figcaption>
       </figure>
-      <div class="callout"><b>Let op</b><p>Terwijl de capaciteit gepauzeerd is, zijn rapporten en andere onderdelen op die capaciteit niet beschikbaar. Kies het schema dus rond de uren dat mensen echt werken, en laat geplande taken binnen die uren draaien.</p></div>
+      <div class="callout"><b>Aandachtspunt</b><p>Tijdens een pauze zijn rapporten en andere onderdelen op de capaciteit niet beschikbaar. Stem het schema daarom af op de werktijden en plan verwerkingen binnen die uren.</p></div>
 
-      <h2 id="klein">2. Begin klein en schaal op</h2>
-      <p>Fabric-capaciteiten zijn er in verschillende groottes. Begin met een kleine capaciteit voor een eerste onderwerp of een demo, en vergroot hem pas als je merkt dat het nodig is. Een capaciteit van formaat veranderen kan later.</p>
+      <h2 id="klein">2. Begin met een kleine capaciteit</h2>
+      <p>Fabric-capaciteiten zijn beschikbaar in verschillende groottes. Begin met een kleine capaciteit voor een eerste onderwerp en vergroot die wanneer het gebruik daarom vraagt. De grootte is later aan te passen.</p>
 
       <h2 id="budget">3. Stel een budget in met waarschuwingen</h2>
-      <p>In Azure kun je een maandbudget instellen met waarschuwingen, bijvoorbeeld bij 80 procent. Dan hoor je het voordat de rekening uit de hand loopt, en niet pas aan het eind van de maand.</p>
+      <p>In Azure kun je een maandbudget instellen met waarschuwingen, bijvoorbeeld bij 80 procent. Je ontvangt dan een melding voordat het budget wordt bereikt.</p>
 
       <h2 id="test">4. Houd test apart van productie</h2>
-      <p>Een testomgeving heeft meestal minder rekenkracht nodig dan productie, en mag vaker slapen. Door ze gescheiden te houden, kun je per omgeving de juiste grootte en het juiste schema kiezen.</p>
+      <p>Een testomgeving heeft meestal minder rekenkracht nodig dan productie, en kan vaker worden gepauzeerd. Met gescheiden omgevingen kies je per omgeving de passende grootte en het passende schema.</p>
 
       <h2 id="reserveren">5. Reserveren bij continu gebruik</h2>
-      <p>Draait een capaciteit vrijwel de hele dag en week, dan is een reservering goedkoper dan per uur betalen. Met de prijzen hierboven kost een reservering voor een jaar ongeveer 59 procent van altijd-aan per uur. Vuistregel: staat de capaciteit meer dan zo'n 59 procent van de tijd aan, dan loont reserveren; staat hij minder aan, dan is pauzeren voordeliger. Reken het voor je eigen situatie na.</p>
+      <p>Is een capaciteit vrijwel permanent ingeschakeld, dan is een reservering goedkoper dan betalen per uur. Een reservering voor een jaar kost ongeveer 59 procent van het bedrag bij permanent gebruik per uur. Is de capaciteit meer dan 59 procent van de tijd ingeschakeld, dan is reserveren voordeliger. Bij minder gebruik is pauzeren voordeliger.</p>
 
-      <h2 id="platform">Hoe het Agentic Dataplatform dit regelt</h2>
+      <h2 id="platform">Kostenbeheersing in het Agentic Dataplatform</h2>
       <div class="tbl"><table>
         <thead><tr><th>Maatregel</th><th>Hoe het is geregeld</th></tr></thead>
         <tbody>
@@ -154,16 +154,16 @@
 
 <section class="band light" aria-labelledby="faqt">
   <div class="in">
-    <h2 class="hd" id="faqt">Veelgestelde vragen.</h2>
+    <h2 class="hd" id="faqt">Veelgestelde vragen</h2>
     <div class="faq">
-      <div><h3>Wat gebeurt er met mijn data als de Fabric-capaciteit gepauzeerd is?</h3><p>De data blijft gewoon bewaard in OneLake. Wel kun je de rapporten en andere onderdelen op die capaciteit niet gebruiken totdat de capaciteit weer aan staat.</p></div>
-      <div><h3>Kan ik een Fabric-capaciteit automatisch pauzeren?</h3><p>Ja, met een vast schema dat de capaciteit pauzeert en weer aanzet. In het Agentic Dataplatform stel je dat schema in tijdens de inrichting.</p></div>
-      <div><h3>Hoeveel bespaar ik met pauzeren?</h3><p>Dat hangt af van je gebruik. Staat de capaciteit alleen op werkdagen van 07:00 tot 19:00 aan, dan draait hij 60 van de 168 uur per week, ongeveer 36 procent van de tijd. Voor een F2 in West-Europa is dat ongeveer € 105 in plaats van € 293 per maand. Opslag betaal je wel altijd.</p></div>
+      <div><h3>Wat gebeurt er met mijn data als de Fabric-capaciteit gepauzeerd is?</h3><p>De data blijft bewaard in OneLake. Rapporten en andere onderdelen op die capaciteit zijn pas weer beschikbaar wanneer de capaciteit is ingeschakeld.</p></div>
+      <div><h3>Kan ik een Fabric-capaciteit automatisch pauzeren?</h3><p>Ja, met een vast schema dat de capaciteit pauzeert en weer inschakelt. In het Agentic Dataplatform wordt dat schema bij de inrichting ingesteld.</p></div>
+      <div><h3>Hoeveel bespaar ik met pauzeren?</h3><p>Dat hangt af van je gebruik. Een capaciteit die alleen op werkdagen van 07:00 tot 19:00 is ingeschakeld, is 60 van de 168 uur per week actief. Voor een F2 in West-Europa is dat ongeveer € 105 in plaats van € 293 per maand. De kosten voor opslag lopen altijd door.</p></div>
     </div>
     <div class="rel">
-      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>In één ochtend, in zes stappen.</span></a>
+      <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>De werkwijze in zes stappen.</span></a>
       <a href="fabric-data-agent.html"><b>Fabric data agent</b><span>Vragen stellen aan je data, ook in Teams.</span></a>
-      <a href="medallion-architectuur.html"><b>Medallion-architectuur</b><span>Brons, zilver en goud uitgelegd.</span></a>
+      <a href="medallion-architectuur.html"><b>Medallion-architectuur</b><span>Brons, zilver en goud toegelicht.</span></a>
       <a href="ai-data-engineering.html"><b>AI data engineering</b><span>Een dataplatform bouwen met AI-agents.</span></a>
     </div>
   </div>
@@ -171,15 +171,15 @@
 
 <section class="band dark end">
   <div class="in">
-    <h2 class="hd">Zuinig vanaf dag één.</h2>
-    <p class="lead">Pauzeschema en budget regelen we meteen bij de inrichting. Bekijk op de hoofdpagina wat het platform per maand kost.</p>
+    <h2 class="hd">Bekijk de kosten per profiel</h2>
+    <p class="lead">Het pauzeschema en het budget worden bij de inrichting ingesteld. Op de hoofdpagina staan de maandelijkse kosten voor drie profielen.</p>
     <div class="btns"><a class="btn" href="index.html#kosten">Bekijk de kosten</a><a class="btn out" href="index.html">Naar de hoofdpagina</a></div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="in"><span>Agentic Dataplatform. Mens aan het roer, AI aan het werk.</span><span><a href="index.html">Home</a> · <a href="microsoft-fabric-inrichten.html">Fabric inrichten</a> · <a href="fabric-data-agent.html">Data agent</a> · <a href="medallion-architectuur.html">Medallion</a> · <a href="microsoft-fabric-kosten-besparen.html">Kosten</a> · <a href="ai-data-engineering.html">AI-engineering</a></span></div>
+  <div class="in"><span>Agentic Dataplatform op Microsoft Fabric</span><span><a href="index.html">Home</a> · <a href="microsoft-fabric-inrichten.html">Fabric inrichten</a> · <a href="fabric-data-agent.html">Data agent</a> · <a href="medallion-architectuur.html">Medallion</a> · <a href="microsoft-fabric-kosten-besparen.html">Kosten</a> · <a href="ai-data-engineering.html">AI-engineering</a></span></div>
 </footer>
 
 <script>

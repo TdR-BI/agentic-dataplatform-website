@@ -36,18 +36,18 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 | Sectie | Wat staat erin |
 |---|---|
 | Overzicht | Hero met productbeeld (fundament + brons, zilver, goud) en vier kerncijfers |
-| Wat het je oplevert | Drie blokken |
-| Wat je daarvoor krijgt | Voor wie, hoe snel, welke bronnen, en de tabel "Nu" tegenover "Na de overstap" |
-| Demo | Chatdemo met de Verkenner op New Yorkse taxidata |
-| Zo werken we samen | Procesbalk met zes stappen |
-| Rolspelers | De mens, de Bouwer en de Verkenner |
-| Vertrouwen | Zes uitgangspunten |
-| Wat kost het? | Keuzeknop Klein, Middelgroot of Groot met kosten per post |
-| Van jou | Eigendom, zelf verder bouwen, hulp |
-| Highlights | Carrousel met vijf kaarten, elk naar een artikel |
+| Wat het oplevert | Drie blokken |
+| Wat je krijgt | Voor wie, doorlooptijd, bronnen, en de tabel "Huidige situatie" tegenover "Met het platform" |
+| De Verkenner in de praktijk | Chatdemo met de Verkenner op New Yorkse taxidata |
+| Onze werkwijze in zes stappen | Procesbalk met zes stappen |
+| Mensen bepalen, agents voeren uit | De mens, de Bouwer en de Verkenner |
+| Veiligheid en zeggenschap | Zes uitgangspunten |
+| Kosten | Keuzeknop Klein, Middelgroot of Groot met kosten per post |
+| Eigendom en beheer | Eigendom, zelfstandig uitbreiden, ondersteuning |
+| Wat het platform doet | Carrousel met vijf kaarten, elk naar een artikel |
 | Vragen | Vijf inklapbare vragen, één per zoekwoord |
-| Lees verder | Vijf kaarten naar de artikelen |
-| Waarom nu? | Afsluiting |
+| Verdiepende artikelen | Vijf kaarten naar de artikelen |
+| Waarom nu | Afsluiting |
 
 De details (inrichting, kosten, medallion-lagen) staan op de artikelpagina's.
 
@@ -62,6 +62,10 @@ De details (inrichting, kosten, medallion-lagen) staan op de artikelpagina's.
 | `ai-data-engineering.html` | AI data engineering / dataplatform bouwen met AI-agents |
 
 De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden staat in `SEO-ZOEKWOORDEN.md`. Pas je een pagina aan, zet dan de datum bij die pagina in `sitemap.xml` (`lastmod`) op de dag van de wijziging. De prijzen op de kostenpagina zijn een momentopname; werk ze af en toe bij. Voeg je een pagina toe, zet hem dan ook in `sitemap.xml`, in het uitklapmenu Artikelen en de footer van alle pagina's, in het blok "Lees verder" op `index.html`, en maak een share-afbeelding in `assets/og/`.
+
+## Schrijfstijl
+
+Zakelijk en feitelijk, met "je". Koppen zijn beschrijvend en hebben geen punt aan het eind. Zinnen tellen maximaal circa 25 woorden, zonder spreektaal of beeldspraak. Introduceer bij het eerste gebruik op een pagina de Bouwer ("de AI-agent die je data klaarzet") en de Verkenner ("de AI-agent die je vragen beantwoordt").
 
 ## Let op: voorbeeldinhoud
 
