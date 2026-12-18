@@ -121,7 +121,7 @@ p{margin:0 0 12px}
 .band{padding-block:clamp(40px,4.6vw,66px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .eyebrow{font-size:clamp(15px,1.3vw,17px);font-weight:600;color:var(--mut);margin-bottom:8px}
 .hd{font-size:clamp(26px,2.8vw,38px);font-weight:800;letter-spacing:-.03em}
-.sub{font-size:clamp(16px,1.4vw,18px);color:var(--mut);max-width:60ch;margin-top:12px;font-weight:500;line-height:1.45}
+.sub{font-size:clamp(16px,1.4vw,18px);color:var(--mut);max-width:90ch;margin-top:12px;font-weight:500;line-height:1.45}
 .c{text-align:center}.c .sub{margin-inline:auto}
 .grad{color:var(--accent-dark)}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
@@ -134,7 +134,7 @@ a.more:hover{text-decoration:underline}
 .card:hover a.go{text-decoration:underline}
 /* hero */
 .hero{padding-bottom:0;text-align:center}
-.hero h1{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.035em;max-width:19ch;margin:0 auto}
+.hero h1{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.035em;max-width:30ch;margin:0 auto}
 .render{position:relative;max-width:640px;margin:20px auto 0}
 .render svg{display:block;width:100%;height:auto}
 .render text{font:600 19px Inter,sans-serif;fill:var(--muted-dark)}
@@ -152,7 +152,7 @@ a.more:hover{text-decoration:underline}
 .hl-head h2{font-size:clamp(26px,2.8vw,38px);margin-right:auto}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(290px,80vw);scroll-snap-align:start;border-radius:18px;background:var(--tile);padding:20px;min-height:320px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.card{flex:1 0 min(236px,80vw);scroll-snap-align:start;border-radius:18px;background:var(--tile);padding:20px;min-height:320px;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .card h3{font-size:19px;line-height:1.2;margin-bottom:6px}
 .card p{color:var(--mut);font-size:15px}
 .card a.go{font-size:15px}
@@ -163,8 +163,8 @@ a.more:hover{text-decoration:underline}
 .ctrl button:disabled{opacity:.35;cursor:default}
 .ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--rand);color:var(--ink);font-size:20px;cursor:pointer}
 /* vergelijking en feiten */
-.lees{font-size:clamp(16px,1.3vw,17px);color:var(--mut);max-width:74ch;margin-top:12px;line-height:1.55}
-.slot{font-size:clamp(16px,1.3vw,17px);margin:20px 0 0;max-width:74ch}
+.lees{font-size:clamp(16px,1.3vw,17px);color:var(--mut);max-width:110ch;margin-top:12px;line-height:1.55}
+.slot{font-size:clamp(16px,1.3vw,17px);margin:20px 0 0;max-width:110ch}
 .feiten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin:24px 0 0}
 .feiten dt{font-weight:700;font-size:16px}
 .feiten dd{margin:4px 0 0;color:var(--mut);font-size:15px}
@@ -183,7 +183,7 @@ a.more:hover{text-decoration:underline}
 .proces small{font-size:13px;font-weight:500;color:var(--mut);letter-spacing:0}
 .proces p{color:var(--mut);font-size:14px;margin:0}
 /* kosten */
-.kosten{margin-top:24px;max-width:860px}
+.kosten{margin-top:24px}
 .kz{border:0;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .kz label{position:relative;cursor:pointer;display:block}
 .kz input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -202,13 +202,13 @@ a.more:hover{text-decoration:underline}
 .kt b{font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kt div:last-child b{font-size:15px}
 .kopt{margin-top:14px;font-size:15px}
-.ktech{margin-top:12px;max-width:860px}
+.ktech{margin-top:12px}
 .ktech dl{margin:0;padding-bottom:16px}
 .ktech dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:5px 0;font-size:14px}
 .ktech dt{color:var(--mut)}
 .ktech dd{margin:0}
 .steps.drie{grid-template-columns:repeat(3,minmax(0,1fr))}
-.sub.breed{max-width:68ch}
+.sub.breed{max-width:100ch}
 /* roles */
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
 .role{border-radius:18px;background:var(--tile);padding:20px;text-align:center}
@@ -259,12 +259,13 @@ details{margin-top:24px;border-top:1px solid var(--rand);border-bottom:1px solid
 summary{cursor:pointer;font-weight:600;min-height:46px;display:flex;align-items:center;font-size:16px;list-style:none}
 summary::after{content:"+";margin-left:auto;font-size:21px;font-weight:400}
 details[open] summary::after{content:"−"}
-details p{color:var(--mut);max-width:76ch;padding-bottom:12px;font-size:15px}
+details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
 .faqs{margin-top:22px}
 .faqs details{margin-top:0;border-top:0}
 .faqs details:first-child{border-top:1px solid var(--rand)}
 .faqs details p{padding-bottom:0;margin-bottom:8px}
 .faqs details p:last-child{padding-bottom:12px}
+@media(min-width:1400px){.ctrl,.rprog{display:none}}
 @media(prefers-reduced-motion:reduce){.float,.dots i{animation:none!important}html{scroll-behavior:auto}}
 @media(max-width:960px){
 .roles,.trust,.feiten{grid-template-columns:minmax(0,1fr)}

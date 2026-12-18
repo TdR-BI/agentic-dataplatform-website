@@ -11,8 +11,8 @@ a{color:var(--link)}
 .crumbs{font-size:14px;color:var(--muted-dark);margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap}
 .crumbs a{color:var(--muted-dark);text-decoration:none}
 .crumbs a:hover{color:var(--bg)}
-.top h1{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.03em;max-width:22ch}
-.top .lead{font-size:clamp(16px,1.4vw,18px);color:var(--muted-dark);max-width:60ch;margin-top:14px;font-weight:500;line-height:1.4}
+.top h1{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.03em;max-width:none}
+.top .lead{font-size:clamp(16px,1.4vw,18px);color:var(--muted-dark);max-width:90ch;margin-top:14px;font-weight:500;line-height:1.4}
 .meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line-dark)}
 .meta b{display:block;font-size:clamp(20px,2vw,24px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .meta span{color:var(--muted-dark);font-size:14px}
@@ -23,7 +23,8 @@ a{color:var(--link)}
 .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .toc a{color:var(--ink);text-decoration:none;opacity:.75}
 .toc a:hover{opacity:1;text-decoration:underline}
-.prose{max-width:720px}
+.prose{max-width:none}
+.prose>p,.prose>ul,.prose>ol{max-width:100ch}
 .prose h2{font-size:clamp(22px,2.2vw,27px);margin:40px 0 12px}
 .prose h2:first-child{margin-top:0}
 .prose h3{font-size:18px;margin:22px 0 6px}
@@ -63,7 +64,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .week div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:var(--muted-dark)}
 .dax{display:flex;justify-content:space-between;font-size:13px;color:var(--muted-dark);margin:6px 0 0 calc(3em + 10px)}
 .big{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1}
-.chatfig{display:grid;gap:10px;max-width:560px}
+.chatfig{display:grid;gap:10px;max-width:760px}
 .chatfig .q{justify-self:end;background:var(--accent);color:var(--surface);padding:10px 16px;border-radius:18px 18px 6px 18px;font-size:15px}
 .chatfig .a{justify-self:start;background:var(--line-dark);padding:12px 16px;border-radius:18px 18px 18px 6px;font-size:15px;width:90%}
 .chatfig .rows{display:grid;gap:6px;margin-top:10px}
@@ -78,7 +79,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .faq p{color:var(--mut);margin:0;font-size:15px}
 .hd{font-size:clamp(26px,2.8vw,36px);font-weight:800;letter-spacing:-.03em}
 .end{text-align:center}
-.end .lead{color:var(--muted-dark);font-size:clamp(16px,1.4vw,18px);max-width:54ch;margin:12px auto 0}
+.end .lead{color:var(--muted-dark);font-size:clamp(16px,1.4vw,18px);max-width:80ch;margin:12px auto 0}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;justify-content:center}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:960px){

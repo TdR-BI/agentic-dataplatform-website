@@ -18,7 +18,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 img,svg{max-width:100%}
-.in{max-width:1080px;margin:0 auto}
+.in{max-width:1360px;margin:0 auto}
 .dark{background:var(--ink);color:var(--bg);--mut:var(--muted-dark);--rand:var(--line-dark);--link:var(--accent-dark);--link-hover:var(--accent-dark);--tile:var(--ink-2)}
 .dark :focus-visible{outline-color:var(--accent-dark)}
 .light{background:var(--bg);--tile:var(--surface)}
@@ -40,7 +40,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
 /* Gedeeld door alle pagina's: menu, skiplink, hulpklassen */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lnav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
-.lnav .in{display:flex;align-items:center;gap:22px;min-height:52px;flex-wrap:nowrap;max-width:1080px;margin:0 auto;position:relative}
+.lnav .in{display:flex;align-items:center;gap:22px;min-height:52px;flex-wrap:nowrap;max-width:1360px;margin:0 auto;position:relative}
 .lnav .brand{font-size:17px;font-weight:700;letter-spacing:-.02em;margin-right:auto;color:var(--ink);text-decoration:none;white-space:nowrap}
 .lnav .lk{display:flex;align-items:center;gap:22px;font-size:13px}
 .lnav .lk a,.lnav .ddb{color:var(--ink);text-decoration:none;opacity:.8;padding:8px 0}
