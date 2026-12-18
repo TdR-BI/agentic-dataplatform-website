@@ -230,7 +230,7 @@ a.more:hover{text-decoration:underline}
 .step h3{font-size:17px;line-height:1.2;margin:2px 0 4px}
 .step p{color:var(--mut);font-size:15px;margin:0}
 /* demo met de Verkenner; de dxa-klassen volgen bewust de opmaak van Fabric */
-.vk{--ink-3:#24375A;border-top:1px solid var(--line-dark)}
+.vk{--ink-3:#24375A}
 .vk :focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
 .vk-steps{display:flex;gap:8px;align-items:center;margin:18px 0 0;color:var(--muted-dark);font-size:14px;flex-wrap:wrap}
 .vk-steps span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-dark)}
@@ -398,24 +398,6 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
   </div>
 </header>
 
-<section class="band dark vk" id="verkenner" aria-labelledby="vk-h">
-  <div class="in">
-    <p class="eyebrow">Ontsluiting met de Fabric data agent</p>
-    <h2 class="hd" id="vk-h">De Verkenner in de praktijk</h2>
-    <p class="sub breed">Een demonstratie op je eigen data verzorgen we graag in een gesprek. Hieronder zie je hoe de Verkenner vragen beantwoordt op basis van voorbeelddata.</p>
-    <p class="links"><a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a></p>
-    <div class="vk-steps" id="vk-steps" aria-hidden="true"></div>
-    <div class="vk-grid">
-      <div class="vk-ql" id="vk-ql"></div>
-      <div class="vk-panel">
-        <div class="vk-ph"><b><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="6" width="12" height="9" rx="3" fill="none" stroke="var(--muted-dark)" stroke-width="1.4"/><circle cx="8" cy="10.5" r="1.2" fill="var(--accent-dark)"/><circle cx="12" cy="10.5" r="1.2" fill="var(--accent-dark)"/><path d="M10 3v3" stroke="var(--muted-dark)" stroke-width="1.4"/></svg>De Verkenner</b><span>Microsoft Fabric · alle gekoppelde bronnen</span></div>
-        <div class="vk-body dxa" id="vk-body" role="region" aria-label="Antwoord van de Verkenner" tabindex="0" aria-live="polite"></div>
-      </div>
-    </div>
-    <p class="note">Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026. De antwoorden zijn ter illustratie en geen echte uitkomsten.</p>
-  </div>
-</section>
-
 <section class="band light" id="oplevert" aria-labelledby="opl">
   <div class="in">
     <h2 class="hd" id="opl">Wat het oplevert</h2>
@@ -487,6 +469,24 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
         <h3>De Verkenner</h3><div class="who">Data Exploration Agent in Microsoft Fabric</div><p>Beantwoordt je vragen in het Nederlands of Engels, optioneel ook via Teams en Copilot.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="band dark vk" id="verkenner" aria-labelledby="vk-h">
+  <div class="in">
+    <p class="eyebrow">Ontsluiting met de Fabric data agent</p>
+    <h2 class="hd" id="vk-h">De Verkenner in de praktijk</h2>
+    <p class="sub breed">Een demonstratie op je eigen data verzorgen we graag in een gesprek. Hieronder zie je hoe de Verkenner vragen beantwoordt op basis van voorbeelddata.</p>
+    <p class="links"><a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a></p>
+    <div class="vk-steps" id="vk-steps" aria-hidden="true"></div>
+    <div class="vk-grid">
+      <div class="vk-ql" id="vk-ql"></div>
+      <div class="vk-panel">
+        <div class="vk-ph"><b><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="6" width="12" height="9" rx="3" fill="none" stroke="var(--muted-dark)" stroke-width="1.4"/><circle cx="8" cy="10.5" r="1.2" fill="var(--accent-dark)"/><circle cx="12" cy="10.5" r="1.2" fill="var(--accent-dark)"/><path d="M10 3v3" stroke="var(--muted-dark)" stroke-width="1.4"/></svg>De Verkenner</b><span>Microsoft Fabric · alle gekoppelde bronnen</span></div>
+        <div class="vk-body dxa" id="vk-body" role="region" aria-label="Antwoord van de Verkenner" tabindex="0" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="note">Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026. De antwoorden zijn ter illustratie en geen echte uitkomsten.</p>
   </div>
 </section>
 

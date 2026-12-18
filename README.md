@@ -36,11 +36,11 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 | Sectie | Wat staat erin |
 |---|---|
 | Overzicht | Hero met een voorbeeldantwoord van de Verkenner en vier kerncijfers |
-| De Verkenner in de praktijk | Demo in drie stappen: bekijken, doorvragen, beslissen |
 | Wat het oplevert | Drie blokken |
 | Wat je krijgt | Voor wie, doorlooptijd, bronnen, en de tabel "Huidige situatie" tegenover "Met het platform" |
 | Onze werkwijze in zes stappen | Procesbalk met zes stappen |
 | Mensen bepalen, agents voeren uit | De mens, de Bouwer en de Verkenner |
+| De Verkenner in de praktijk | Demo in drie stappen: bekijken, doorvragen, beslissen |
 | Veiligheid en zeggenschap | Zes uitgangspunten |
 | Kosten | Keuzeknop Klein, Middelgroot of Groot met kosten per post |
 | Eigendom en beheer | Eigendom, zelfstandig uitbreiden, ondersteuning |
