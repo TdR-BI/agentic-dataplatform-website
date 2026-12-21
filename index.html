@@ -294,13 +294,26 @@ a.more:hover{text-decoration:underline}
 .ktech dd{margin:0}
 .steps.drie{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sub.breed{max-width:100ch}
-/* roles */
-.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
-.role{border-radius:18px;background:var(--tile);padding:20px;text-align:center}
-.role svg{width:96px;height:96px;margin:0 auto 6px;display:block}
-.role h3{font-size:19px;margin-bottom:4px}
-.role .who{font-size:14px;color:var(--mut);margin-bottom:6px}
-.role p{color:var(--mut);margin:0;font-size:16px}
+.card a.go{margin-top:2px}
+.card a.go::after{content:"";position:absolute;inset:0;border-radius:18px}
+.card:hover a.go{text-decoration:underline}
+/* highlights */
+.hl-head{display:flex;align-items:end;gap:20px;flex-wrap:wrap}
+.hl-head+.lees{margin-bottom:18px}
+.hl-head h2{font-size:clamp(26px,2.8vw,38px);margin-right:auto}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:1 0 min(236px,80vw);scroll-snap-align:start;border-radius:18px;background:var(--tile);padding:20px;min-height:320px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.card h3{font-size:19px;line-height:1.2;margin-bottom:6px}
+.card p{color:var(--mut);font-size:16px}
+.card a.go{font-size:16px}
+.card svg{margin-top:auto;width:100%;height:130px}
+.ctrl{display:flex;gap:10px}
+.rprog{height:3px;border-radius:2px;background:var(--rand);margin-top:18px;max-width:240px;overflow:hidden}
+.rprog i{display:block;height:100%;background:var(--ink);border-radius:2px;width:20%}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--rand);color:var(--ink);font-size:20px;cursor:pointer}
+@media(min-width:1400px){.ctrl,.rprog{display:none}}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
 .step{border-top:2px solid var(--ink);padding-top:12px}
@@ -374,11 +387,6 @@ a.more:hover{text-decoration:underline}
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
 .tr{border-radius:18px;background:var(--tile);padding:20px}
-.kort{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;font-size:16px}
-.kort li{position:relative;padding-left:30px;color:var(--mut)}
-.kort li b{color:var(--ink)}
-.kort li::before{content:"";position:absolute;left:2px;top:.4em;width:14px;height:8px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
-.kort .more{white-space:nowrap}
 .tr svg{width:34px;height:34px;margin-bottom:8px}
 .tr h3{font-size:17px;line-height:1.2;margin-bottom:6px}
 .tr p{color:var(--mut);margin:0;font-size:16px}
@@ -394,7 +402,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
 .faqs details p:last-child{padding-bottom:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lstage svg,.lstage g,.lopen,.llist,.llist li{transition:none}}
 @media(max-width:960px){
-.roles,.trust,.kort{grid-template-columns:minmax(0,1fr)}
+.trust{grid-template-columns:minmax(0,1fr)}
 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .proces{grid-template-columns:minmax(0,1fr);margin-top:24px}
 .proces li{padding:5px 0 18px 44px}
@@ -504,28 +512,24 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
 
 <section class="band white" id="krijgt" aria-labelledby="krt">
   <div class="in">
-    <h2 class="hd" id="krt">Wat je krijgt</h2>
-    <p class="lees">Een compleet dataplatform in je eigen Microsoft-omgeving, met twee AI-agents die het werk doen. Jij bepaalt wat er nodig is en keurt het resultaat goed. Geschikt voor organisaties die op hun data willen sturen, ook zonder eigen datateam.</p>
-    <div class="roles">
-      <article class="role">
-        <svg viewBox="-80 -50 160 160" aria-hidden="true"><path d="M-36 100 q0 -52 36 -52 q36 0 36 52z" fill="var(--accent)"/><circle cx="0" cy="12" r="26" fill="var(--huid)"/><path d="M-26 6 q4 -30 30 -28 q24 2 22 26 q-10 -14 -52 2z" fill="var(--haar)"/><rect x="22" y="40" width="44" height="58" rx="6" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="3"/><path d="M30 56 l5 5 9 -10 M30 74 l5 5 9 -10" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
-        <h3>De mens</h3><div class="who">Jij en je medewerkers</div><p>Bepaalt welke gegevens nodig zijn en welke vragen beantwoord moeten worden. Keurt het resultaat goed.</p>
-      </article>
-      <article class="role">
-        <svg viewBox="-80 -50 160 160" aria-hidden="true"><use href="#robot"/><path d="M-32 -12 q32 -30 64 0 z" fill="var(--accent)"/><rect x="-36" y="-14" width="72" height="7" rx="3" fill="var(--accent-hover)"/><path d="M26 50 l26 16" stroke="var(--metaal)" stroke-width="8" stroke-linecap="round"/><path d="M52 66 l16 -20 M62 40 a8 8 0 1 0 12 10" stroke="var(--muted)" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
-        <h3>De Bouwer</h3><div class="who">Data Engineering Agent</div><p>Zet elke databron in één dag klaar: haalt de data op, schoont die op, controleert de kwaliteit en legt het resultaat aan je voor.</p>
-      </article>
-      <article class="role">
-        <svg viewBox="-80 -50 160 160" aria-hidden="true"><use href="#robot"/><circle cx="-50" cy="40" r="16" fill="none" stroke="var(--accent)" stroke-width="6"/><path d="M-38 52 l12 10" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/><rect x="30" y="-46" width="48" height="30" rx="12" fill="var(--accent)"/><circle cx="44" cy="-31" r="3" fill="var(--surface)"/><circle cx="54" cy="-31" r="3" fill="var(--surface)"/><circle cx="64" cy="-31" r="3" fill="var(--surface)"/></svg>
-        <h3>De Verkenner</h3><div class="who">Data Exploration Agent in Microsoft Fabric</div><p>Beantwoordt je vragen in gewone taal en legt verbanden tussen al je bronnen. Ook beschikbaar in Teams en Copilot.</p>
-      </article>
+    <div class="hl-head">
+      <h2 id="krt">Wat je krijgt</h2>
+      <div class="ctrl"><button type="button" id="prev" aria-label="Vorige">‹</button><button type="button" id="next" aria-label="Volgende">›</button></div>
     </div>
-    <ul class="kort">
-      <li><b>In één ochtend ingericht</b> volgens een vaste werkwijze</li>
-      <li><b>Lage kosten buiten kantoortijd</b>: de rekenkracht pauzeert automatisch</li>
-      <li><b>Betrouwbare data</b>: de Verkenner gebruikt alleen gecontroleerde data. <a class="more" href="#opbouw">Zo wordt je data opgebouwd ↓</a></li>
-    </ul>
-    <p class="links"><a class="more" href="ai-data-engineering.html">Meer over AI data engineering ›</a><a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a></p>
+    <p class="lees">Een compleet dataplatform in je eigen Microsoft-omgeving, met twee AI-agents die het werk doen. Jij bepaalt wat er nodig is en keurt het resultaat goed. Geschikt voor organisaties die op hun data willen sturen, ook zonder eigen datateam.</p>
+    <div class="rail" id="rail" tabindex="0" aria-label="Wat je krijgt">
+      <article class="card"><h3>Ingericht volgens een vaste werkwijze</h3><p>Het platform staat in één ochtend in je eigen omgeving.</p><a class="more go" href="microsoft-fabric-inrichten.html">Meer over Fabric inrichten ›</a>
+        <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="40" y="30" width="220" height="150" rx="14" fill="var(--ink-2)"/><rect x="40" y="30" width="220" height="24" rx="12" fill="var(--line-dark)"/><circle cx="56" cy="42" r="4" fill="var(--balk)"/><circle cx="70" cy="42" r="4" fill="var(--balk)"/><circle cx="84" cy="42" r="4" fill="var(--accent)"/><g fill="var(--accent)"><circle cx="66" cy="76" r="7"/><circle cx="66" cy="100" r="7"/><circle cx="66" cy="124" r="7"/></g><circle cx="66" cy="148" r="7" fill="var(--accent)"/><g fill="var(--line-dark)"><rect x="84" y="72" width="80" height="8" rx="4"/><rect x="84" y="96" width="100" height="8" rx="4"/><rect x="84" y="120" width="70" height="8" rx="4"/><rect x="84" y="144" width="90" height="8" rx="4"/></g><rect x="190" y="150" width="56" height="20" rx="10" fill="var(--accent)"/></svg></article>
+      <article class="card"><h3>De AI bouwt, jij keurt goed</h3><p>De Bouwer haalt data op, schoont die op en legt het resultaat aan je voor. Productie verandert pas na jouw akkoord.</p><a class="more go" href="ai-data-engineering.html">Meer over AI data engineering ›</a>
+        <svg viewBox="-150 -60 300 200" aria-hidden="true"><use href="#robot"/><path d="M-32 -12 q32 -30 64 0 z" fill="var(--accent)"/><rect x="-36" y="-14" width="72" height="7" rx="3" fill="var(--accent-hover)"/><circle cx="90" cy="20" r="30" fill="var(--accent)"/><path d="M76 20 l10 10 20 -22" stroke="var(--surface)" stroke-width="7" fill="none" stroke-linecap="round"/></svg></article>
+      <article class="card"><h3>Vragen stellen in gewone taal</h3><p>De Verkenner beantwoordt je vragen en legt verbanden tussen al je bronnen. Ook in Teams en Copilot.</p><a class="more go" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a>
+        <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="120" y="30" width="160" height="40" rx="20" fill="var(--accent)"/><rect x="140" y="46" width="110" height="8" rx="4" fill="var(--surface)" opacity=".85"/><rect x="20" y="86" width="200" height="90" rx="20" fill="var(--line-dark)"/><g fill="var(--balk)"><rect x="40" y="104" width="60" height="8" rx="4"/></g><rect x="40" y="124" width="150" height="10" rx="5" fill="var(--goud)"/><rect x="40" y="140" width="110" height="10" rx="5" fill="var(--muted-dark)"/><rect x="40" y="156" width="80" height="10" rx="5" fill="var(--muted-dark)"/></svg></article>
+      <article class="card"><h3>Lage kosten buiten kantoortijd</h3><p>De rekenkracht pauzeert automatisch en een maandbudget bewaakt de uitgaven.</p><a class="more go" href="microsoft-fabric-kosten-besparen.html">Meer over kosten besparen ›</a>
+        <svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="74" fill="none" stroke="var(--line-dark)" stroke-width="22"/><path d="M150 26 A74 74 0 0 1 214 137" fill="none" stroke="var(--accent)" stroke-width="22"/><path d="M128 84 a26 26 0 1 0 34 34 a22 22 0 0 1 -34 -34z" fill="var(--goud)"/></svg></article>
+      <article class="card"><h3>Van ruwe naar betrouwbare data</h3><p>Data doorloopt drie lagen. De Verkenner gebruikt alleen de laatste, gecontroleerde laag.</p><a class="more go" href="#opbouw">Zo wordt je data opgebouwd ↓</a>
+        <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="30" y="120" width="70" height="50" rx="12" fill="var(--brons)"/><rect x="115" y="90" width="70" height="80" rx="12" fill="var(--zilver)"/><rect x="200" y="50" width="70" height="120" rx="12" fill="var(--goud)"/></svg></article>
+    </div>
+    <div class="rprog" aria-hidden="true"><i id="rbar"></i></div>
   </div>
 </section>
 
@@ -716,6 +720,21 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
   addEventListener('scroll', plan, {passive: true}); addEventListener('resize', plan);
   toonLaag(-1); volg();
 
+
+  /* highlights rail */
+  const rail = document.getElementById('rail');
+  const go = d => { const c = rail.querySelector('.card'); rail.scrollBy({left: d * (c.offsetWidth + 20), behavior: reduce ? 'auto' : 'smooth'}); };
+  document.getElementById('prev').addEventListener('click', () => go(-1));
+  document.getElementById('next').addEventListener('click', () => go(1));
+  const pv = document.getElementById('prev'), nx = document.getElementById('next');
+  const rbar = document.getElementById('rbar');
+  const ends = () => {
+    pv.disabled = rail.scrollLeft <= 4; nx.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+    const f = Math.min(1, rail.clientWidth / rail.scrollWidth), m = rail.scrollWidth - rail.clientWidth;
+    rbar.style.width = (f * 100) + '%'; rbar.style.transform = `translateX(${m > 0 ? rail.scrollLeft / m * (1 / f - 1) * 100 : 0}%)`;
+  };
+  rail.addEventListener('scroll', ends, {passive: true}); addEventListener('resize', ends); ends();
+  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
 
   /* kosten: bedragen per maand in hele euro's, [van, tot]. Alleen hier aanpassen; werk dan ook de totalen bij. */
   const KOSTEN = {
