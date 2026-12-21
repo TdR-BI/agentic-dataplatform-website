@@ -838,6 +838,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
     table:{name:"acties_magazijn.json",cols:[["ABC","actie"],["ABC","uiterlijk"],["ABC","effect"]],rows:[["50 snellopers naar gang 1-3","2026-12-19","-160 pickuren per week"],["opbergboxen 30 L en 45 L scheiden","2026-12-19","foutpicks naar ca. 0,4%"],["kleurlabel op beide locaties","2026-12-21","minder verwisselingen"],["snellopers maandelijks herberekenen","2027-01-15","indeling blijft actueel"]]},
     dec:{items:["<b>Zaterdag:</b> verplaats de 50 snellopers naar gang 1 t/m 3, bij de inpaktafels.","<b>Zaterdag:</b> leg Opbergbox 30 L en 45 L in verschillende gangen.","<b>Maandag:</b> geef beide locaties een duidelijk kleurlabel.","<b>Elke maand:</b> vraag de Verkenner welke artikelen nu de snellopers zijn; die verschuiven met het seizoen."],eff:"Effect: circa 25 regels per uur in plaats van 21,6, ongeveer 160 pickuren per week minder en foutpicks van 0,9% naar circa 0,4%."}}
   ];
+  /* RAP: voorbeeld week- en maandrapporten, staat klaar maar wordt nog niet getoond; zet het terug in S om het te tonen */
   var RAP=[
    {step:0,q:"Maak het weekrapport van week 51",steps:6,sec:20,
     html:"<p>Het weekrapport van week 51 is samengesteld uit <b>14 dagrapporten</b> van drie vestigingen. Het dagrapport van Deventer van vrijdag ontbreekt nog; de cijfers van Deventer gaan daarom over vier dagen.</p><ul><li><b>Orders:</b> 6.420, waarvan Tilburg 2.410, Assen 2.140 en Deventer 1.870</li><li><b>Productiviteit:</b> 8,0 orders per uur, gelijk aan vorige week</li><li><b>Op tijd geleverd:</b> 97,2%; Deventer blijft achter met 95,1%</li><li><b>Bronnen:</b> 14 dagrapporten in Excel, met vaste velden en vrije opmerkingen</li></ul><p>Resultaatbestand: <span class='lnk'>weekrapport_week51.json</span>.</p>",
@@ -859,8 +860,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
   var S=[
    {label:"Marges",note:"Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026.",Q:MARGE},
    {label:"Productiviteit",note:"Fictief voorbeeldbedrijf: een metaalbewerker met 42 productiemedewerkers in twee ploegen en urenregistratie per order, peildatum vrijdag 18 december 2026.",Q:PROD},
-   {label:"Order picken",note:"Fictief voorbeeldbedrijf: een webwinkel in huishoudartikelen met één magazijn en 28 orderpickers, peildatum vrijdag 18 december 2026.",Q:PICK},
-   {label:"Week- en maandrapporten",note:"Fictief voorbeeldbedrijf: een distributeur met drie vestigingen die elke dag een dagrapport in Excel aanleveren, peildatum vrijdag 18 december 2026.",Q:RAP}
+   {label:"Order picken",note:"Fictief voorbeeldbedrijf: een webwinkel in huishoudartikelen met één magazijn en 28 orderpickers, peildatum vrijdag 18 december 2026.",Q:PICK}
   ];
   var cur=0,Q=S[0].Q;
   function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
