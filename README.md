@@ -7,7 +7,7 @@ Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankel
 | Bestand of map | Wat |
 |---|---|
 | `index.html` | Hoofdpagina, met eigen opmaak en interactie (film in de hero, demo van de Verkenner, lagen, kostenkeuze) erin |
-| `*.html` (vijf) | Artikelpagina's, één per zoekwoord |
+| `*.html` (zes) | Artikelpagina's, één per onderwerp |
 | `assets/basis.css`, `assets/menu.js` | Gedeeld door alle pagina's: kleurenpalet (CSS-variabelen), lettertype, menu (met mobiel menu en uitklapmenu Artikelen), skiplink |
 | `assets/artikel.css` | Opmaak van de artikelpagina's |
 | `assets/og/` | Share-afbeeldingen (1200×630) per pagina |
@@ -36,18 +36,16 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 | Sectie | Wat staat erin |
 |---|---|
 | Overzicht | Hero met een doorlopend gesprek met de Verkenner (film met vijf vragen) en vier kerncijfers |
-| Wat het oplevert | Drie blokken en de tabel "Huidige situatie" tegenover "Met het platform" |
-| Wat je krijgt | Korte tekst, carrousel met vijf kaarten (elk naar een artikel), voor wie en bronnen |
-| Mensen bepalen, agents voeren uit | De mens, de Bouwer en de Verkenner |
+| Wat het oplevert | Drie blokken, de tabel "Huidige situatie" tegenover "Met het platform" en een link naar het artikel over het verschil |
+| Wat je krijgt | Korte tekst met voor wie, de mens, de Bouwer en de Verkenner, en drie korte punten |
 | Zo wordt je data opgebouwd | De lagen goud, zilver, brons en fundament; de uitleg opent tijdens het scrollen |
 | Onze werkwijze in zes stappen | Procesbalk met zes stappen |
 | Eigendom en beheer | Eigendom, zelfstandig uitbreiden, ondersteuning |
-| Kosten | Keuzeknop Klein, Middelgroot of Groot met kosten per post |
+| Kosten | Keuzeknop Klein, Middelgroot of Groot, het totaal en een uitklapblok met de opbouw |
 | Veiligheid en zeggenschap | Zes uitgangspunten |
-| Het verschil met een standaard implementatie | Tabel "Standaard implementatie" tegenover "Agentic Dataplatform" |
 | De Verkenner in de praktijk | Demo in drie stappen: bekijken, doorvragen, beslissen |
-| Vragen | Vijf inklapbare vragen, één per zoekwoord |
-| Verdiepende artikelen | Vijf kaarten naar de artikelen |
+| Vragen | Zes inklapbare vragen: bronnen en één per zoekwoord |
+| Verdiepende artikelen | Zes kaarten naar de artikelen |
 | Waarom nu | Afsluiting |
 
 De details (inrichting, kosten, medallion-lagen) staan op de artikelpagina's.
@@ -61,6 +59,7 @@ De details (inrichting, kosten, medallion-lagen) staan op de artikelpagina's.
 | `medallion-architectuur.html` | Medallion-architectuur |
 | `microsoft-fabric-kosten-besparen.html` | Microsoft Fabric kosten besparen |
 | `ai-data-engineering.html` | AI data engineering / dataplatform bouwen met AI-agents |
+| `verschil-standaard-implementatie.html` | Fabric-implementatie: standaard of met AI-agents |
 
 De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden staat in `SEO-ZOEKWOORDEN.md`. Pas je een pagina aan, zet dan de datum bij die pagina in `sitemap.xml` (`lastmod`) op de dag van de wijziging. De prijzen op de kostenpagina zijn een momentopname; werk ze af en toe bij. Voeg je een pagina toe, zet hem dan ook in `sitemap.xml`, in het uitklapmenu Artikelen en de footer van alle pagina's, in het blok "Lees verder" op `index.html`, en maak een share-afbeelding in `assets/og/`.
 
