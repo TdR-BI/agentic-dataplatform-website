@@ -409,7 +409,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
 @media(max-width:600px){
 .hstats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .steps,.steps.drie{grid-template-columns:minmax(0,1fr)}
-.verg th,.verg td{padding:9px 10px}
+.verg th,.verg td{padding:9px 10px;hyphens:auto;overflow-wrap:break-word}
 .kz{grid-template-columns:minmax(0,1fr)}
 .kz span{padding:12px 16px}
 .kl li{grid-template-columns:minmax(0,1fr) auto}
@@ -444,7 +444,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
   <div class="in">
     <a class="brand" href="index.html">Agentic Dataplatform</a>
     <div class="lk" id="menu">
-      <a href="#inrichting">Werkwijze</a><a href="#bouwen">Rolverdeling</a><a href="#vertrouwen">Veiligheid</a><a href="#kosten">Kosten</a>
+      <a href="#kosten">Kosten</a><a href="#bouwen">Rolverdeling</a><a href="#vertrouwen">Veiligheid</a><a href="#verschil">Het verschil</a><a href="#inrichting">Werkwijze</a>
       <div class="dd">
         <button type="button" class="ddb" aria-expanded="false" aria-controls="artikelen">Artikelen</button>
         <div class="ddp" id="artikelen"><span class="mh">Artikelen</span><a href="microsoft-fabric-inrichten.html">Microsoft Fabric inrichten</a><a href="fabric-data-agent.html">Fabric data agent</a><a href="medallion-architectuur.html">Medallion-architectuur</a><a href="microsoft-fabric-kosten-besparen.html">Microsoft Fabric kosten besparen</a><a href="ai-data-engineering.html">AI data engineering</a></div>
@@ -507,24 +507,6 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
   </div>
 </section>
 
-<section class="band dark vk" id="verkenner" aria-labelledby="vk-h">
-  <div class="in">
-    <p class="eyebrow">Ontsluiting met de Fabric data agent</p>
-    <h2 class="hd" id="vk-h">De Verkenner in de praktijk</h2>
-    <p class="sub breed">Een demonstratie op je eigen data verzorgen we graag in een gesprek. Hieronder zie je hoe de Verkenner vragen beantwoordt op basis van voorbeelddata.</p>
-    <p class="links"><a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a></p>
-    <div class="vk-steps" id="vk-steps" aria-hidden="true"></div>
-    <div class="vk-grid">
-      <div class="vk-ql" id="vk-ql"></div>
-      <div class="vk-panel">
-        <div class="vk-ph"><b><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="6" width="12" height="9" rx="3" fill="none" stroke="var(--muted-dark)" stroke-width="1.4"/><circle cx="8" cy="10.5" r="1.2" fill="var(--accent-dark)"/><circle cx="12" cy="10.5" r="1.2" fill="var(--accent-dark)"/><path d="M10 3v3" stroke="var(--muted-dark)" stroke-width="1.4"/></svg>De Verkenner</b><span>Microsoft Fabric · alle gekoppelde bronnen</span></div>
-        <div class="vk-body dxa" id="vk-body" role="region" aria-label="Antwoord van de Verkenner" tabindex="0" aria-live="polite"></div>
-      </div>
-    </div>
-    <p class="note">Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026. De antwoorden zijn ter illustratie en geen echte uitkomsten.</p>
-  </div>
-</section>
-
 <section class="band white" id="krijgt" aria-labelledby="krt">
   <div class="in">
     <h2 class="hd" id="krt">Wat je krijgt</h2>
@@ -537,38 +519,40 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
   </div>
 </section>
 
-<section class="band light" id="verschil" aria-labelledby="vst">
+<section class="band light" id="kosten" aria-labelledby="kot">
   <div class="in">
-    <h2 class="hd" id="vst">Het verschil met een standaard implementatie</h2>
-    <p class="sub">Wij richten Microsoft Fabric niet in als maatwerkproject, maar met een vaste werkwijze en AI-agents die het bouwwerk doen. Jij houdt de regie en keurt het resultaat goed.</p>
-    <table class="verg">
-      <caption class="vh">Een standaard implementatie vergeleken met het Agentic Dataplatform</caption>
-      <thead><tr><th scope="col">Standaard implementatie</th><th scope="col">Agentic Dataplatform</th></tr></thead>
-      <tbody>
-        <tr><td>Het platform inrichten duurt weken</td><td>Het platform staat in één ochtend</td></tr>
-        <tr><td>Elke bron wordt met de hand gebouwd</td><td>Elke bron is in één dag geconfigureerd; de Bouwer bouwt, jij keurt goed</td></tr>
-        <tr><td>Prijs op basis van uren, uitkomst vooraf onzeker</td><td>Vaste prijs voor de implementatie</td></tr>
-        <tr><td>Het eindresultaat is een set rapporten</td><td>Je stelt je vragen direct aan de Verkenner</td></tr>
-        <tr><td>Kennis zit bij de bouwers en vertrekt met hen</td><td>Kennis is vastgelegd in het platform, dat van jou is</td></tr>
-        <tr><td>Uitbreiden betekent opnieuw inhuren</td><td>Je breidt zelf uit, met training bij de aankoop</td></tr>
-        <tr><td>Doorontwikkeling is een nieuw project</td><td>Nieuwe versies via het onderhoudsabonnement</td></tr>
-      </tbody>
-    </table>
+    <h2 class="hd" id="kot">Kosten</h2>
+    <p class="sub">Voor de implementatie betaal je ons een vaste prijs. Daarna betaal je alleen de lopende kosten van het platform. Kies het profiel dat bij je organisatie past.</p>
+    <div class="kosten">
+      <fieldset class="kz">
+        <legend class="vh">Kies het profiel van je organisatie</legend>
+        <label><input type="radio" name="profiel" value="klein" checked><span><b>Klein</b><small>mkb, 5–15 gebruikers</small></span></label>
+        <label><input type="radio" name="profiel" value="middel"><span><b>Middelgroot</b><small>afdeling of middelgrote organisatie, 30–150 gebruikers</small></span></label>
+        <label><input type="radio" name="profiel" value="groot"><span><b>Groot</b><small>enterprise, 500+ gebruikers</small></span></label>
+      </fieldset>
+      <ul class="kl" id="kl"></ul>
+      <div class="kt" id="kt" role="status"></div>
+    </div>
+    <p class="kopt">Optioneel: vragen stellen via Teams of Copilot, circa €28–30 per gebruiker per maand.</p>
+    <details class="ktech"><summary>Technische details</summary><dl id="ktech"></dl></details>
+    <p class="note">Schatting op basis van lijstprijzen in West-Europa, exclusief btw en kortingen, december 2026. Exclusief onze implementatieprijs en een eventueel abonnement.</p>
+    <div class="steps drie">
+      <div class="step"><h3>Rekenkracht is de grootste kostenpost</h3><p>De capaciteit pauzeert automatisch buiten kantoortijd.</p></div>
+      <div class="step"><h3>Beperkte AI-kosten</h3><p>Het ontsluiten van een nieuwe databron kost doorgaans enkele tientallen euro's aan AI-gebruik.</p></div>
+      <div class="step"><h3>Voorspelbare uitgaven</h3><p>Je stelt een maandbudget in en ontvangt een melding voordat het wordt bereikt.</p></div>
+    </div>
+    <p class="links"><a class="more" href="microsoft-fabric-kosten-besparen.html">Meer over de kosten van Microsoft Fabric ›</a></p>
   </div>
 </section>
 
-<section class="band light" id="inrichting" aria-labelledby="smt">
+<section class="band white" id="vanjou" aria-labelledby="vjt">
   <div class="in">
-    <h2 class="hd" id="smt">Onze werkwijze in zes stappen</h2>
-    <ol class="proces">
-      <li><h3>Kennismaking</h3><p>We bespreken je doelstellingen en leggen vast welke bronnen we koppelen.</p></li>
-      <li><h3>Inrichting</h3><p>Volgens onze vaste werkwijze staat het platform in één ochtend in je eigen Microsoft-omgeving.</p></li>
-      <li><h3>Ontsluiting</h3><p>Je beschrijft in gewone taal welke gegevens je nodig hebt; een agent stelt daar een datacontract van op. De Bouwer zet de data klaar en jij keurt het resultaat goed.</p></li>
-      <li><h3>Overdracht</h3><p>We trainen je medewerkers en leveren documentatie, zodat je organisatie zelfstandig verder kan.</p></li>
-      <li><h3>Gebruik</h3><p>Je stelt je vragen aan de Verkenner en ontvangt binnen een halve minuut antwoord.</p></li>
-      <li><h3>Beheer <small>(optioneel)</small></h3><p>Met een abonnement houden wij het platform actueel en lossen we verstoringen op.</p></li>
-    </ol>
-    <p class="links"><a class="more" href="microsoft-fabric-inrichten.html">Meer over Microsoft Fabric inrichten ›</a></p>
+    <h2 class="hd" id="vjt">Eigendom en beheer na de oplevering</h2>
+    <div class="trust">
+      <div class="tr"><h3>Het platform en de data blijven van jou</h3><p>Wat wij voor je beheren, dragen we op verzoek aan je over.</p></div>
+      <div class="tr"><h3>Zelfstandig uitbreiden</h3><p>Met een datacontract ontsluit de Bouwer een nieuwe bron. Hoe je een datacontract opstelt, is onderdeel van de training bij de aankoop. Wij adviseren desgewenst, maar het kan ook zelfstandig.</p></div>
+      <div class="tr"><h3>Ondersteuning wanneer nodig</h3><p>Met een onderhoudsabonnement verhelpen wij verstoringen en ontvang je nieuwe versies. Zonder abonnement blijft het platform volledig werken.</p></div>
+    </div>
   </div>
 </section>
 
@@ -656,40 +640,56 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
   </div>
 </section>
 
-<section class="band light" id="kosten" aria-labelledby="kot">
+<section class="band light" id="verschil" aria-labelledby="vst">
   <div class="in">
-    <h2 class="hd" id="kot">Kosten</h2>
-    <p class="sub">Voor de implementatie betaal je ons een vaste prijs. Daarna betaal je alleen de lopende kosten van het platform. Kies het profiel dat bij je organisatie past.</p>
-    <div class="kosten">
-      <fieldset class="kz">
-        <legend class="vh">Kies het profiel van je organisatie</legend>
-        <label><input type="radio" name="profiel" value="klein" checked><span><b>Klein</b><small>mkb, 5–15 gebruikers</small></span></label>
-        <label><input type="radio" name="profiel" value="middel"><span><b>Middelgroot</b><small>afdeling of middelgrote organisatie, 30–150 gebruikers</small></span></label>
-        <label><input type="radio" name="profiel" value="groot"><span><b>Groot</b><small>enterprise, 500+ gebruikers</small></span></label>
-      </fieldset>
-      <ul class="kl" id="kl"></ul>
-      <div class="kt" id="kt" role="status"></div>
-    </div>
-    <p class="kopt">Optioneel: vragen stellen via Teams of Copilot, circa €28–30 per gebruiker per maand.</p>
-    <details class="ktech"><summary>Technische details</summary><dl id="ktech"></dl></details>
-    <p class="note">Schatting op basis van lijstprijzen in West-Europa, exclusief btw en kortingen, december 2026. Exclusief onze implementatieprijs en een eventueel abonnement.</p>
-    <div class="steps drie">
-      <div class="step"><h3>Rekenkracht is de grootste kostenpost</h3><p>De capaciteit pauzeert automatisch buiten kantoortijd.</p></div>
-      <div class="step"><h3>Beperkte AI-kosten</h3><p>Het ontsluiten van een nieuwe databron kost doorgaans enkele tientallen euro's aan AI-gebruik.</p></div>
-      <div class="step"><h3>Voorspelbare uitgaven</h3><p>Je stelt een maandbudget in en ontvangt een melding voordat het wordt bereikt.</p></div>
-    </div>
-    <p class="links"><a class="more" href="microsoft-fabric-kosten-besparen.html">Meer over de kosten van Microsoft Fabric ›</a></p>
+    <h2 class="hd" id="vst">Het verschil met een standaard implementatie</h2>
+    <p class="sub">Wij richten Microsoft Fabric niet in als maatwerkproject, maar met een vaste werkwijze en AI-agents die het bouwwerk doen. Jij houdt de regie en keurt het resultaat goed.</p>
+    <table class="verg">
+      <caption class="vh">Een standaard implementatie vergeleken met het Agentic Dataplatform</caption>
+      <thead><tr><th scope="col">Standaard implementatie</th><th scope="col">Agentic Dataplatform</th></tr></thead>
+      <tbody>
+        <tr><td>Het platform inrichten duurt weken</td><td>Het platform staat in één ochtend</td></tr>
+        <tr><td>Elke bron wordt met de hand gebouwd</td><td>Elke bron is in één dag geconfigureerd; de Bouwer bouwt, jij keurt goed</td></tr>
+        <tr><td>Prijs op basis van uren, uitkomst vooraf onzeker</td><td>Vaste prijs voor de implementatie</td></tr>
+        <tr><td>Het eindresultaat is een set rapporten</td><td>Je stelt je vragen direct aan de Verkenner</td></tr>
+        <tr><td>Kennis zit bij de bouwers en vertrekt met hen</td><td>Kennis is vastgelegd in het platform, dat van jou is</td></tr>
+        <tr><td>Uitbreiden betekent opnieuw inhuren</td><td>Je breidt zelf uit, met training bij de aankoop</td></tr>
+        <tr><td>Doorontwikkeling is een nieuw project</td><td>Nieuwe versies via het onderhouds&shy;abonnement</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<section class="band white" id="vanjou" aria-labelledby="vjt">
+<section class="band white" id="inrichting" aria-labelledby="smt">
   <div class="in">
-    <h2 class="hd" id="vjt">Eigendom en beheer na de oplevering</h2>
-    <div class="trust">
-      <div class="tr"><h3>Het platform en de data blijven van jou</h3><p>Wat wij voor je beheren, dragen we op verzoek aan je over.</p></div>
-      <div class="tr"><h3>Zelfstandig uitbreiden</h3><p>Met een datacontract ontsluit de Bouwer een nieuwe bron. Hoe je een datacontract opstelt, is onderdeel van de training bij de aankoop. Wij adviseren desgewenst, maar het kan ook zelfstandig.</p></div>
-      <div class="tr"><h3>Ondersteuning wanneer nodig</h3><p>Met een onderhoudsabonnement verhelpen wij verstoringen en ontvang je nieuwe versies. Zonder abonnement blijft het platform volledig werken.</p></div>
+    <h2 class="hd" id="smt">Onze werkwijze in zes stappen</h2>
+    <ol class="proces">
+      <li><h3>Kennismaking</h3><p>We bespreken je doelstellingen en leggen vast welke bronnen we koppelen.</p></li>
+      <li><h3>Inrichting</h3><p>Volgens onze vaste werkwijze staat het platform in één ochtend in je eigen Microsoft-omgeving.</p></li>
+      <li><h3>Ontsluiting</h3><p>Je beschrijft in gewone taal welke gegevens je nodig hebt; een agent stelt daar een datacontract van op. De Bouwer zet de data klaar en jij keurt het resultaat goed.</p></li>
+      <li><h3>Overdracht</h3><p>We trainen je medewerkers en leveren documentatie, zodat je organisatie zelfstandig verder kan.</p></li>
+      <li><h3>Gebruik</h3><p>Je stelt je vragen aan de Verkenner en ontvangt binnen een halve minuut antwoord.</p></li>
+      <li><h3>Beheer <small>(optioneel)</small></h3><p>Met een abonnement houden wij het platform actueel en lossen we verstoringen op.</p></li>
+    </ol>
+    <p class="links"><a class="more" href="microsoft-fabric-inrichten.html">Meer over Microsoft Fabric inrichten ›</a></p>
+  </div>
+</section>
+
+<section class="band dark vk" id="verkenner" aria-labelledby="vk-h">
+  <div class="in">
+    <p class="eyebrow">Ontsluiting met de Fabric data agent</p>
+    <h2 class="hd" id="vk-h">De Verkenner in de praktijk</h2>
+    <p class="sub breed">Een demonstratie op je eigen data verzorgen we graag in een gesprek. Hieronder zie je hoe de Verkenner vragen beantwoordt op basis van voorbeelddata.</p>
+    <p class="links"><a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a></p>
+    <div class="vk-steps" id="vk-steps" aria-hidden="true"></div>
+    <div class="vk-grid">
+      <div class="vk-ql" id="vk-ql"></div>
+      <div class="vk-panel">
+        <div class="vk-ph"><b><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="6" width="12" height="9" rx="3" fill="none" stroke="var(--muted-dark)" stroke-width="1.4"/><circle cx="8" cy="10.5" r="1.2" fill="var(--accent-dark)"/><circle cx="12" cy="10.5" r="1.2" fill="var(--accent-dark)"/><path d="M10 3v3" stroke="var(--muted-dark)" stroke-width="1.4"/></svg>De Verkenner</b><span>Microsoft Fabric · alle gekoppelde bronnen</span></div>
+        <div class="vk-body dxa" id="vk-body" role="region" aria-label="Antwoord van de Verkenner" tabindex="0" aria-live="polite"></div>
+      </div>
     </div>
+    <p class="note">Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026. De antwoorden zijn ter illustratie en geen echte uitkomsten.</p>
   </div>
 </section>
 
