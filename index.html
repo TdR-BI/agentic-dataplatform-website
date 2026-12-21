@@ -133,11 +133,11 @@ a.more:hover{text-decoration:underline}
 .card a.go::after{content:"";position:absolute;inset:0;border-radius:18px}
 .card:hover a.go{text-decoration:underline}
 /* hero */
-.hero{padding-bottom:0;text-align:center}
+.hero{text-align:center}
 .hero .sub{margin-inline:auto}
 .hero .btns{justify-content:center}
 .hero h1{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.035em;max-width:30ch;margin:0 auto}
-/* lagen: blijven in beeld tijdens het scrollen; per laag opent de uitleg */
+/* lagen in de sectie opbouw: blijven in beeld tijdens het scrollen; per laag opent de uitleg */
 .lagen{margin-top:28px;text-align:left}
 .lstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;max-width:1000px;margin:0 auto;min-height:410px}
 .lstage svg{display:block;width:100%;max-width:400px;margin-left:auto}
@@ -146,7 +146,7 @@ a.more:hover{text-decoration:underline}
 .lagen.aan .lstage g.op{transform:translateY(-32px)}
 .llist{list-style:none;margin:0;padding:0}
 .llist li{border-left:3px solid var(--line-dark);padding-left:18px;transition:border-color .3s}
-.llist h2{font-size:17px;letter-spacing:-.01em;line-height:1.25}
+.llist h3{font-size:17px;letter-spacing:-.01em;line-height:1.25}
 .llist button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 0;border:0;background:none;color:var(--muted-dark);font:inherit;font-weight:600;letter-spacing:inherit;text-align:left;cursor:pointer}
 .llist button:hover{color:var(--bg)}
 .llist i{flex:none;width:14px;height:14px;border-radius:4px;background:var(--c)}
@@ -158,7 +158,7 @@ a.more:hover{text-decoration:underline}
 .lagen.aan li.act button,.lagen.aan:not(.kies) li button{color:var(--bg)}
 .lagen.aan:not(.kies) li{border-color:var(--c)}
 .lagen.aan li:not(.act) .lopen{grid-template-rows:0fr;visibility:hidden}
-/* beginstand: lagen in het midden, namen verschijnen bij scrollen of toetsenbordfocus */
+/* beginstand: lagen in het midden tot ze vast in beeld staan; namen verschijnen dan, of bij toetsenbordfocus */
 @media(min-width:761px){
 .lstage svg{transition:transform .6s ease}
 .llist{transition:opacity .4s ease}
@@ -177,7 +177,7 @@ a.more:hover{text-decoration:underline}
 .lagen.aan{min-height:calc(560px + 120vh)}
 .lagen.aan .lstage{top:60px}
 }
-.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:1px solid var(--line-dark);padding:22px 0 32px;margin-top:24px}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:1px solid var(--line-dark);padding-top:22px;margin-top:40px}
 .hstats b{display:block;font-size:clamp(20px,2vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
 .hstats span{color:var(--muted-dark);font-size:14px}
 /* highlights */
@@ -401,21 +401,6 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
     <h1>Je eigen data, direct te bevragen om <span class="grad">tijdig bij te sturen</span></h1>
     <p class="sub">Leg een plan, order of scenario voor aan je bedrijfsdata en zie direct wat er geregeld moet worden, wat het kost en wanneer. Zonder eigen datateam, in je eigen Microsoft-omgeving.</p>
     <div class="btns"><a class="btn" href="#verkenner">Probeer de agent</a><a class="btn out" href="#inrichting">Bekijk de werkwijze</a></div>
-    <div class="lagen" id="lagen">
-      <div class="lstage">
-        <svg viewBox="225 -20 450 535" aria-hidden="true"><ellipse cx="450" cy="472" rx="222" ry="34" fill="var(--ink-2)"/><g data-laag="3"><path d="M250,370 L450,470 V504 L250,404Z" fill="var(--fundament-2)"/><path d="M650,370 L450,470 V504 L650,404Z" fill="var(--fundament-3)"/><path d="M450,270 L650,370 L450,470 L250,370Z" fill="var(--line-dark)"/><path d="M490,290 L290,390 M410,290 L610,390" stroke="var(--accent)" stroke-width="1.5"/><path d="M530,310 L330,410 M370,310 L570,410" stroke="var(--accent)" stroke-width="1.5"/><path d="M570,330 L370,430 M330,330 L530,430" stroke="var(--accent)" stroke-width="1.5"/><path d="M610,350 L410,450 M290,350 L490,450" stroke="var(--accent)" stroke-width="1.5"/></g><g data-laag="2"><path d="M250,270 L450,370 V388 L250,288Z" fill="var(--brons-2)"/><path d="M650,270 L450,370 V388 L650,288Z" fill="var(--brons-3)"/><path d="M450,170 L650,270 L450,370 L250,270Z" fill="var(--brons)"/></g><g data-laag="1"><path d="M250,195 L450,295 V313 L250,213Z" fill="var(--zilver-2)"/><path d="M650,195 L450,295 V313 L650,213Z" fill="var(--zilver-3)"/><path d="M450,95 L650,195 L450,295 L250,195Z" fill="var(--zilver)"/></g><g data-laag="0"><path d="M250,120 L450,220 V238 L250,138Z" fill="var(--goud-2)"/><path d="M650,120 L450,220 V238 L650,138Z" fill="var(--goud-3)"/><path d="M450,20 L650,120 L450,220 L250,120Z" fill="var(--goud)"/></g></svg>
-        <ul class="llist">
-          <li style="--c:var(--goud)"><h2><button type="button" aria-expanded="true" aria-controls="laag-goud"><i></i>Goud</button></h2>
-            <div class="lopen" id="laag-goud"><div><p><b>Betrouwbare data voor je vragen</b>De data is ingedeeld naar de vragen van je organisatie, met één definitie per begrip. De Verkenner, de AI-agent die je vragen beantwoordt, gebruikt alleen deze laag.</p></div></div></li>
-          <li style="--c:var(--zilver)"><h2><button type="button" aria-expanded="true" aria-controls="laag-zilver"><i></i>Zilver</button></h2>
-            <div class="lopen" id="laag-zilver"><div><p><b>Opgeschoonde en gecontroleerde data</b>Dubbele regels en fouten worden verwijderd en bronnen worden gekoppeld. Bij een ernstige fout stopt de verwerking, zodat onjuiste data niet doorstroomt.</p></div></div></li>
-          <li style="--c:var(--brons)"><h2><button type="button" aria-expanded="true" aria-controls="laag-brons"><i></i>Brons</button></h2>
-            <div class="lopen" id="laag-brons"><div><p><b>De oorspronkelijke data</b>De gegevens worden ongewijzigd bewaard zoals je bronnen ze aanleveren. Een fout in de verwerking is daardoor te herstellen vanuit het origineel.</p></div></div></li>
-          <li style="--c:var(--accent)"><h2><button type="button" aria-expanded="true" aria-controls="laag-fundament"><i></i>Fundament</button></h2>
-            <div class="lopen" id="laag-fundament"><div><p><b>Je eigen Microsoft-omgeving</b>Het platform staat in je eigen omgeving, met een afgeschermd netwerk en toegang per rol. De rekenkracht pauzeert automatisch buiten kantoortijd.</p></div></div></li>
-        </ul>
-      </div>
-    </div>
     <div class="hstats">
       <div><b>Eén ochtend</b><span>platform ingericht</span></div>
       <div><b>Eén dag</b><span>per databron</span></div>
@@ -473,6 +458,29 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
       <li><h3>Beheer <small>(optioneel)</small></h3><p>Met een abonnement houden wij het platform actueel en lossen we verstoringen op.</p></li>
     </ol>
     <p class="links"><a class="more" href="microsoft-fabric-inrichten.html">Meer over Microsoft Fabric inrichten ›</a></p>
+  </div>
+</section>
+
+<section class="band dark" id="opbouw" aria-labelledby="obt">
+  <div class="in">
+    <h2 class="hd" id="obt">Zo wordt je data opgebouwd</h2>
+    <p class="sub">Je data doorloopt drie lagen voordat de Verkenner er antwoorden op geeft. Scroll om per laag te zien wat er gebeurt.</p>
+    <div class="lagen" id="lagen">
+      <div class="lstage">
+        <svg viewBox="225 -20 450 535" aria-hidden="true"><ellipse cx="450" cy="472" rx="222" ry="34" fill="var(--ink-2)"/><g data-laag="3"><path d="M250,370 L450,470 V504 L250,404Z" fill="var(--fundament-2)"/><path d="M650,370 L450,470 V504 L650,404Z" fill="var(--fundament-3)"/><path d="M450,270 L650,370 L450,470 L250,370Z" fill="var(--line-dark)"/><path d="M490,290 L290,390 M410,290 L610,390" stroke="var(--accent)" stroke-width="1.5"/><path d="M530,310 L330,410 M370,310 L570,410" stroke="var(--accent)" stroke-width="1.5"/><path d="M570,330 L370,430 M330,330 L530,430" stroke="var(--accent)" stroke-width="1.5"/><path d="M610,350 L410,450 M290,350 L490,450" stroke="var(--accent)" stroke-width="1.5"/></g><g data-laag="2"><path d="M250,270 L450,370 V388 L250,288Z" fill="var(--brons-2)"/><path d="M650,270 L450,370 V388 L650,288Z" fill="var(--brons-3)"/><path d="M450,170 L650,270 L450,370 L250,270Z" fill="var(--brons)"/></g><g data-laag="1"><path d="M250,195 L450,295 V313 L250,213Z" fill="var(--zilver-2)"/><path d="M650,195 L450,295 V313 L650,213Z" fill="var(--zilver-3)"/><path d="M450,95 L650,195 L450,295 L250,195Z" fill="var(--zilver)"/></g><g data-laag="0"><path d="M250,120 L450,220 V238 L250,138Z" fill="var(--goud-2)"/><path d="M650,120 L450,220 V238 L650,138Z" fill="var(--goud-3)"/><path d="M450,20 L650,120 L450,220 L250,120Z" fill="var(--goud)"/></g></svg>
+        <ul class="llist">
+          <li style="--c:var(--goud)"><h3><button type="button" aria-expanded="true" aria-controls="laag-goud"><i></i>Goud</button></h3>
+            <div class="lopen" id="laag-goud"><div><p><b>Betrouwbare data voor je vragen</b>De data is ingedeeld naar de vragen van je organisatie, met één definitie per begrip. De Verkenner, de AI-agent die je vragen beantwoordt, gebruikt alleen deze laag.</p></div></div></li>
+          <li style="--c:var(--zilver)"><h3><button type="button" aria-expanded="true" aria-controls="laag-zilver"><i></i>Zilver</button></h3>
+            <div class="lopen" id="laag-zilver"><div><p><b>Opgeschoonde en gecontroleerde data</b>Dubbele regels en fouten worden verwijderd en bronnen worden gekoppeld. Bij een ernstige fout stopt de verwerking, zodat onjuiste data niet doorstroomt.</p></div></div></li>
+          <li style="--c:var(--brons)"><h3><button type="button" aria-expanded="true" aria-controls="laag-brons"><i></i>Brons</button></h3>
+            <div class="lopen" id="laag-brons"><div><p><b>De oorspronkelijke data</b>De gegevens worden ongewijzigd bewaard zoals je bronnen ze aanleveren. Een fout in de verwerking is daardoor te herstellen vanuit het origineel.</p></div></div></li>
+          <li style="--c:var(--accent)"><h3><button type="button" aria-expanded="true" aria-controls="laag-fundament"><i></i>Fundament</button></h3>
+            <div class="lopen" id="laag-fundament"><div><p><b>Je eigen Microsoft-omgeving</b>Het platform staat in je eigen omgeving, met een afgeschermd netwerk en toegang per rol. De rekenkracht pauzeert automatisch buiten kantoortijd.</p></div></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="links"><a class="more" href="medallion-architectuur.html">Meer over de lagen brons, zilver en goud ›</a></p>
   </div>
 </section>
 
@@ -636,11 +644,11 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* lagen in de hero: de scrollpositie bepaalt welke laag open is; klikken scrolt naar die laag */
+  /* lagen in de sectie opbouw: de scrollpositie bepaalt welke laag open is; klikken scrolt naar die laag */
   const lagen = document.getElementById('lagen'), stage = lagen.querySelector('.lstage');
   const items = [...lagen.querySelectorAll('.llist li')], ruiten = [...lagen.querySelectorAll('g[data-laag]')];
   const vast = matchMedia('(min-height: 660px)');
-  let open = null; /* -1 = nog niet gescrold: alle lagen in kleur, uitleg dicht */
+  let open = null; /* -1 = sectie nog niet bereikt: alle lagen in kleur, uitleg dicht */
   const toonLaag = n => {
     if (n === open) return; open = n; lagen.classList.toggle('kies', n >= 0);
     items.forEach((li, k) => { li.classList.toggle('act', k === n); li.querySelector('button').setAttribute('aria-expanded', String(k === n)); });
@@ -650,9 +658,10 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
   const ruimte = () => lagen.offsetHeight - stage.offsetHeight;
   const begin = () => lagen.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(stage).top);
   const volg = () => {
-    if (scrollY < 4) toonLaag(-1);
-    else if (vast.matches) toonLaag(Math.max(0, Math.min(3, Math.floor((scrollY - begin()) / ruimte() * 4))));
-    else if (open < 0) toonLaag(0); /* laag scherm: daarna kiest de bezoeker zelf */
+    if (vast.matches) { const p = (scrollY - begin()) / ruimte(); toonLaag(p < 0 ? -1 : Math.min(3, Math.floor(p * 4))); return; }
+    /* laag scherm: geen meescrollen; goud opent als de lagen in beeld komen, daarna kiest de bezoeker zelf */
+    const t = lagen.getBoundingClientRect().top;
+    if (t > innerHeight) toonLaag(-1); else if (open < 0 && t < innerHeight * .6) toonLaag(0);
   };
   const kies = n => { if (vast.matches) scrollTo({top: begin() + ruimte() * (n + .5) / 4, behavior: reduce ? 'auto' : 'smooth'}); else toonLaag(n); };
   items.forEach((li, k) => li.querySelector('button').addEventListener('click', () => kies(k)));
