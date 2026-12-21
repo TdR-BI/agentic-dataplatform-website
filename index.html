@@ -280,12 +280,14 @@ a.more:hover{text-decoration:underline}
 .kl li{display:grid;grid-template-columns:minmax(0,1fr) 11em 9em;gap:4px 16px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rand);font-size:15px}
 .kl em{font-style:normal;font-size:13px;color:var(--mut)}
 .kl b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.kt{position:sticky;bottom:12px;display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between;align-items:baseline;background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 16px;margin-top:12px}
+.kt{display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between;align-items:baseline;background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 22px;margin-top:14px}
 .kt span{color:var(--muted-dark);font-size:14px}
-.kt b{font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.kt div:last-child b{font-size:15px}
+.kt b{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kt div:last-child b{font-size:20px}
 .kopt{margin-top:14px;font-size:15px}
-.ktech{margin-top:12px}
+.ktech{margin-top:10px}
+.ktech>b{display:block;font-size:14px;margin-bottom:2px}
+.kopb .kl{margin-top:-4px}
 .ktech dl{margin:0;padding-bottom:16px}
 .ktech dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:5px 0;font-size:14px}
 .ktech dt{color:var(--mut)}
@@ -588,11 +590,13 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
         <label><input type="radio" name="profiel" value="middel"><span><b>Middelgroot</b><small>afdeling of middelgrote organisatie, 30–150 gebruikers</small></span></label>
         <label><input type="radio" name="profiel" value="groot"><span><b>Groot</b><small>enterprise, 500+ gebruikers</small></span></label>
       </fieldset>
-      <ul class="kl" id="kl"></ul>
       <div class="kt" id="kt" role="status"></div>
+      <details class="kopb"><summary>Bekijk de opbouw</summary>
+        <ul class="kl" id="kl"></ul>
+        <div class="ktech"><b>Technische details</b><dl id="ktech"></dl></div>
+      </details>
     </div>
     <p class="kopt">Optioneel: vragen stellen via Teams of Copilot, circa €28–30 per gebruiker per maand.</p>
-    <details class="ktech"><summary>Technische details</summary><dl id="ktech"></dl></details>
     <p class="note">Schatting op basis van lijstprijzen in West-Europa, exclusief btw en kortingen, december 2026. Exclusief onze implementatieprijs en een eventueel abonnement.</p>
     <div class="steps drie">
       <div class="step"><h3>Rekenkracht is de grootste kostenpost</h3><p>De capaciteit pauzeert automatisch buiten kantoortijd.</p></div>
