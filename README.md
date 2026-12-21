@@ -37,8 +37,7 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 |---|---|
 | Overzicht | Hero met een doorlopend gesprek met de Verkenner (film met vijf vragen) en vier kerncijfers |
 | Wat het oplevert | Drie blokken en de tabel "Huidige situatie" tegenover "Met het platform" |
-| Wat je krijgt | Voor wie, doorlooptijd en bronnen |
-| Wat het platform doet | Carrousel met vijf kaarten, elk naar een artikel |
+| Wat je krijgt | Vier blokken (dataplatform, de Bouwer, de Verkenner, kosten onder controle) met links naar de artikelen, plus voor wie en bronnen |
 | Mensen bepalen, agents voeren uit | De mens, de Bouwer en de Verkenner |
 | Zo wordt je data opgebouwd | De lagen goud, zilver, brons en fundament; de uitleg opent tijdens het scrollen |
 | Onze werkwijze in zes stappen | Procesbalk met zes stappen |
