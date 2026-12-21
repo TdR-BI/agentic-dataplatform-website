@@ -1,4 +1,4 @@
-﻿# Agentic Dataplatform – website
+# Agentic Dataplatform – website
 
 Een website die het Agentic Dataplatform uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus vijf artikelpagina's.
 
