@@ -57,7 +57,8 @@
 .pm-status.goed{color:var(--accent);font-weight:600}
 @media(max-width:960px){.pm{grid-template-columns:minmax(0,1fr);padding:22px;gap:24px}}
 @media(prefers-reduced-motion:reduce){.pm{transition:none}}
-.pmb{padding-top:0}
+.pmb{padding-top:8px}
+.pmb .pm{margin-top:0}
 .pmb .links{margin-top:22px}
 </style>
 </head>
@@ -143,6 +144,7 @@
     if(!form.checkValidity()){ st.className='pm-status fout'; st.textContent='Vul je naam, organisatie, e-mailadres en bron in en vink het akkoord aan.'; form.querySelector(':invalid').focus(); return; }
     var btn=form.querySelector('button'); btn.disabled=true; st.textContent='Bezig met versturen…';
     try{
+      if(!FORM_ENDPOINT) throw 0; /* geen adres ingevuld: niet doen alsof het verstuurd is */
       var r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
       if(!r.ok) throw 0;
       form.reset(); st.className='pm-status goed'; st.textContent='Bedankt, je aanvraag is ontvangen. We nemen contact met je op om de proefmaand te plannen.';
