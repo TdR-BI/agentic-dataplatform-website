@@ -899,7 +899,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
   root.addEventListener('focusin',function(){hover=true});root.addEventListener('focusout',function(e){if(!root.contains(e.relatedTarget))hover=false});
   if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting},{threshold:.25}).observe(root)}
   setPP();
-  run(0,reduce);
+  run(0,true);
 })();
 </script>
 </body>
