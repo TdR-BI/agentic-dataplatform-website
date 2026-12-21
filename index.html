@@ -143,7 +143,7 @@ a.more:hover{text-decoration:underline}
 .hero .btns{justify-content:center}
 .hero h1{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.035em;max-width:30ch;margin:0 auto}
 /* lagen in de sectie opbouw: blijven in beeld tijdens het scrollen; per laag opent de uitleg */
-.lagen{margin-top:28px;text-align:left}
+.lagen{margin-top:12px;text-align:left}
 .lstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;max-width:1000px;margin:0 auto;min-height:410px}
 .lstage svg{display:block;width:100%;max-width:400px;margin-left:auto}
 .lstage g{cursor:pointer;transition:transform .5s ease,filter .5s ease}
@@ -171,15 +171,15 @@ a.more:hover{text-decoration:underline}
 .lagen.aan:not(.kies):not(:has(:focus-visible)) .llist{opacity:0;pointer-events:none}
 }
 @media(min-height:660px){
-.lagen.aan{min-height:calc(410px + 120vh)}
-.lagen.aan .lstage{position:sticky;top:max(64px,calc(50vh - 180px))}
+.lagen.aan{min-height:calc(410px + 60vh)}
+.lagen.aan .lstage{position:sticky;top:max(64px,calc(50vh - 205px))}
 }
 @media(max-width:760px){
 .lstage{grid-template-columns:minmax(0,1fr);gap:10px;align-content:start;min-height:560px}
 .lstage svg{max-width:230px;margin:0 auto}
 }
 @media(max-width:760px) and (min-height:660px){
-.lagen.aan{min-height:calc(560px + 120vh)}
+.lagen.aan{min-height:calc(560px + 60vh)}
 .lagen.aan .lstage{top:60px}
 }
 /* hero-film: doorlopend gesprek met de Verkenner; cijfers gelijk aan de demo De Verkenner in de praktijk */
