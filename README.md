@@ -38,14 +38,14 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 | Overzicht | Hero met een doorlopend gesprek met de Verkenner (film met vijf vragen) en vier kerncijfers |
 | Wat het oplevert | Drie blokken en de tabel "Huidige situatie" tegenover "Met het platform" |
 | Wat je krijgt | Voor wie, doorlooptijd en bronnen |
-| Kosten | Keuzeknop Klein, Middelgroot of Groot met kosten per post |
-| Eigendom en beheer | Eigendom, zelfstandig uitbreiden, ondersteuning |
-| Zo wordt je data opgebouwd | De lagen goud, zilver, brons en fundament; de uitleg opent tijdens het scrollen |
-| Mensen bepalen, agents voeren uit | De mens, de Bouwer en de Verkenner |
 | Wat het platform doet | Carrousel met vijf kaarten, elk naar een artikel |
+| Mensen bepalen, agents voeren uit | De mens, de Bouwer en de Verkenner |
+| Zo wordt je data opgebouwd | De lagen goud, zilver, brons en fundament; de uitleg opent tijdens het scrollen |
+| Onze werkwijze in zes stappen | Procesbalk met zes stappen |
+| Eigendom en beheer | Eigendom, zelfstandig uitbreiden, ondersteuning |
+| Kosten | Keuzeknop Klein, Middelgroot of Groot met kosten per post |
 | Veiligheid en zeggenschap | Zes uitgangspunten |
 | Het verschil met een standaard implementatie | Tabel "Standaard implementatie" tegenover "Agentic Dataplatform" |
-| Onze werkwijze in zes stappen | Procesbalk met zes stappen |
 | De Verkenner in de praktijk | Demo in drie stappen: bekijken, doorvragen, beslissen |
 | Vragen | Vijf inklapbare vragen, één per zoekwoord |
 | Verdiepende artikelen | Vijf kaarten naar de artikelen |
