@@ -323,6 +323,13 @@ a.more:hover{text-decoration:underline}
 /* demo met de Verkenner; de dxa-klassen volgen bewust de opmaak van Fabric */
 .vk{--ink-3:#24375A}
 .vk :focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+/* demo: voorbeelden als tabbladen */
+.vk-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 0}
+.vk-tabs button{font:inherit;font-size:16px;border:1px solid var(--line-dark);background:transparent;color:var(--muted-dark);border-radius:999px;padding:8px 18px;cursor:pointer;min-height:40px}
+.vk-tabs button:hover{border-color:var(--muted-dark);color:var(--bg)}
+.vk-tabs button[aria-selected=true]{background:var(--accent-dark);border-color:var(--accent-dark);color:var(--ink);font-weight:600}
+.vk-tabs button:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+@media(max-width:560px){.vk-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.vk-tabs::-webkit-scrollbar{display:none}.vk-tabs button{flex:none;font-size:14px;padding:7px 14px}}
 .vk-steps{display:flex;gap:8px;align-items:center;margin:18px 0 0;color:var(--muted-dark);font-size:14px;flex-wrap:wrap}
 .vk-steps span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-dark)}
 .vk-steps span.on{border-color:var(--accent-dark);color:var(--surface)}
@@ -632,8 +639,9 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
   <div class="in">
     <p class="eyebrow">Ontsluiting met de Fabric data agent</p>
     <h2 class="hd" id="vk-h">De Verkenner in de praktijk</h2>
-    <p class="sub breed">Een demonstratie op je eigen data verzorgen we graag in een gesprek. Hieronder zie je hoe de Verkenner vragen beantwoordt op basis van voorbeelddata.</p>
+    <p class="sub breed">Een demonstratie op je eigen data verzorgen we graag in een gesprek. Kies hieronder een voorbeeld en zie hoe de Verkenner vragen beantwoordt op basis van voorbeelddata.</p>
     <p class="links"><a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a></p>
+    <div class="vk-tabs" id="vk-tabs" role="tablist" aria-label="Voorbeelden"></div>
     <div class="vk-steps" id="vk-steps" aria-hidden="true"></div>
     <div class="vk-grid">
       <div class="vk-ql" id="vk-ql"></div>
@@ -642,7 +650,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
         <div class="vk-body dxa" id="vk-body" role="region" aria-label="Antwoord van de Verkenner" tabindex="0" aria-live="polite"></div>
       </div>
     </div>
-    <p class="note">Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026. De antwoorden zijn ter illustratie en geen echte uitkomsten.</p>
+    <p class="note" id="vk-note" aria-live="polite">Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026. De antwoorden zijn ter illustratie en geen echte uitkomsten.</p>
   </div>
 </section>
 
@@ -773,9 +781,9 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
 }
 </script>
 <script>
-/* demo met de Verkenner: vragen en antwoorden staan in Q */
+/* demo met de Verkenner: vier voorbeelden (S), elk met vijf vragen en antwoorden */
 (function(){
-  var Q=[
+  var MARGE=[
    {step:0,q:"Hoe staat het bedrijf er vandaag voor?",steps:6,sec:18,
     html:"<p>Over alle gekoppelde bronnen heen vragen <b>twee punten aandacht</b>: de marge op open offertes ligt onder de norm, en de retouren deze week liggen boven de norm. De rest is op koers.</p><ul><li><b>Verkoop:</b> 3 open offertes, € 12.130; marge met de inkoopprijzen van vandaag 26,5% (norm 28%)</li><li><b>Inkoop:</b> 3 producten zijn per 1 december duurder geworden</li><li><b>Operatie:</b> 5.764 orders in week 51, 7,9 orders per uur; retouren 4,1% (norm 3,5%)</li><li><b>Volledigheid:</b> 14 van de 15 dagrapporten ontvangen; Utrecht vrijdag ontbreekt</li><li><b>Bronnen:</b> offertes en facturen, inkoopprijzen, dagrapporten van drie vestigingen</li></ul><p>Resultaatbestand: <span class='lnk'>stand_van_zaken.json</span>.</p>",
     table:{name:"stand_van_zaken.json",cols:[["ABC","domein"],["ABC","kengetal"],["1.2","waarde"],["1.2","norm"],["ABC","status"]],rows:[["Verkoop","marge_open_offertes_pct",26.5,28,"onder norm"],["Verkoop","waarde_open_offertes",12130,"","-"],["Inkoop","prijsstijgingen_deze_maand",3,"","aandacht"],["Operatie","orders_week_51",5764,"","-"],["Operatie","orders_per_uur",7.9,7.9,"op koers"],["Operatie","retour_pct",4.1,3.5,"boven norm"],["Operatie","dagrapporten_ontvangen",14,15,"1 ontbreekt"]]}},
@@ -794,9 +802,70 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
     table:{name:"acties_week52.json",cols:[["ABC","actie"],["ABC","uiterlijk"],["ABC","effect"]],rows:[["prijs OF-2627 naar 48,13","2026-12-18","+196 marge"],["SafeStep: oude prijs OF-2623","2026-12-22","+141 marge"],["46 uur minder inplannen","2026-12-18","-46 uur"],["levering Noordtex controleren","2026-12-21","minder retouren"]]},
     dec:{items:["<b>Vandaag:</b> stuur Bouwbedrijf Hendriks een aangepaste offerte OF-2627 tegen € 48,13 per jas, zonder extra korting.","<b>Vóór 22 december:</b> vraag SafeStep de oude inkoopprijs voor OF-2623; lukt dat niet, pas de prijs aan naar € 61,53.","<b>Vandaag:</b> plan in Groningen 25 uur en in Utrecht 21 uur minder in voor week 52.","<b>Maandag 21 december:</b> controleer de levering softshell jassen op maat voordat die naar Zwolle gaat, en bespreek met Noordtex zowel de prijsstijging als de maatafwijking."],eff:"Effect: +€ 337 marge op de open offertes, 46 uur minder ingepland en minder retouren in de week voor kerst."}}
   ];
+  var PROD=[
+   {step:0,q:"Hoe staat de productiviteit er deze week voor?",steps:5,sec:14,
+    html:"<p>De productiviteit in week 51 is <b>74,7%</b>, onder de norm van 82%. Van de beschikbare uren is 90% ingepland, maar een deel van de ingeplande uren wordt niet op orders geschreven.</p><ul><li><b>Beschikbaar:</b> 1.448 uur (1.596 contracturen min 148 uur verlof en ziekte)</li><li><b>Ingepland op orders:</b> 1.302 uur</li><li><b>Geschreven op orders:</b> 1.081 uur</li><li><b>Productiviteit:</b> 1.081 van 1.448 uur = 74,7% (norm 82%)</li><li><b>Bronnen:</b> urenregistratie, roosters en productieplanning</li></ul><p>Resultaatbestand: <span class='lnk'>productiviteit_week51.json</span>.</p>",
+    table:{name:"productiviteit_week51.json",cols:[["ABC","kengetal"],["123","uren"],["1.2","pct_van_beschikbaar"]],rows:[["beschikbaar",1448,100],["ingepland_op_orders",1302,89.9],["geschreven_op_orders",1081,74.7],["ingepland_niet_geschreven",221,15.3],["niet_ingepland",146,10.1]]}},
+   {step:1,q:"Waar gaan de uren verloren?",steps:4,sec:12,
+    html:"<p>Van de <b>221 ingeplande uren</b> die niet op orders zijn geschreven, gaat het grootste deel naar <b>wachten op materiaal</b> en <b>omstellen</b>. Daarnaast stonden <b>146 beschikbare uren</b> niet ingepland, waarvan 41 bij Zagen.</p><ul><li><b>Wachten op materiaal:</b> 96 uur, waarvan 64 bij Lassen</li><li><b>Omstellen van machines:</b> 71 uur, vooral op de kantbank</li><li><b>Storing lasrobot 2:</b> 32 uur</li><li><b>Basis:</b> 4 resultaatrijen</li></ul><p>Resultaatbestand: <span class='lnk'>urenverlies_week51.json</span>.</p>",
+    table:{name:"urenverlies_week51.json",cols:[["ABC","oorzaak"],["123","uren"],["ABC","afdeling_meest"],["123","uren_afdeling"]],rows:[["wachten_op_materiaal",96,"Lassen",64],["omstellen",71,"Kanten",52],["storing_lasrobot_2",32,"Lassen",32],["overig",22,"-","-"]]}},
+   {step:1,q:"Waarom wachten de lassers op materiaal?",steps:6,sec:18,
+    html:"<p>Zagen werkt in één ploeg, Lassen in twee. In week 51 zijn <b>18 van de 27 lasorders</b> in de middagploeg gestart terwijl het gezaagde materiaal nog niet klaarlag. Zagen zaagt in de volgorde waarin orders binnenkomen, niet in de volgorde van de lasplanning.</p><ul><li><b>Gevolg:</b> gemiddeld 3,6 uur wachten per order die te vroeg startte, samen 64 uur</li><li><b>Ruimte bij Zagen:</b> 41 beschikbare uren waren niet ingepland</li><li><b>Trend:</b> de wachttijd bij Lassen is sinds week 47 verdubbeld, van 31 naar 64 uur</li><li><b>Basis:</b> 27 lasorders en de zaagregistratie van week 51</li></ul><p>Resultaatbestand: <span class='lnk'>lasorders_wachttijd.json</span>.</p>",
+    table:{name:"lasorders_wachttijd.json",total:18,cols:[["ABC","order"],["ABC","start_lassen"],["ABC","materiaal_klaar"],["1.2","wachturen"]],rows:[["PO-5512","di 14:00","di 18:30",4.5],["PO-5518","wo 14:00","wo 17:00",3],["PO-5521","do 14:30","do 18:00",3.5],["PO-5527","vr 14:00","vr 17:30",3.5]]}},
+   {step:1,q:"Wat levert een andere planning op?",steps:6,sec:19,
+    html:"<p>Als Zagen <b>één dag vooruit</b> zaagt op de lasplanning en de kantbank orders <b>per plaatdikte bundelt</b>, verwacht ik voor week 52 een productiviteit van circa <b>81%</b>.</p><ul><li><b>Wachten op materiaal:</b> van 96 naar circa 30 uur (−66)</li><li><b>Omstellen:</b> van 71 naar circa 40 uur (−31)</li><li><b>Samen:</b> 97 uur meer op orders, van 1.081 naar circa 1.178 uur</li><li><b>Aanname:</b> bezetting en orderpakket gelijk aan week 51; de vrije uren van Zagen dekken het vooruit zagen</li></ul><p>Resultaatbestand: <span class='lnk'>prognose_week52.json</span> en de visualisatie <span class='lnk'>productiviteit_chart.json</span>.</p>",
+    chart:{title:"Productiviteit per week (%)",labels:["Wk 47","Wk 48","Wk 49","Wk 50","Wk 51","Wk 52 (prognose)"],series:[[80.1,79.4,77.8,76.2,74.7,81.4]],min:60,max:90,ticks:[60,70,80,90],norm:82,ylab:"Productiviteit (%)"}},
+   {step:2,q:"Wat moet ik nu doen?",steps:5,sec:16,
+    html:"<p>Drie acties verhogen de productiviteit al in week 52. Ze vragen geen extra mensen: de ruimte zit in de 41 vrije uren bij Zagen.</p><ul><li><b>Basis:</b> urenregistratie en planning van week 47 t/m 51</li></ul><p>Resultaatbestand: <span class='lnk'>acties_week52.json</span>.</p>",
+    table:{name:"acties_week52.json",cols:[["ABC","actie"],["ABC","uiterlijk"],["ABC","effect"]],rows:[["Zagen 1 dag vooruit op lasplanning","2026-12-21","-66 wachturen"],["kantbank per plaatdikte bundelen","2026-12-21","-31 omsteluren"],["lasrobot 2 laten nakijken","2026-12-22","minder storingsuren"]]},
+    dec:{items:["<b>Maandag:</b> laat Zagen één dag vooruit zagen op de lasplanning en zet daarvoor de 41 vrije uren in.","<b>Maandag:</b> bundel de orders op de kantbank per plaatdikte, zodat er minder vaak wordt omgesteld.","<b>Dinsdag:</b> laat lasrobot 2 nakijken; de storing kostte deze week 32 uur.","<b>Eind week 52:</b> vraag de Verkenner naar de productiviteit van week 52 en vergelijk die met deze prognose."],eff:"Effect: circa 97 uur per week meer op orders en een productiviteit van circa 81% in plaats van 74,7%, zonder extra personeel."}}
+  ];
+  var PICK=[
+   {step:0,q:"Hoe verloopt het orderpicken deze week?",steps:5,sec:15,
+    html:"<p>Het orderpicken is <b>trager en minder nauwkeurig</b> dan de norm. Deze week zijn 24.150 orderregels gepickt in 1.120 uur.</p><ul><li><b>Pickprestatie:</b> 21,6 regels per uur (norm 25)</li><li><b>Foutpicks:</b> 0,9% (norm 0,5%)</li><li><b>Op tijd verzonden:</b> 96,9% van 9.860 orders vóór de ophaaltijd van de vervoerder (norm 98%)</li><li><b>Bronnen:</b> pickregistraties en locaties uit het magazijnsysteem, orders, urenregistratie en retouren</li></ul><p>Resultaatbestand: <span class='lnk'>orderpicken_week51.json</span>.</p>",
+    table:{name:"orderpicken_week51.json",cols:[["ABC","kengetal"],["1.2","waarde"],["1.2","norm"],["ABC","status"]],rows:[["regels_per_uur",21.6,25,"onder norm"],["foutpicks_pct",0.9,0.5,"boven norm"],["op_tijd_verzonden_pct",96.9,98,"onder norm"],["orders",9860,"","-"],["orderregels",24150,"","-"],["pickuren",1120,"","-"]]}},
+   {step:1,q:"Waar zit het tijdverlies?",steps:6,sec:17,
+    html:"<p>Pickers zijn <b>58% van hun tijd onderweg</b> tussen locaties. De oorzaak is de indeling: de <b>50 artikelen die het vaakst worden gepickt</b> (31% van alle orderregels) liggen grotendeels in gang 14 t/m 18, achter in het magazijn en ver van de inpaktafels.</p><ul><li><b>Gemiddelde looproute per order:</b> 186 meter</li><li><b>Snellopers achterin:</b> 37 van de 50 liggen in gang 14 t/m 18</li><li><b>Basis:</b> 24.150 pickregistraties met locatie en tijdstip</li></ul><p>Resultaatbestand: <span class='lnk'>snellopers_locatie.json</span>.</p>",
+    table:{name:"snellopers_locatie.json",total:50,cols:[["ABC","artikel"],["ABC","gang"],["123","picks_week"],["123","meter_tot_inpaktafel"]],rows:[["Afwasborstel bamboe","16",612,74],["Vershoudfolie 30 m","17",548,79],["Opbergbox 30 L","9",431,41],["Theedoek katoen 2-pack","15",419,70],["Keukenrol 4-pack","18",402,84]]}},
+   {step:1,q:"Waarom zijn er foutpicks?",steps:4,sec:11,
+    html:"<p>Van de <b>217 foutpicks</b> deze week gaan er <b>139 (64%)</b> over twee artikelen die naast elkaar liggen en bijna dezelfde verpakking hebben: <b>Opbergbox 30 L</b> en <b>Opbergbox 45 L</b> in gang 9.</p><ul><li><b>Gevolg:</b> 139 retouren of nazendingen, 1,4% van de orders</li><li><b>Overige foutpicks:</b> 78, verspreid over 61 artikelen</li><li><b>Basis:</b> retourredenen en de controle bij het inpakken</li></ul><p>Resultaatbestand: <span class='lnk'>foutpicks_week51.json</span>.</p>",
+    table:{name:"foutpicks_week51.json",cols:[["ABC","artikel"],["ABC","locatie"],["123","foutpicks"]],rows:[["Opbergbox 30 L","gang 9, vak 4",74],["Opbergbox 45 L","gang 9, vak 5",65],["overige 61 artikelen","-",78]]}},
+   {step:1,q:"Wat levert een andere indeling op?",steps:7,sec:21,
+    html:"<p>Als de 50 snellopers naar <b>gang 1 t/m 3</b> bij de inpaktafels gaan, wordt de gemiddelde looproute circa <b>140 meter</b> in plaats van 186. Dat geeft circa <b>25,2 regels per uur</b>.</p><ul><li><b>Uren:</b> dezelfde 24.150 regels kosten dan circa 960 uur in plaats van 1.120 (−160 uur per week)</li><li><b>Foutpicks:</b> met de twee opbergboxen in verschillende gangen naar circa 0,4%</li><li><b>Aanname:</b> orderpakket gelijk aan week 51; de looptijd daalt in verhouding tot de afstand</li></ul><p>Resultaatbestand: <span class='lnk'>simulatie_herindeling.json</span> en de visualisatie <span class='lnk'>regels_per_uur_chart.json</span>.</p>",
+    chart:{title:"Regels per uur: nu en na herindeling",labels:["Ma","Di","Wo","Do","Vr"],series:[[22.4,21.9,21.1,20.8,21.5],[26.2,25.6,24.6,24.3,25.1]],names:["Week 51","Na herindeling (simulatie)"],min:0,max:30,ticks:[0,10,20,30],ylab:"Regels per uur"}},
+   {step:2,q:"Wat moet ik nu doen?",steps:5,sec:15,
+    html:"<p>Vier acties maken het orderpicken sneller en nauwkeuriger. De herindeling kan op een zaterdag, buiten de pickuren.</p><ul><li><b>Basis:</b> simulatie op de pickregistraties van week 51</li></ul><p>Resultaatbestand: <span class='lnk'>acties_magazijn.json</span>.</p>",
+    table:{name:"acties_magazijn.json",cols:[["ABC","actie"],["ABC","uiterlijk"],["ABC","effect"]],rows:[["50 snellopers naar gang 1-3","2026-12-19","-160 pickuren per week"],["opbergboxen 30 L en 45 L scheiden","2026-12-19","foutpicks naar ca. 0,4%"],["kleurlabel op beide locaties","2026-12-21","minder verwisselingen"],["snellopers maandelijks herberekenen","2027-01-15","indeling blijft actueel"]]},
+    dec:{items:["<b>Zaterdag:</b> verplaats de 50 snellopers naar gang 1 t/m 3, bij de inpaktafels.","<b>Zaterdag:</b> leg Opbergbox 30 L en 45 L in verschillende gangen.","<b>Maandag:</b> geef beide locaties een duidelijk kleurlabel.","<b>Elke maand:</b> vraag de Verkenner welke artikelen nu de snellopers zijn; die verschuiven met het seizoen."],eff:"Effect: circa 25 regels per uur in plaats van 21,6, ongeveer 160 pickuren per week minder en foutpicks van 0,9% naar circa 0,4%."}}
+  ];
+  var RAP=[
+   {step:0,q:"Maak het weekrapport van week 51",steps:6,sec:20,
+    html:"<p>Het weekrapport van week 51 is samengesteld uit <b>14 dagrapporten</b> van drie vestigingen. Het dagrapport van Deventer van vrijdag ontbreekt nog; de cijfers van Deventer gaan daarom over vier dagen.</p><ul><li><b>Orders:</b> 6.420, waarvan Tilburg 2.410, Assen 2.140 en Deventer 1.870</li><li><b>Productiviteit:</b> 8,0 orders per uur, gelijk aan vorige week</li><li><b>Op tijd geleverd:</b> 97,2%; Deventer blijft achter met 95,1%</li><li><b>Bronnen:</b> 14 dagrapporten in Excel, met vaste velden en vrije opmerkingen</li></ul><p>Resultaatbestand: <span class='lnk'>weekrapport_week51.json</span>.</p>",
+    table:{name:"weekrapport_week51.json",cols:[["ABC","vestiging"],["123","dagrapporten"],["123","orders"],["123","uren"],["1.2","orders_per_uur"],["1.2","op_tijd_pct"],["1.2","verzuim_pct"]],rows:[["Assen",5,2140,268,8,97.8,3.1],["Deventer",4,1870,236,7.9,95.1,5.6],["Tilburg",5,2410,301,8,98.2,2.9]]}},
+   {step:1,q:"Maak het maandrapport van november",steps:6,sec:22,
+    html:"<p>Het maandrapport van november is samengesteld uit <b>60 dagrapporten</b>: 20 werkdagen, drie vestigingen. Alle rapporten zijn ontvangen.</p><ul><li><b>Orders:</b> 26.180</li><li><b>Productiviteit:</b> 7,9 orders per uur</li><li><b>Op tijd geleverd:</b> 97,7%; Deventer 96,4%</li><li><b>Samengesteld:</b> de dagrapporten zijn automatisch ingelezen, zonder kopiëren en plakken</li></ul><p>Resultaatbestand: <span class='lnk'>maandrapport_november.json</span>.</p>",
+    table:{name:"maandrapport_november.json",cols:[["ABC","vestiging"],["123","dagrapporten"],["123","orders"],["123","uren"],["1.2","orders_per_uur"],["1.2","op_tijd_pct"]],rows:[["Assen",20,8720,1105,7.9,98.1],["Deventer",20,7610,975,7.8,96.4],["Tilburg",20,9850,1240,7.9,98.3]]}},
+   {step:1,q:"Wat kwam vaak terug in de opmerkingen?",steps:5,sec:17,
+    html:"<p>In de vrije opmerkingen van de <b>89 dagrapporten</b> van week 46 t/m 51 staan 214 opmerkingen. Vijf onderwerpen komen steeds terug:</p><ul><li><b>Vervoerder te laat bij het ophalen:</b> 41 keer, waarvan 33 in Deventer</li><li><b>Personeel kort door ziekte:</b> 28 keer, vooral in Deventer (17)</li><li><b>Klanten bellen over de levertijd:</b> 26 keer, waarvan 18 in Deventer</li><li><b>Verpakkingsmateriaal op:</b> 19 keer, op alle drie vestigingen</li><li><b>Heftruck defect:</b> 12 keer, waarvan 9 in Tilburg</li></ul><p>Resultaatbestand: <span class='lnk'>opmerkingen_samenvatting.json</span>.</p>",
+    table:{name:"opmerkingen_samenvatting.json",cols:[["ABC","onderwerp"],["123","aantal"],["ABC","meest_genoemd_bij"],["ABC","voorbeeld"]],rows:[["vervoerder te laat",41,"Deventer","vrachtwagen pas na 17:00"],["personeel kort",28,"Deventer","2 man ziek, orders doorgeschoven"],["klant belt over levertijd",26,"Deventer","klant vraagt waar zending blijft"],["verpakkingsmateriaal op",19,"alle","dozen maat M op"],["heftruck defect",12,"Tilburg","heftruck 3 weer stuk"]]}},
+   {step:1,q:"Waarom levert Deventer minder vaak op tijd?",steps:7,sec:23,
+    html:"<p>De daling in Deventer begint in <b>week 48</b>, toen een nieuwe vervoerder de regio Oost overnam. Sinds die week meldt Deventer <b>29 keer</b> dat de vrachtwagen te laat kwam. Op die dagen levert Deventer 91% op tijd, op de andere dagen 98%.</p><ul><li><b>Personeel:</b> het verzuim verklaart maar een klein deel; de productiviteit in Deventer bleef 7,8 tot 7,9 orders per uur</li><li><b>Andere vestigingen:</b> stabiel rond 98%, met een andere vervoerder</li><li><b>Basis:</b> 89 dagrapporten en de leverdata van de orders</li></ul><p>Resultaatbestand: <span class='lnk'>deventer_op_tijd.json</span> en de visualisatie <span class='lnk'>op_tijd_chart.json</span>.</p>",
+    chart:{title:"Op tijd geleverd per week (%)",labels:["Wk 46","Wk 47","Wk 48","Wk 49","Wk 50","Wk 51"],series:[[97.9,97.6,96.8,96,95.6,95.1],[98.2,98.1,98.3,98,98.2,98]],names:["Deventer","Assen en Tilburg"],min:90,max:100,ticks:[90,95,100],ylab:"Op tijd geleverd (%)"}},
+   {step:2,q:"Wat moet ik nu doen?",steps:5,sec:14,
+    html:"<p>De terugkerende knelpunten uit de dagrapporten zijn met een paar afspraken op te lossen. Het weekrapport werkt zichzelf bij zodra het ontbrekende dagrapport binnen is.</p><ul><li><b>Basis:</b> 89 dagrapporten van week 46 t/m 51</li></ul><p>Resultaatbestand: <span class='lnk'>acties_vestigingen.json</span>.</p>",
+    table:{name:"acties_vestigingen.json",cols:[["ABC","actie"],["ABC","uiterlijk"],["ABC","effect"]],rows:[["vast ophaalmoment vervoerder Oost","2026-12-21","Deventer weer ca. 98% op tijd"],["minimumvoorraad verpakkingsmateriaal","2026-12-23","geen tekorten meer"],["onderhoud heftruck 3 Tilburg","2026-12-31","minder uitval"],["dagrapport Deventer vrijdag aanleveren","2026-12-18","weekrapport compleet"]]},
+    dec:{items:["<b>Maandag:</b> spreek met de vervoerder van regio Oost een vast ophaalmoment vóór 16:00 af; sinds week 48 was hij 29 keer te laat.","<b>Deze week:</b> stel per vestiging een minimumvoorraad in voor dozen en tape; het materiaal was 19 keer op.","<b>Vóór 1 januari:</b> plan onderhoud voor heftruck 3 in Tilburg; 9 meldingen in zes weken.","<b>Vandaag:</b> vraag Deventer het dagrapport van vrijdag aan te leveren, zodat het weekrapport compleet is."],eff:"Effect: Deventer terug naar circa 98% op tijd geleverd, minder telefoontjes van klanten, en week- en maandrapporten zonder handwerk."}}
+  ];
+  var S=[
+   {label:"Marges",note:"Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026.",Q:MARGE},
+   {label:"Productiviteit",note:"Fictief voorbeeldbedrijf: een metaalbewerker met 42 productiemedewerkers in twee ploegen en urenregistratie per order, peildatum vrijdag 18 december 2026.",Q:PROD},
+   {label:"Order picken",note:"Fictief voorbeeldbedrijf: een webwinkel in huishoudartikelen met één magazijn en 28 orderpickers, peildatum vrijdag 18 december 2026.",Q:PICK},
+   {label:"Week- en maandrapporten",note:"Fictief voorbeeldbedrijf: een distributeur met drie vestigingen die elke dag een dagrapport in Excel aanleveren, peildatum vrijdag 18 december 2026.",Q:RAP}
+  ];
+  var cur=0,Q=S[0].Q;
   function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
   function table(t){
-    var h='<div class="dxa-tbl" role="region" aria-label="Resultaattabel '+esc(t.name)+'" tabindex="0"><div class="dxa-tbl-h"><b>'+esc(t.name)+'</b><div class="rt">Showing '+t.rows.length+' of '+t.rows.length+' rows<span class="dxa-search" aria-hidden="true"><svg class="dxa-ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor"/><path d="M10.5 10.5l3.5 3.5" stroke="currentColor"/></svg>Search data...</span></div></div><table><thead><tr><th class="n"><svg class="dxa-ic" viewBox="0 0 16 16" role="img" aria-label="rij"><rect x="2.5" y="3.5" width="11" height="9" fill="none" stroke="#424242"/><path d="M2.5 6.5h11M2.5 9.5h11M6.5 3.5v9" stroke="#424242"/></svg></th>';
+    var h='<div class="dxa-tbl" role="region" aria-label="Resultaattabel '+esc(t.name)+'" tabindex="0"><div class="dxa-tbl-h"><b>'+esc(t.name)+'</b><div class="rt">Showing '+t.rows.length+' of '+(t.total||t.rows.length)+' rows<span class="dxa-search" aria-hidden="true"><svg class="dxa-ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor"/><path d="M10.5 10.5l3.5 3.5" stroke="currentColor"/></svg>Search data...</span></div></div><table><thead><tr><th class="n"><svg class="dxa-ic" viewBox="0 0 16 16" role="img" aria-label="rij"><rect x="2.5" y="3.5" width="11" height="9" fill="none" stroke="#424242"/><path d="M2.5 6.5h11M2.5 9.5h11M6.5 3.5v9" stroke="#424242"/></svg></th>';
     t.cols.forEach(function(c){h+='<th><sup>'+c[0]+'</sup> '+esc(c[1])+'</th>'});
     h+='</tr></thead><tbody>';
     t.rows.forEach(function(r,i){h+='<tr><td class="n">'+(i+1)+'</td>';r.forEach(function(v){h+='<td>'+esc(v)+'</td>'});h+='</tr>'});
@@ -827,23 +896,33 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
   }
   function decision(d){return '<div class="dxa-dec"><p class="h">Beslissing</p><ol>'+d.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="eff">'+d.eff+'</p></div>'}
   function full(it){if(!it.dec)return answer(it);var a=answer(it);var i=a.indexOf('<div class="dxa-actions">');return a.slice(0,i)+decision(it.dec)+a.slice(i)}
-  var ql=document.getElementById('vk-ql'),body=document.getElementById('vk-body'),steps=document.getElementById('vk-steps'),seen={},timer=null;
+  var ql=document.getElementById('vk-ql'),body=document.getElementById('vk-body'),steps=document.getElementById('vk-steps'),seen=S.map(function(){return {}}),timer=null;
+  var tabs=document.getElementById('vk-tabs'),note=document.getElementById('vk-note');
   var groups=[[0,"Bekijken"],[1,"Doorvragen"],[2,"Beslissen"]];
+  /* voorbeelden als tabbladen; elk voorbeeld onthoudt welke vragen al bekeken zijn */
+  function renderTabs(){tabs.innerHTML='';
+    S.forEach(function(sc,k){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='vk-tab-'+k;
+      b.setAttribute('aria-selected',k===cur);b.tabIndex=k===cur?0:-1;b.setAttribute('aria-controls','vk-body');b.textContent=sc.label;
+      b.onclick=function(){pick(k,false)};
+      b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();pick((k+d+S.length)%S.length,true)};
+      tabs.appendChild(b)})}
+  function pick(k,focus){cur=k;Q=S[k].Q;renderTabs();note.textContent=S[k].note+' De antwoorden zijn ter illustratie en geen echte uitkomsten.';
+    if(focus)document.getElementById('vk-tab-'+k).focus();show(0,true)}
   function renderList(active){ql.innerHTML='';
     groups.forEach(function(g){ql.insertAdjacentHTML('beforeend','<h3>'+g[1]+'</h3>');
       Q.forEach(function(it,i){if(it.step!==g[0])return;var b=document.createElement('button');b.type='button';
         b.innerHTML='<i>'+(i+1)+'</i><span>'+esc(it.q)+'</span>';b.setAttribute('aria-pressed',i===active);
-        if(seen[i])b.classList.add('seen');
-        var nxt=-1;for(var j=0;j<Q.length;j++){if(!seen[j]){nxt=j;break}} if(i===nxt)b.classList.add('next');
+        if(seen[cur][i])b.classList.add('seen');
+        var nxt=-1;for(var j=0;j<Q.length;j++){if(!seen[cur][j]){nxt=j;break}} if(i===nxt)b.classList.add('next');
         b.onclick=function(){show(i)};ql.appendChild(b)})});}
-  function renderSteps(){var allAsk=seen[1]&&seen[2]&&seen[3];var st=[!!seen[0],!!allAsk,!!seen[4]];var names=['Bekijken','Doorvragen','Beslissen'];
+  function renderSteps(){var sn=seen[cur],allAsk=sn[1]&&sn[2]&&sn[3];var st=[!!sn[0],!!allAsk,!!sn[4]];var names=['Bekijken','Doorvragen','Beslissen'];
     var on=st.indexOf(false);steps.innerHTML=names.map(function(n,i){return '<span class="'+(st[i]?'done':(i===on?'on':''))+'"><i>'+(st[i]?'✓':i+1)+'</i>'+n+'</span>'}).join('<b>›</b>');}
-  function show(i,instant){var it=Q[i],reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;clearTimeout(timer);seen[i]=true;renderList(i);renderSteps();
+  function show(i,instant){var it=Q[i],reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;clearTimeout(timer);seen[cur][i]=true;renderList(i);renderSteps();
     if(!instant)ql.querySelector('[aria-pressed=true]').focus({preventScroll:true}); /* de lijst is opnieuw opgebouwd: focus behouden */
     body.innerHTML='<div class="vk-q"><span>'+esc(it.q)+'</span></div><div class="vk-think"><i></i><i></i><i></i><span>Bezig met analyseren…</span></div>';body.scrollTop=0;
     if(!instant&&window.innerWidth<=960){document.querySelector('.vk-panel').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
     timer=setTimeout(function(){body.querySelector('.vk-think').outerHTML=full(it)},(instant||reduce)?0:800);}
-  show(0,true);
+  pick(0,false);
 })();
 </script>
 <script>
