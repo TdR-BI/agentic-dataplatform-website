@@ -1,4 +1,4 @@
-# Agentic Dataplatform – website
+﻿# Agentic Dataplatform – website
 
 Een website die het Agentic Dataplatform uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus vijf artikelpagina's.
 
@@ -13,7 +13,6 @@ Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankel
 | `assets/og/` | Share-afbeeldingen (1200×630) per pagina |
 | `assets/favicon.svg`, `assets/apple-touch-icon.png` | Pictogrammen |
 | `404.html` | Foutpagina; GitHub Pages en `server.js` tonen hem bij elk onbekend adres |
-| `VERBETERPLAN-WEBSITE.md` | Verbeterplan met status per punt |
 
 ## Lokaal starten vanuit VS Code
 
@@ -61,7 +60,7 @@ De details (inrichting, kosten, medallion-lagen) staan op de artikelpagina's.
 | `ai-data-engineering.html` | AI data engineering / dataplatform bouwen met AI-agents |
 | `verschil-standaard-implementatie.html` | Fabric-implementatie: standaard of met AI-agents |
 
-De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden staat in `SEO-ZOEKWOORDEN.md`. Pas je een pagina aan, zet dan de datum bij die pagina in `sitemap.xml` (`lastmod`) op de dag van de wijziging. De prijzen op de kostenpagina zijn een momentopname; werk ze af en toe bij. Voeg je een pagina toe, zet hem dan ook in `sitemap.xml`, in het uitklapmenu Artikelen en de footer van alle pagina's, in het blok "Lees verder" op `index.html`, en maak een share-afbeelding in `assets/og/`.
+De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden en het verbeterplan staan in een aparte privé-repo. Pas je een pagina aan, zet dan de datum bij die pagina in `sitemap.xml` (`lastmod`) op de dag van de wijziging. De prijzen op de kostenpagina zijn een momentopname; werk ze af en toe bij. Voeg je een pagina toe, zet hem dan ook in `sitemap.xml`, in het uitklapmenu Artikelen en de footer van alle pagina's, in het blok "Lees verder" op `index.html`, en maak een share-afbeelding in `assets/og/`.
 
 ## Schrijfstijl
 
