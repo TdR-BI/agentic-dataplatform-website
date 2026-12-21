@@ -365,9 +365,26 @@ a.more:hover{text-decoration:underline}
 .note{font-size:13px;color:var(--mut);margin-top:14px}
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
-.trust.twee{grid-template-columns:repeat(2,minmax(0,1fr))}
-.trust.twee .tr{display:flex;flex-direction:column}
-.trust.twee .tr p.links{margin-top:auto;padding-top:12px;font-size:15px}
+.card a.go{margin-top:2px}
+.card a.go::after{content:"";position:absolute;inset:0;border-radius:18px}
+.card:hover a.go{text-decoration:underline}
+/* highlights */
+.hl-head{display:flex;align-items:end;gap:20px;flex-wrap:wrap}
+.hl-head+.lees{margin-bottom:18px}
+.hl-head h2{font-size:clamp(26px,2.8vw,38px);margin-right:auto}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:1 0 min(236px,80vw);scroll-snap-align:start;border-radius:18px;background:var(--tile);padding:20px;min-height:320px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.card h3{font-size:19px;line-height:1.2;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+.card a.go{font-size:15px}
+.card svg{margin-top:auto;width:100%;height:130px}
+.ctrl{display:flex;gap:10px}
+.rprog{height:3px;border-radius:2px;background:var(--rand);margin-top:18px;max-width:240px;overflow:hidden}
+.rprog i{display:block;height:100%;background:var(--ink);border-radius:2px;width:20%}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--rand);color:var(--ink);font-size:20px;cursor:pointer}
+@media(min-width:1400px){.ctrl,.rprog{display:none}}
 .tr{border-radius:18px;background:var(--tile);padding:20px}
 .tr svg{width:34px;height:34px;margin-bottom:8px}
 .tr h3{font-size:17px;line-height:1.2;margin-bottom:6px}
@@ -384,7 +401,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
 .faqs details p:last-child{padding-bottom:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lstage svg,.lstage g,.lopen,.llist,.llist li{transition:none}}
 @media(max-width:960px){
-.roles,.trust,.trust.twee,.feiten{grid-template-columns:minmax(0,1fr)}
+.roles,.trust,.feiten{grid-template-columns:minmax(0,1fr)}
 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .proces{grid-template-columns:minmax(0,1fr);margin-top:24px}
 .proces li{padding:5px 0 18px 44px}
@@ -493,18 +510,24 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
 
 <section class="band white" id="krijgt" aria-labelledby="krt">
   <div class="in">
-    <h2 class="hd" id="krt">Wat je krijgt</h2>
-    <p class="lees">Een compleet dataplatform in je eigen Microsoft-omgeving, met je eigen bronnen gekoppeld. De beslissing blijft bij jou.</p>
-    <div class="trust twee">
-      <div class="tr"><h3>Een ingericht dataplatform</h3><p>In één ochtend ingericht volgens een vaste werkwijze, in je eigen Microsoft-omgeving.</p>
-        <p class="links"><a class="more" href="microsoft-fabric-inrichten.html">Meer over Fabric inrichten ›</a><a class="more" href="#opbouw">Zo wordt je data opgebouwd ↓</a></p></div>
-      <div class="tr"><h3>De Bouwer</h3><p>Zet elke bron in één dag klaar, schoont de data op en legt het resultaat aan je voor. Er verandert pas iets na jouw akkoord.</p>
-        <p class="links"><a class="more" href="ai-data-engineering.html">Meer over AI data engineering ›</a></p></div>
-      <div class="tr"><h3>De Verkenner</h3><p>Beantwoordt je vragen in gewone taal, in het Nederlands of Engels, en legt verbanden tussen je bronnen. Op verzoek ook in Teams en Copilot.</p>
-        <p class="links"><a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a></p></div>
-      <div class="tr"><h3>Kosten onder controle</h3><p>De rekenkracht pauzeert automatisch buiten kantoortijd en een maandbudget bewaakt de uitgaven.</p>
-        <p class="links"><a class="more" href="microsoft-fabric-kosten-besparen.html">Meer over kosten besparen ›</a></p></div>
+    <div class="hl-head">
+      <h2 id="krt">Wat je krijgt</h2>
+      <div class="ctrl"><button type="button" id="prev" aria-label="Vorige">‹</button><button type="button" id="next" aria-label="Volgende">›</button></div>
     </div>
+    <p class="lees">Een compleet dataplatform in je eigen Microsoft-omgeving, met je eigen bronnen gekoppeld. De beslissing blijft bij jou.</p>
+    <div class="rail" id="rail" tabindex="0" aria-label="Wat je krijgt">
+      <article class="card"><h3>Ingericht volgens een vaste werkwijze</h3><p>Het platform staat in één ochtend in je eigen Microsoft-omgeving.</p><a class="more go" href="microsoft-fabric-inrichten.html">Meer over Fabric inrichten ›</a>
+        <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="40" y="30" width="220" height="150" rx="14" fill="var(--ink-2)"/><rect x="40" y="30" width="220" height="24" rx="12" fill="var(--line-dark)"/><circle cx="56" cy="42" r="4" fill="var(--balk)"/><circle cx="70" cy="42" r="4" fill="var(--balk)"/><circle cx="84" cy="42" r="4" fill="var(--accent)"/><g fill="var(--accent)"><circle cx="66" cy="76" r="7"/><circle cx="66" cy="100" r="7"/><circle cx="66" cy="124" r="7"/></g><circle cx="66" cy="148" r="7" fill="var(--accent)"/><g fill="var(--line-dark)"><rect x="84" y="72" width="80" height="8" rx="4"/><rect x="84" y="96" width="100" height="8" rx="4"/><rect x="84" y="120" width="70" height="8" rx="4"/><rect x="84" y="144" width="90" height="8" rx="4"/></g><rect x="190" y="150" width="56" height="20" rx="10" fill="var(--accent)"/></svg></article>
+      <article class="card"><h3>De AI bouwt, jij keurt goed</h3><p>De Bouwer haalt data op, schoont die op en legt het resultaat aan je voor. Productie verandert pas na jouw akkoord.</p><a class="more go" href="ai-data-engineering.html">Meer over AI data engineering ›</a>
+        <svg viewBox="-150 -60 300 200" aria-hidden="true"><use href="#robot"/><path d="M-32 -12 q32 -30 64 0 z" fill="var(--accent)"/><rect x="-36" y="-14" width="72" height="7" rx="3" fill="var(--accent-hover)"/><circle cx="90" cy="20" r="30" fill="var(--accent)"/><path d="M76 20 l10 10 20 -22" stroke="var(--surface)" stroke-width="7" fill="none" stroke-linecap="round"/></svg></article>
+      <article class="card"><h3>Vragen stellen in gewone taal</h3><p>De Verkenner antwoordt in Nederlands of Engels, optioneel ook in Teams en Copilot.</p><a class="more go" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a>
+        <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="120" y="30" width="160" height="40" rx="20" fill="var(--accent)"/><rect x="140" y="46" width="110" height="8" rx="4" fill="var(--surface)" opacity=".85"/><rect x="20" y="86" width="200" height="90" rx="20" fill="var(--line-dark)"/><g fill="var(--balk)"><rect x="40" y="104" width="60" height="8" rx="4"/></g><rect x="40" y="124" width="150" height="10" rx="5" fill="var(--goud)"/><rect x="40" y="140" width="110" height="10" rx="5" fill="var(--muted-dark)"/><rect x="40" y="156" width="80" height="10" rx="5" fill="var(--muted-dark)"/></svg></article>
+      <article class="card"><h3>Lage kosten buiten kantoortijd</h3><p>De rekenkracht pauzeert automatisch en een maandbudget bewaakt de uitgaven.</p><a class="more go" href="microsoft-fabric-kosten-besparen.html">Meer over kosten besparen ›</a>
+        <svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="150" cy="100" r="74" fill="none" stroke="var(--line-dark)" stroke-width="22"/><path d="M150 26 A74 74 0 0 1 214 137" fill="none" stroke="var(--accent)" stroke-width="22"/><path d="M128 84 a26 26 0 1 0 34 34 a22 22 0 0 1 -34 -34z" fill="var(--goud)"/></svg></article>
+      <article class="card"><h3>Van ruwe naar betrouwbare data</h3><p>Data doorloopt drie lagen. De Verkenner gebruikt alleen de laatste, gecontroleerde laag.</p><a class="more go" href="medallion-architectuur.html">Meer over de medallion-architectuur ›</a>
+        <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="30" y="120" width="70" height="50" rx="12" fill="var(--brons)"/><rect x="115" y="90" width="70" height="80" rx="12" fill="var(--zilver)"/><rect x="200" y="50" width="70" height="120" rx="12" fill="var(--goud)"/></svg></article>
+    </div>
+    <div class="rprog" aria-hidden="true"><i id="rbar"></i></div>
     <dl class="feiten">
       <div><dt>Voor wie</dt><dd>Organisaties die op hun data willen sturen, ook zonder eigen datateam.</dd></div>
       <div><dt>Bronnen</dt><dd>Wij koppelen gestructureerde bronnen: systemen, databases en bestanden waarin gegevens in tabellen of vaste velden staan.</dd></div>
@@ -735,6 +758,21 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:15px}
   const plan = () => { if (!wacht) { wacht = true; requestAnimationFrame(() => { wacht = false; volg(); }); } };
   addEventListener('scroll', plan, {passive: true}); addEventListener('resize', plan);
   toonLaag(-1); volg();
+
+  /* highlights rail */
+  const rail = document.getElementById('rail');
+  const go = d => { const c = rail.querySelector('.card'); rail.scrollBy({left: d * (c.offsetWidth + 20), behavior: reduce ? 'auto' : 'smooth'}); };
+  document.getElementById('prev').addEventListener('click', () => go(-1));
+  document.getElementById('next').addEventListener('click', () => go(1));
+  const pv = document.getElementById('prev'), nx = document.getElementById('next');
+  const rbar = document.getElementById('rbar');
+  const ends = () => {
+    pv.disabled = rail.scrollLeft <= 4; nx.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+    const f = Math.min(1, rail.clientWidth / rail.scrollWidth), m = rail.scrollWidth - rail.clientWidth;
+    rbar.style.width = (f * 100) + '%'; rbar.style.transform = `translateX(${m > 0 ? rail.scrollLeft / m * (1 / f - 1) * 100 : 0}%)`;
+  };
+  rail.addEventListener('scroll', ends, {passive: true}); addEventListener('resize', ends); ends();
+  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
 
   /* kosten: bedragen per maand in hele euro's, [van, tot]. Alleen hier aanpassen; werk dan ook de totalen bij. */
   const KOSTEN = {
