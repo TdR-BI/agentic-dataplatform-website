@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proefmaand: probeer het dataplatform een maand | Agentic Dataplatform</title>
+<meta name="description" content="Probeer het dataplatform en de Verkenner een maand op je eigen data. Wij rekenen niets; je betaalt alleen Microsoft en de AI, circa €55–190.">
+<link rel="canonical" href="https://tdr-bi.github.io/agentic-dataplatform-website/proefmaand.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Agentic Dataplatform">
+<meta property="og:title" content="Probeer het een maand op je eigen data">
+<meta property="og:description" content="Probeer het dataplatform en de Verkenner een maand op je eigen data. Wij rekenen niets; je betaalt alleen Microsoft en de AI, circa €55–190.">
+<meta property="og:url" content="https://tdr-bi.github.io/agentic-dataplatform-website/proefmaand.html">
+<meta property="og:image" content="https://tdr-bi.github.io/agentic-dataplatform-website/assets/og/proefmaand.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Probeer het een maand op je eigen data">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1E33">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/basis.css">
+<script src="assets/menu.js" defer></script>
+<link rel="stylesheet" href="assets/artikel.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList", "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tdr-bi.github.io/agentic-dataplatform-website/"},
+    {"@type": "ListItem", "position": 2, "name": "Proefmaand", "item": "https://tdr-bi.github.io/agentic-dataplatform-website/proefmaand.html"}
+  ]
+}
+</script>
+<style>
+/* proefmaand: blok met uitleg en aanvraagformulier */
+.pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:start;margin-top:40px;padding:32px;border:1px solid var(--line-dark);border-radius:20px;background:var(--ink-2);transition:border-color .4s ease,box-shadow .4s ease;scroll-margin-top:80px}
+.pm-eyebrow{color:var(--accent-dark);font-weight:600;font-size:14px;margin:0 0 6px}
+.pm h2{font-size:clamp(22px,2.4vw,28px);line-height:1.25;letter-spacing:-.02em;margin:0 0 18px;color:var(--bg)}
+.pm-feiten{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pm-feiten li{position:relative;padding-left:28px;color:var(--muted-dark);font-size:16px;line-height:1.5}
+.pm-feiten li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:8px;border-left:2px solid var(--accent-dark);border-bottom:2px solid var(--accent-dark);transform:rotate(-45deg)}
+.pm-feiten b{color:var(--bg)}
+.pm-form{background:var(--surface);color:var(--ink);border-radius:14px;padding:22px;display:grid;gap:12px}
+.pm-form h3{margin:0 0 2px;font-size:18px}
+.pm-form label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.pm-form input:not([type=checkbox]),.pm-form select,.pm-form textarea{font:inherit;font-size:16px;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
+.pm-form :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pm-opt{color:var(--muted);font-weight:400}
+.pm-form .pm-ok{display:flex;gap:8px;align-items:flex-start;font-weight:400;color:var(--muted)}
+.pm-ok input{margin-top:3px;accent-color:var(--accent)}
+.pm-form .btn{justify-self:start}
+.pm-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pm-status{margin:0;font-size:14px;min-height:1em}
+.pm-status.fout{color:#a4262c}
+.pm-status.goed{color:var(--accent);font-weight:600}
+@media(max-width:960px){.pm{grid-template-columns:minmax(0,1fr);padding:22px;gap:24px}}
+@media(prefers-reduced-motion:reduce){.pm{transition:none}}
+.pmb{padding-top:0}
+.pmb .links{margin-top:22px}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Naar de inhoud</a>
+<nav class="lnav" aria-label="Hoofdmenu">
+  <div class="in">
+    <a class="brand" href="index.html">Agentic Dataplatform</a>
+    <div class="lk" id="menu">
+      <a href="index.html#krijgt">Wat je krijgt</a><a href="index.html#inrichting">Werkwijze</a><a href="index.html#kosten">Kosten</a><a href="index.html#vertrouwen">Veiligheid</a>
+      <div class="dd">
+        <button type="button" class="ddb" aria-expanded="false" aria-controls="artikelen">Artikelen</button>
+        <div class="ddp" id="artikelen"><span class="mh">Artikelen</span><a href="microsoft-fabric-inrichten.html">Microsoft Fabric inrichten</a><a href="fabric-data-agent.html">Fabric data agent</a><a href="medallion-architectuur.html">Medallion-architectuur</a><a href="microsoft-fabric-kosten-besparen.html">Microsoft Fabric kosten besparen</a><a href="ai-data-engineering.html">AI data engineering</a><a href="verschil-standaard-implementatie.html">Het verschil met een standaard implementatie</a></div>
+      </div>
+    </div>
+    <a class="btn" href="index.html#verkenner">Probeer de agent</a>
+    <button type="button" class="mbtn" aria-expanded="false" aria-controls="menu"><span class="vh">Menu openen</span><svg class="h" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="x" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<header class="band dark top">
+  <div class="in">
+    <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Proefmaand</span></div>
+    <h1>Probeer het een maand op je eigen data</h1>
+    <p class="lead">Zie wat de Verkenner met je eigen data doet, voordat je ergens aan vastzit. Wij richten het in en rekenen niets.</p>
+  </div>
+</header>
+
+<section class="band dark pmb" aria-labelledby="pm-h">
+  <div class="in">
+    <div class="pm" id="proefmaand">
+      <div class="pm-tekst">
+        <p class="pm-eyebrow">Proefmaand</p>
+        <h2 id="pm-h">Dit met je eigen data? Probeer het een maand, wij rekenen niets.</h2>
+        <ul class="pm-feiten">
+          <li><b>Je eigen data:</b> we koppelen één of twee bronnen naar keuze.</li>
+          <li><b>Alles werkt:</b> de Bouwer zet je data klaar, de Verkenner beantwoordt je vragen.</li>
+          <li><b>Wij rekenen niets:</b> je betaalt alleen Microsoft en de AI, circa €55–190 voor de hele maand, afhankelijk van hoe lang het platform aan staat. Extra licenties zijn niet nodig.</li>
+          <li><b>Daarna beslis je:</b> doorgaan met de implementatie of stoppen.</li>
+        </ul>
+      </div>
+      <form class="pm-form" id="pm-form" novalidate>
+        <h3>Start je proefmaand</h3>
+        <label>Je naam<input name="naam" autocomplete="name" required></label>
+        <label>Organisatie<input name="organisatie" autocomplete="organization" required></label>
+        <label>Zakelijk e-mailadres<input name="email" type="email" autocomplete="email" required></label>
+        <label>Welke bron wil je proberen?
+          <select name="bron" required>
+            <option value="">Kies een bron</option>
+            <option>Boekhouding of ERP</option>
+            <option>Database</option>
+            <option>Excel- of CSV-bestanden</option>
+            <option>Iets anders</option>
+          </select>
+        </label>
+        <label>Welke vraag wil je beantwoord zien? <span class="pm-opt">(optioneel)</span><textarea name="vraag" rows="2"></textarea></label>
+        <input class="pm-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="pm-ok"><input type="checkbox" name="akkoord" required> Je gegevens gebruiken we alleen om de proefmaand met je te plannen.</label>
+        <button class="btn" type="submit">Start je proefmaand</button>
+        <p class="pm-status" id="pm-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <p class="links"><a class="more" href="index.html#verkenner">Eerst de demo bekijken ›</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in"><span>Agentic Dataplatform op Microsoft Fabric</span><span><a href="index.html">Home</a> · <a href="microsoft-fabric-inrichten.html">Fabric inrichten</a> · <a href="fabric-data-agent.html">Data agent</a> · <a href="medallion-architectuur.html">Medallion</a> · <a href="microsoft-fabric-kosten-besparen.html">Kosten</a> · <a href="ai-data-engineering.html">AI-engineering</a> · <a href="verschil-standaard-implementatie.html">Het verschil</a></span></div>
+</footer>
+<script>
+/* proefmaand: aanvraagformulier. Vul FORM_ENDPOINT in met het adres van de formulierdienst. */
+(function(){
+  var FORM_ENDPOINT = '';
+  var form=document.getElementById('pm-form'), st=document.getElementById('pm-status');
+  if(!form) return;
+  form.addEventListener('submit', async function(e){
+    e.preventDefault(); st.className='pm-status'; st.textContent='';
+    if(form.website.value) return; /* spam: verborgen veld ingevuld */
+    if(!form.checkValidity()){ st.className='pm-status fout'; st.textContent='Vul je naam, organisatie, e-mailadres en bron in en vink het akkoord aan.'; form.querySelector(':invalid').focus(); return; }
+    var btn=form.querySelector('button'); btn.disabled=true; st.textContent='Bezig met versturen…';
+    try{
+      var r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
+      if(!r.ok) throw 0;
+      form.reset(); st.className='pm-status goed'; st.textContent='Bedankt, je aanvraag is ontvangen. We nemen contact met je op om de proefmaand te plannen.';
+    }catch(_){ st.className='pm-status fout'; st.textContent='Versturen is niet gelukt. Probeer het later opnieuw.'; }
+    btn.disabled=false;
+  });
+})();
+</script>
+</body>
+</html>
