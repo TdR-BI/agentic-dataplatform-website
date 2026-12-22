@@ -138,6 +138,7 @@ p{margin:0 0 12px}
 a.more{color:var(--link);text-decoration:none;font-weight:500}
 a.more:hover{text-decoration:underline}
 .links{display:flex;gap:10px 28px;flex-wrap:wrap;margin:12px 0 0;font-size:16px}
+.links.stapel{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 /* hero */
 .hero{text-align:center}
 .hero .sub{margin-inline:auto}
@@ -257,13 +258,14 @@ a.more:hover{text-decoration:underline}
 .verg td:first-child,.verg th:first-child{color:var(--mut)}
 .verg td:last-child,.verg th:last-child{background:var(--tile);font-weight:600}
 /* samenwerking */
-.proces{list-style:none;counter-reset:p;margin:28px 0 16px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:30px}
+.proces{list-style:none;counter-reset:p;margin:28px 0 16px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:30px}
 .proces li{counter-increment:p;position:relative;padding:44px 20px 0 0}
 .proces li::before{content:counter(p);position:absolute;z-index:1;top:0;left:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--surface);font-weight:700;font-size:14px}
 .proces li:not(:last-child)::after{content:"";position:absolute;top:14px;left:30px;right:0;height:2px;background:var(--rand)}
-.proces li:last-child::before{background:var(--surface);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.proces li.opt::before{background:var(--surface);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .proces h3{font-size:17px;margin-bottom:4px}
 .proces small{font-size:14px;font-weight:500;color:var(--mut);letter-spacing:0}
+.proces li.opt h3 small{display:block}
 .proces p{color:var(--mut);font-size:16px;margin:0;max-width:44ch}
 /* kosten */
 .kosten{margin-top:24px}
@@ -577,16 +579,17 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
 
 <section class="band white" id="inrichting" aria-labelledby="smt">
   <div class="in">
-    <h2 class="hd" id="smt">Onze werkwijze in zes stappen</h2>
+    <h2 class="hd" id="smt">Onze werkwijze</h2>
     <ol class="proces">
       <li><h3>Kennismaking</h3><p>We leggen je doelen vast en kiezen samen de bronnen.</p></li>
+      <li class="opt"><h3>Proefmaand <small>(optioneel)</small></h3><p>Eerst een maand proberen op je eigen data; wij rekenen niets.</p></li>
       <li><h3>Inrichting</h3><p>Het platform staat in één ochtend in je eigen omgeving.</p></li>
       <li><h3>Ontsluiting</h3><p>Je beschrijft in gewone taal wat je nodig hebt. De Bouwer zet de data per bron in één dag klaar; jij keurt goed.</p></li>
       <li><h3>Overdracht</h3><p>Training en documentatie, zodat je zelfstandig verder kunt.</p></li>
       <li><h3>Gebruik</h3><p>Je stelt je vragen aan de Verkenner en stuurt tijdig bij.</p></li>
-      <li><h3>Beheer <small>(optioneel)</small></h3><p>Wij houden het platform actueel en lossen verstoringen op.</p></li>
+      <li class="opt"><h3>Beheer <small>(optioneel)</small></h3><p>Wij houden het platform actueel en lossen verstoringen op.</p></li>
     </ol>
-    <p class="links"><a class="more" href="microsoft-fabric-inrichten.html">Meer over Microsoft Fabric inrichten ›</a></p>
+    <p class="links stapel"><a class="more" href="microsoft-fabric-inrichten.html">Meer over Microsoft Fabric inrichten ›</a><a class="more" href="#proefmaand-cta">Over de proefmaand ›</a></p>
   </div>
 </section>
 
