@@ -36,15 +36,15 @@
      "step": [
        {"@type": "HowToStep", "position": 1, "name": "Je vraagt nieuwe data aan", "text": "Je vertelt welke bron het is en welke vragen je beantwoord wilt zien. Wij leggen dat voor je vast."},
        {"@type": "HowToStep", "position": 2, "name": "Er komt een datacontract", "text": "Daarin staat in gewone taal welke bron, welke velden, hoe vaak de data binnenkomt, wie eigenaar is en wat er met persoonsgegevens gebeurt. Jij keurt het contract goed."},
-       {"@type": "HowToStep", "position": 3, "name": "De Bouwer bouwt", "text": "Hij zet de koppeling en de verwerking klaar in een aparte ontwikkelomgeving en legt het resultaat als voorstel aan je voor. Een bron is zo in één dag geconfigureerd."},
-       {"@type": "HowToStep", "position": 4, "name": "Controle en akkoord", "text": "Automatische controles testen het voorstel; daarna keur jij het goed. Zonder jouw akkoord verandert er niets."},
+       {"@type": "HowToStep", "position": 3, "name": "De Bouwer bouwt", "text": "Hij zet de koppeling en de verwerking klaar buiten productie en legt het resultaat als voorstel aan je voor. Een bron is zo in één dag geconfigureerd."},
+       {"@type": "HowToStep", "position": 4, "name": "Controle en akkoord", "text": "Automatische controles testen het voorstel; daarna keur jij het goed. Productie verandert pas na jouw akkoord."},
        {"@type": "HowToStep", "position": 5, "name": "Uitrol", "text": "De data loopt vanaf nu elke dag binnen. Bij elke verwerking controleert het platform de kwaliteit."},
        {"@type": "HowToStep", "position": 6, "name": "Je stelt vragen", "text": "Je stelt je vragen in gewone taal aan de Verkenner en krijgt antwoord op basis van de gecontroleerde data."}
      ]},
     {"@type": "FAQPage", "inLanguage": "nl-NL", "mainEntity": [
       {"@type": "Question", "name": "Kan ik zelf een nieuwe bron toevoegen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Je vraagt de bron aan en keurt het contract en het voorstel goed; de Bouwer doet de rest."}},
-      {"@type": "Question", "name": "Wat gebeurt er als mijn bron verandert?", "acceptedAnswer": {"@type": "Answer", "text": "Dan slaat een controle aan, stopt de verwerking en krijg je bericht. De Bouwer past de koppeling aan en legt dat eerst aan je voor."}},
-      {"@type": "Question", "name": "Ziet de AI al mijn data?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. De AI haalt alleen op wat nodig is voor de taak van dat moment en bewaart niets."}}
+      {"@type": "Question", "name": "Wat gebeurt er als mijn bron verandert?", "acceptedAnswer": {"@type": "Answer", "text": "Dan slaat een controle aan. Bij een ernstige fout stopt de verwerking en krijg je bericht. De Bouwer past de koppeling aan en legt dat eerst aan je voor."}},
+      {"@type": "Question", "name": "Ziet de AI al mijn data?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. De AI ziet alleen een beperkte steekproef, uitsluitend tijdens het bouwen, en heeft geen toegang tot productie. Je data wordt niet gebruikt om AI-modellen te trainen."}}
     ]},
     {"@type": "BreadcrumbList", "itemListElement": [
       {"@type": "ListItem", "position": 1, "name": "Agentic Dataplatform", "item": "https://tdr-bi.github.io/agentic-dataplatform-website/"},
@@ -97,12 +97,12 @@
       <ol class="stappen">
         <li><h3>Je vraagt nieuwe data aan</h3><p>Je vertelt welke bron het is en welke vragen je beantwoord wilt zien. Wij leggen dat voor je vast.</p></li>
         <li><h3>Er komt een datacontract</h3><p>Daarin staat in gewone taal welke bron, welke velden, hoe vaak de data binnenkomt, wie eigenaar is en wat er met persoonsgegevens gebeurt. Jij keurt het contract goed.</p></li>
-        <li><h3>De Bouwer bouwt</h3><p>Hij zet de koppeling en de verwerking klaar in een aparte ontwikkelomgeving en legt het resultaat als voorstel aan je voor. Een bron is zo in één dag geconfigureerd.</p></li>
-        <li><h3>Controle en akkoord</h3><p>Automatische controles testen het voorstel; daarna keur jij het goed. Zonder jouw akkoord verandert er niets.</p></li>
+        <li><h3>De Bouwer bouwt</h3><p>Hij zet de koppeling en de verwerking klaar buiten productie en legt het resultaat als voorstel aan je voor. Een bron is zo in één dag geconfigureerd.</p></li>
+        <li><h3>Controle en akkoord</h3><p>Automatische controles testen het voorstel; daarna keur jij het goed. Productie verandert pas na jouw akkoord.</p></li>
         <li><h3>Uitrol</h3><p>De data loopt vanaf nu elke dag binnen. Bij elke verwerking controleert het platform de kwaliteit.</p></li>
         <li><h3>Je stelt vragen</h3><p>Je stelt je vragen in gewone taal aan de Verkenner en krijgt antwoord op basis van de gecontroleerde data.</p></li>
       </ol>
-      <div class="callout"><b>Gaat er iets mis?</b><p>Faalt een controle tijdens de dagelijkse verwerking, dan stopt die verwerking: onjuiste data stroomt niet door. Je krijgt een bericht per mail. De Bouwer zoekt de oorzaak, herstelt het en legt het herstel weer aan je voor, net als bij stap 3 en 4.</p></div>
+      <div class="callout"><b>Gaat er iets mis?</b><p>Bij een ernstige fout stopt de dagelijkse verwerking, zodat onjuiste data niet doorstroomt. Je krijgt een bericht per mail. De Bouwer zoekt de oorzaak, herstelt het en legt het herstel weer aan je voor, net als bij stap 3 en 4.</p></div>
 
       <h2 id="zelf">Wat jij zelf doet</h2>
       <ul>
@@ -112,7 +112,8 @@
       </ul>
 
       <h2 id="ai">Wat de AI van je data ziet</h2>
-      <p>De AI haalt alleen data op als dat nodig is: bij het opstellen van het contract, bij het bouwen, bij een herstel en wanneer je een vraag stelt. Die data wordt nergens weggeschreven en niet bewaard. Bij de volgende vraag of aanpassing haalt de AI de data opnieuw op. Na de implementatie staat je data alleen in je eigen omgeving.</p>
+      <p>De AI ziet alleen een beperkte steekproef, uitsluitend tijdens het bouwen, en heeft geen toegang tot productie. Je data wordt niet gebruikt om AI-modellen te trainen. Platform en data staan bij jou, in de regio die je zelf kiest.</p>
+      <p>Per bron leggen we vast welke persoonsgegevens worden geanonimiseerd of weggelaten. Jij beslist, wij adviseren.</p>
     </article>
   </div>
 </div>
@@ -122,8 +123,8 @@
     <h2 class="hd" id="faqt">Veelgestelde vragen</h2>
     <div class="faq">
       <div><h3>Kan ik zelf een nieuwe bron toevoegen?</h3><p>Ja. Je vraagt de bron aan en keurt het contract en het voorstel goed; de Bouwer doet de rest.</p></div>
-      <div><h3>Wat gebeurt er als mijn bron verandert?</h3><p>Dan slaat een controle aan, stopt de verwerking en krijg je bericht. De Bouwer past de koppeling aan en legt dat eerst aan je voor.</p></div>
-      <div><h3>Ziet de AI al mijn data?</h3><p>Nee. De AI haalt alleen op wat nodig is voor de taak van dat moment en bewaart niets.</p></div>
+      <div><h3>Wat gebeurt er als mijn bron verandert?</h3><p>Dan slaat een controle aan. Bij een ernstige fout stopt de verwerking en krijg je bericht. De Bouwer past de koppeling aan en legt dat eerst aan je voor.</p></div>
+      <div><h3>Ziet de AI al mijn data?</h3><p>Nee. De AI ziet alleen een beperkte steekproef, uitsluitend tijdens het bouwen, en heeft geen toegang tot productie. Je data wordt niet gebruikt om AI-modellen te trainen.</p></div>
     </div>
     <div class="rel">
       <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>De werkwijze in zes stappen.</span></a>
