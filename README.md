@@ -1,6 +1,6 @@
 # Agentic Dataplatform – website
 
-Een website die het Agentic Dataplatform uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus zeven artikelpagina's.
+Een website die het Agentic Dataplatform uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus zeven artikelpagina's en een pagina over de proefmaand.
 
 Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankelijkheden. Het lettertype Inter staat in de repo zelf (`assets/fonts/`), dus er gaan geen verzoeken naar Google.
 
@@ -8,6 +8,7 @@ Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankel
 |---|---|
 | `index.html` | Hoofdpagina, met eigen opmaak en interactie (film in de hero, demo van de Verkenner, lagen, kostenkeuze) erin |
 | `*.html` (zeven) | Artikelpagina's, één per onderwerp |
+| `proefmaand.html` | Informatie over de proefmaand en het aanvraagformulier. Het formulier verstuurt nog niets: vul daarvoor `FORM_ENDPOINT` in, onderaan de pagina |
 | `assets/basis.css`, `assets/menu.js` | Gedeeld door alle pagina's: kleurenpalet (CSS-variabelen), lettertype, menu (met mobiel menu en uitklapmenu Artikelen), skiplink |
 | `assets/artikel.css` | Opmaak van de artikelpagina's |
 | `assets/og/` | Share-afbeeldingen (1200×630) per pagina |
