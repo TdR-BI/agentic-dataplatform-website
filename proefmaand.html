@@ -203,15 +203,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
           <label>Je naam<input name="naam" autocomplete="name" required></label>
           <label>Organisatie<input name="organisatie" autocomplete="organization" required></label>
           <label>Zakelijk e-mailadres<input name="email" type="email" autocomplete="email" required></label>
-          <label>Welke bron wil je proberen?
-            <select name="bron" required>
-              <option value="">Kies een bron</option>
-              <option>Boekhouding of ERP</option>
-              <option>Database</option>
-              <option>Excel- of CSV-bestanden</option>
-              <option>Iets anders</option>
-            </select>
-          </label>
+          <label>Sector<input name="sector" required></label>
           <input class="pm-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="pm-ok"><input type="checkbox" name="akkoord" required> Je gegevens gebruiken we alleen om de proefmaand met je te plannen.</label>
           <button class="btn" type="submit">Start je proefmaand</button>
@@ -256,7 +248,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
   form.addEventListener('submit', async function(e){
     e.preventDefault(); st.className='pm-status'; st.textContent='';
     if(form.website.value) return; /* spam: verborgen veld ingevuld */
-    if(!form.checkValidity()){ st.className='pm-status fout'; st.textContent='Vul je naam, organisatie, e-mailadres en bron in en vink het akkoord aan.'; form.querySelector(':invalid').focus(); return; }
+    if(!form.checkValidity()){ st.className='pm-status fout'; st.textContent='Vul je naam, organisatie, e-mailadres en sector in en vink het akkoord aan.'; form.querySelector(':invalid').focus(); return; }
     var btn=form.querySelector('button'); btn.disabled=true; st.textContent='Bezig met versturen…';
     try{
       if(!FORM_ENDPOINT) throw 0; /* geen adres ingevuld: niet doen alsof het verstuurd is */
