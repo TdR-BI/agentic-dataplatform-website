@@ -45,16 +45,7 @@
 }
 </script>
 <style>
-/* proefmaand: informatie links, formulier rechts */
-.crumbs,.crumbs a{color:var(--mut)}
-.crumbs a:hover{color:var(--ink)}
-.pmr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:48px;align-items:start}
-.pmr h1{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.03em}
-.pmr .lead{font-size:clamp(16px,1.4vw,18px);font-weight:500;line-height:1.45;color:var(--mut);margin:14px 0 0}
-.pm-naar{display:none;margin-top:20px}
-.pm-kant{position:sticky;top:96px}
-.pm-kant .more{display:inline-block;margin-top:14px;font-weight:500;text-decoration:none}
-.pm-kant .more:hover{text-decoration:underline}
+/* proefmaand: aanvraagformulier */
 .pm-form{background:var(--surface);color:var(--ink);border-radius:14px;padding:22px;display:grid;gap:12px;border:1px solid var(--line);max-width:520px}
 .pm-form h2{margin:0 0 2px;font-size:18px}
 .pm-form label{display:grid;gap:4px;font-size:14px;font-weight:500}
@@ -68,7 +59,49 @@
 .pm-status{margin:0;font-size:14px;min-height:1em}
 .pm-status.fout{color:#a4262c}
 .pm-status.goed{color:var(--accent);font-weight:600}
-@media(max-width:960px){.pmr{grid-template-columns:minmax(0,1fr);gap:32px}.pm-kant{position:static}.pm-naar{display:inline-flex}}
+/* proefmaand: alles in één scherm op een laptop */
+.pp-band{padding-top:28px;padding-bottom:28px}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:40px;align-items:start}
+.pp h1{font-size:clamp(28px,2.8vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0}
+.pp-lead{font-size:17px;line-height:1.45;color:var(--mut);margin:10px 0 0;max-width:60ch}
+.pm-naar{display:none;margin-top:16px}
+.pp-stappen{list-style:none;counter-reset:s;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pp-stappen li{counter-increment:s;position:relative;padding:38px 16px 0 0;font-size:14.5px;line-height:1.45}
+.pp-stappen li::before{content:counter(s);position:absolute;top:0;left:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--surface);font-weight:700;font-size:13px;z-index:1}
+.pp-stappen li:not(:last-child)::after{content:"";position:absolute;top:12px;left:26px;right:0;height:2px;background:var(--line)}
+.pp-stappen b{display:block;font-size:15.5px;margin-bottom:2px}
+.pp-stappen span{color:var(--mut)}
+.pp-blokken{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.pp-blok{border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;background:var(--surface)}
+.pp-blok h2{font-size:16px;margin:0 0 8px}
+.pp-blok p{margin:0 0 8px;font-size:14px;line-height:1.45;color:var(--mut)}
+.pp-blok ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--mut)}
+.pp-blok li+li{margin-top:2px}
+.pp-nul{font-size:28px!important;font-weight:800;color:var(--accent)!important;line-height:1!important;margin-bottom:6px!important}
+.pp-nul small{font-size:14px;font-weight:600;color:var(--mut)}
+.pp-open{font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
+.pp-open:hover{text-decoration:underline}
+.pp-na{margin:16px 0 0;font-size:14px;color:var(--mut)}
+.pm-kant{position:sticky;top:84px}
+.pm-kant .more{display:inline-block;margin-top:10px;font-weight:500;text-decoration:none}
+.pm-kant .more:hover{text-decoration:underline}
+.pm-form{padding:18px 20px;gap:10px}
+.pm-form input:not([type=checkbox]),.pm-form select{padding:8px 11px}
+.pp-dlg{border:0;border-radius:16px;padding:22px 24px;max-width:min(860px,calc(100vw - 32px));width:100%;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.pp-dlg::backdrop{background:rgba(15,30,51,.55)}
+.pp-dlg-kop{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
+.pp-dlg-kop h2{font-size:20px;margin:0}
+.pp-sluit{font:inherit;font-size:26px;line-height:1;background:none;border:0;cursor:pointer;color:var(--mut);padding:4px 8px}
+.pp-tabel{overflow-x:auto}
+.pp-dlg .note{font-size:14px;color:var(--mut);margin:12px 0 0}
+.pmk{width:100%;border-collapse:collapse;font-size:14.5px}
+.pmk th,.pmk td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pmk thead th{font-size:13px;color:var(--mut);font-weight:600}
+.pmk td{white-space:nowrap}
+.pmk tfoot th,.pmk tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+@media(max-width:1100px){.pp{grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px}.pp-stappen{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.pp-stappen li:nth-child(2)::after{content:none}}
+@media(max-width:960px){.pp{grid-template-columns:minmax(0,1fr)}.pm-kant{position:static}.pm-naar{display:inline-flex}.pp-blokken{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pp-stappen{grid-template-columns:minmax(0,1fr)}.pp-stappen li{padding:2px 0 14px 40px}.pp-stappen li:not(:last-child)::after{top:28px;bottom:0;left:12px;right:auto;width:2px;height:auto}.pp-stappen li:nth-child(2)::after{content:""}}
 </style>
 </head>
 <body>
@@ -90,50 +123,51 @@
 </nav>
 
 <main id="main" tabindex="-1">
-<div class="band">
+<div class="band pp-band">
   <div class="in">
-    <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Proefmaand</span></div>
-    <div class="pmr">
-      <div class="prose">
+    <div class="pp">
+      <div class="pp-info">
         <h1>Probeer het een maand op je eigen data</h1>
-        <p class="lead">Binnen één dag staat het platform met je eigen bronnen klaar. Daarna gebruik je het een maand in de praktijk. Wij rekenen niets.</p>
+        <p class="pp-lead">Binnen één dag staat het platform met je eigen bronnen klaar. Daarna gebruik je het een maand in de praktijk. Wij rekenen niets.</p>
         <a class="btn pm-naar" href="#pm-form">Naar het formulier</a>
-        <h2>Wat je krijgt</h2>
-        <ul>
-          <li>Het dataplatform, ingericht in je eigen Microsoft-omgeving</li>
-          <li>Eén of twee van je eigen bronnen, gekoppeld door de Bouwer</li>
-          <li>Een maand lang vragen stellen aan de Verkenner, met maximaal drie mensen</li>
-          <li>Een evaluatiegesprek aan het eind</li>
-        </ul>
-        <h2>Zo verloopt het</h2>
-        <ol class="stappen">
-          <li><h3>Kennismaking (circa 1 uur)</h3><p>We kiezen samen de bronnen en de vragen die beantwoord moeten worden, en spreken af welke gegevens en toegang nodig zijn.</p></li>
-          <li><h3>Inrichting in één dag</h3><p>Zodra we de juiste gegevens en toegang hebben, staan het platform en je bronnen binnen één dag klaar.</p></li>
-          <li><h3>Een maand vragen stellen</h3><p>De proefmaand start op het moment dat je het platform kunt gebruiken. Jij en je collega's stellen je vragen aan de Verkenner.</p></li>
-          <li><h3>Evaluatie (circa 1 uur)</h3><p>We bespreken wat het heeft opgeleverd en of een implementatie zinvol is.</p></li>
+
+        <h2 class="vh">Zo verloopt het</h2>
+        <ol class="pp-stappen">
+          <li><b>Kennismaking</b><span>We bespreken je doelen en kiezen samen één of twee bronnen.</span></li>
+          <li><b>Inrichten in één dag</b><span>We zetten het platform neer en stellen samen het datacontract op, zodat je direct met je eigen data begint.</span></li>
+          <li><b>Een maand gebruiken</b><span>Je stelt je vragen aan de Verkenner. De maand start zodra je het platform kunt gebruiken.</span></li>
+          <li><b>Evaluatie</b><span>We bespreken wat het opleverde en of je doorgaat.</span></li>
         </ol>
-        <h2>Wat het kost</h2>
-        <p>Wij rekenen niets. Je betaalt alleen Microsoft en de AI, rechtstreeks via je eigen Azure-abonnement: circa €55–190 voor de hele maand, afhankelijk van hoeveel uur het platform aan staat. Extra licenties zijn niet nodig.</p>
-        <h2>Voorwaarden</h2>
-        <ul>
-          <li>Je hebt een eigen Microsoft-omgeving met een Azure-abonnement.</li>
-          <li>Maximaal twee bronnen, met gegevens in tabellen of vaste velden.</li>
-          <li>Maximaal drie mensen stellen vragen aan de Verkenner.</li>
-          <li>De proefmaand duurt één maand vanaf het moment dat je het platform kunt gebruiken en is niet te verlengen.</li>
-        </ul>
-        <h2>Wat jij inbrengt</h2>
-        <ul>
-          <li>Een vaste contactpersoon</li>
-          <li>Toegang tot de bron, of iemand die die kan regelen</li>
-          <li>Drie tot vijf vragen die je beantwoord wilt zien</li>
-          <li>Tijd voor de kennismaking en de evaluatie</li>
-        </ul>
-        <h2>Na de proefmaand</h2>
-        <ul>
-          <li><strong>Ga je door?</strong> Dan start de implementatie met een nieuwe, volledige inrichting.</li>
-          <li><strong>Stop je?</strong> Dan ruimen wij alles op: de omgeving en de data worden verwijderd.</li>
-        </ul>
+
+        <div class="pp-blokken">
+          <section class="pp-blok" aria-labelledby="pp-k">
+            <h2 id="pp-k">Wat het kost</h2>
+            <p class="pp-nul">€0 <small>van ons</small></p>
+            <p>Je betaalt alleen de standaardkosten van Microsoft en de AI: <b>circa €55–190</b> voor de hele maand, afhankelijk van hoeveel uur het platform aan staat.</p>
+            <button type="button" class="pp-open" aria-haspopup="dialog" aria-controls="pp-kosten">Bekijk de opbouw ›</button>
+          </section>
+          <section class="pp-blok" aria-labelledby="pp-v">
+            <h2 id="pp-v">Voorwaarden</h2>
+            <ul>
+              <li>Eigen Microsoft-omgeving met Azure-abonnement</li>
+              <li>Maximaal twee bronnen</li>
+              <li>Maximaal drie gebruikers</li>
+              <li>Eén maand, niet te verlengen</li>
+            </ul>
+          </section>
+          <section class="pp-blok" aria-labelledby="pp-i">
+            <h2 id="pp-i">Wat jij inbrengt</h2>
+            <ul>
+              <li>Een vaste contactpersoon</li>
+              <li>Toegang tot de bron</li>
+              <li>Drie tot vijf vragen</li>
+              <li>Tijd voor kennismaking en evaluatie</li>
+            </ul>
+          </section>
+        </div>
+        <p class="pp-na"><b>Na de proefmaand:</b> ga je door, dan start de implementatie met een nieuwe inrichting. Stop je, dan ruimen wij alles op.</p>
       </div>
+
       <div class="pm-kant">
         <form class="pm-form" id="pm-form" novalidate>
           <h2>Start je proefmaand</h2>
@@ -149,7 +183,6 @@
               <option>Iets anders</option>
             </select>
           </label>
-          <label>Welke vraag wil je beantwoord zien? <span class="pm-opt">(optioneel)</span><textarea name="vraag" rows="2"></textarea></label>
           <input class="pm-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="pm-ok"><input type="checkbox" name="akkoord" required> Je gegevens gebruiken we alleen om de proefmaand met je te plannen.</label>
           <button class="btn" type="submit">Start je proefmaand</button>
@@ -160,6 +193,26 @@
     </div>
   </div>
 </div>
+
+<dialog class="pp-dlg" id="pp-kosten" aria-labelledby="pp-dlg-h">
+  <div class="pp-dlg-kop"><h2 id="pp-dlg-h">Kosten van de proefmaand per maand</h2><button type="button" class="pp-sluit" aria-label="Sluiten">×</button></div>
+  <div class="pp-tabel" tabindex="0" role="region" aria-label="Kostentabel">
+  <table class="pmk">
+    <thead><tr><th scope="col">Kostenpost</th><th scope="col">Aan op werkdagen, 07:00–19:00</th><th scope="col">Aan tijdens kantooruren, 09:00–17:00</th><th scope="col">Alleen aan als je ermee werkt (ca. 40 uur)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Rekenkracht</th><td>€104</td><td>€70</td><td>€16</td></tr>
+      <tr><th scope="row">Opslag van je data</th><td>€0–1</td><td>€0–1</td><td>€0–1</td></tr>
+      <tr><th scope="row">Afgeschermde verbinding</th><td>€22–30</td><td>€22–30</td><td>€22–30</td></tr>
+      <tr><th scope="row">Logboek en bewaking</th><td>€0</td><td>€0</td><td>€0</td></tr>
+      <tr><th scope="row">Beveiligde sleutels en automatische pauze</th><td>€0–2</td><td>€0–2</td><td>€0–2</td></tr>
+      <tr><th scope="row">De Bouwer (AI), voor twee bronnen</th><td>€15–50</td><td>€15–50</td><td>€15–50</td></tr>
+      <tr><th scope="row">Versiebeheer</th><td>€0</td><td>€0</td><td>€0</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Totaal per maand</th><td>€140–190</td><td>€105–155</td><td>€55–100</td></tr></tfoot>
+  </table>
+  </div>
+  <p class="note">Schatting op basis van lijstprijzen in West-Europa, exclusief btw, december 2026. Wij rekenen voor de proefmaand niets. Extra licenties zijn niet nodig.</p>
+</dialog>
 </main>
 
 <footer>
@@ -184,6 +237,17 @@
     }catch(_){ st.className='pm-status fout'; st.textContent='Versturen is niet gelukt. Probeer het later opnieuw.'; }
     btn.disabled=false;
   });
+})();
+</script>
+<script>
+/* proefmaand: kostenopbouw in een venster */
+(function(){
+  var d=document.getElementById('pp-kosten'),o=document.querySelector('.pp-open');
+  if(!d||!o||typeof d.showModal!=='function')return;
+  o.addEventListener('click',function(){d.showModal()});
+  d.querySelector('.pp-sluit').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){var k=d.getBoundingClientRect();if(e.target===d&&(e.clientX<k.left||e.clientX>k.right||e.clientY<k.top||e.clientY>k.bottom))d.close()});
+  d.addEventListener('close',function(){o.focus()});
 })();
 </script>
 </body>
