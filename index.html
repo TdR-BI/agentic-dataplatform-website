@@ -404,6 +404,7 @@ a.more:hover{text-decoration:underline}
 .note{font-size:14px;color:var(--mut);margin-top:14px}
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.trust.twee{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tr{border-radius:18px;background:var(--tile);padding:20px}
 .tr svg{width:34px;height:34px;margin-bottom:8px}
 .tr h3{font-size:17px;line-height:1.2;margin-bottom:6px}
@@ -420,7 +421,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
 .faqs details p:last-child{padding-bottom:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lstage svg,.lstage g,.lopen,.llist,.llist li{transition:none}}
 @media(max-width:960px){
-.trust{grid-template-columns:minmax(0,1fr)}
+.trust,.trust.twee{grid-template-columns:minmax(0,1fr)}
 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .proces{grid-template-columns:minmax(0,1fr);margin-top:24px}
 .proces li{padding:5px 0 18px 44px}
@@ -508,20 +509,22 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
 <section class="band light" id="oplevert" aria-labelledby="opl">
   <div class="in">
     <h2 class="hd" id="opl">Wat het oplevert</h2>
-    <div class="trust">
+    <div class="trust twee">
       <div class="tr"><h3>Tijdig zien wat nodig is</h3><p>De Verkenner legt verbanden tussen je bronnen en laat zien waar bijsturing nodig is, op het moment dat dat nog mogelijk is.</p></div>
       <div class="tr"><h3>Antwoord binnen een halve minuut in plaats van uren</h3><p>Rapportages hoeven niet meer handmatig te worden samengesteld. De vrijgekomen tijd besteed je aan werk dat je organisatie verder brengt.</p></div>
       <div class="tr"><h3>Grip op je cijfers</h3><p>Eén versie van de waarheid, antwoorden volgens je eigen bedrijfsregels en alle data in je eigen omgeving.</p></div>
+      <div class="tr"><h3>Veilige data, goed geregeld</h3><p>Geen losse Excel-bestanden meer op laptops en in mailboxen. Al je data staat beveiligd op één plek in je eigen omgeving, met per bron vastgelegd wie eigenaar is en wie erbij mag.</p></div>
     </div>
     <p class="slot">Zonder eigen datateam en tegen een vaste prijs.</p>
     <table class="verg">
       <caption class="vh">Huidige situatie vergeleken met het platform</caption>
       <thead><tr><th scope="col">Huidige situatie</th><th scope="col">Met het platform</th></tr></thead>
       <tbody>
+        <tr><td>Data in losse bestanden op laptops en in mailboxen</td><td>Alles op één beveiligde plek in je eigen omgeving</td></tr>
         <tr><td>Achteraf zien wat er is gebeurd</td><td>Vooruit sturen op wat er aankomt</td></tr>
         <tr><td>Meerdere versies van hetzelfde cijfer</td><td>Eén plek en één definitie per begrip</td></tr>
         <tr><td>Fouten in data blijken pas uit het rapport</td><td>Onjuiste data stroomt niet door</td></tr>
-        <tr><td>Toegang geregeld per bestand</td><td>Toegang per rol, in je eigen omgeving</td></tr>
+        <tr><td>Toegang geregeld per bestand</td><td>Toegang per rol, met per bron een vaste eigenaar en afspraken</td></tr>
       </tbody>
     </table>
     <p class="links"><a class="more" href="verschil-standaard-implementatie.html">Het verschil met een standaard implementatie ›</a></p>
