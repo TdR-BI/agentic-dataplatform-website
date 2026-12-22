@@ -1,13 +1,13 @@
 # Agentic Dataplatform – website
 
-Een website die het Agentic Dataplatform uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus vijf artikelpagina's.
+Een website die het Agentic Dataplatform uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus zeven artikelpagina's.
 
 Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankelijkheden. Het lettertype Inter staat in de repo zelf (`assets/fonts/`), dus er gaan geen verzoeken naar Google.
 
 | Bestand of map | Wat |
 |---|---|
 | `index.html` | Hoofdpagina, met eigen opmaak en interactie (film in de hero, demo van de Verkenner, lagen, kostenkeuze) erin |
-| `*.html` (zes) | Artikelpagina's, één per onderwerp |
+| `*.html` (zeven) | Artikelpagina's, één per onderwerp |
 | `assets/basis.css`, `assets/menu.js` | Gedeeld door alle pagina's: kleurenpalet (CSS-variabelen), lettertype, menu (met mobiel menu en uitklapmenu Artikelen), skiplink |
 | `assets/artikel.css` | Opmaak van de artikelpagina's |
 | `assets/og/` | Share-afbeeldingen (1200×630) per pagina |
@@ -35,16 +35,16 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 | Sectie | Wat staat erin |
 |---|---|
 | Overzicht | Hero met een doorlopend gesprek met de Verkenner (film met vijf vragen) en vier kerncijfers |
-| Wat het oplevert | Drie blokken, de tabel "Huidige situatie" tegenover "Met het platform" en een link naar het artikel over het verschil |
-| Wat je krijgt | Korte tekst met voor wie, de mens, de Bouwer en de Verkenner, en drie korte punten |
+| Wat het oplevert | Vier blokken, de tabel "Huidige situatie" tegenover "Met het platform" en een link naar het artikel over het verschil |
+| Wat je krijgt | Korte inleiding en een carrousel met zes kaarten |
 | Zo wordt je data opgebouwd | De lagen goud, zilver, brons en fundament; de uitleg opent tijdens het scrollen |
-| Onze werkwijze in zes stappen | Procesbalk met zes stappen |
+| Onze werkwijze | Procesbalk met zeven stappen; Proefmaand en Beheer zijn optioneel |
 | Eigendom en beheer | Eigendom, zelfstandig uitbreiden, ondersteuning |
-| Kosten | Keuzeknop Klein, Middelgroot of Groot, het totaal en een uitklapblok met de opbouw |
+| De Verkenner in de praktijk | Demo met drie voorbeelden als tabbladen, met eronder het blok over de proefmaand |
 | Veiligheid en zeggenschap | Zes uitgangspunten |
-| De Verkenner in de praktijk | Demo in drie stappen: bekijken, doorvragen, beslissen |
+| Kosten | Keuzeknop Klein, Middelgroot of Groot, het totaal en een uitklapblok met de opbouw |
 | Vragen | Zes inklapbare vragen: bronnen en één per zoekwoord |
-| Verdiepende artikelen | Zes kaarten naar de artikelen |
+| Verdiepende artikelen | Zeven kaarten naar de artikelen |
 | Waarom nu | Afsluiting |
 
 De details (inrichting, kosten, medallion-lagen) staan op de artikelpagina's.
@@ -59,6 +59,7 @@ De details (inrichting, kosten, medallion-lagen) staan op de artikelpagina's.
 | `microsoft-fabric-kosten-besparen.html` | Microsoft Fabric kosten besparen |
 | `ai-data-engineering.html` | AI data engineering / dataplatform bouwen met AI-agents |
 | `verschil-standaard-implementatie.html` | Fabric-implementatie: standaard of met AI-agents |
+| `van-wens-tot-antwoord.html` | Van wens tot antwoord: nieuwe data in zes stappen |
 
 De gedeelde opmaak staat in `assets/artikel.css`. De keuze van de zoekwoorden en het verbeterplan staan in een aparte privé-repo. Pas je een pagina aan, zet dan de datum bij die pagina in `sitemap.xml` (`lastmod`) op de dag van de wijziging. De prijzen op de kostenpagina zijn een momentopname; werk ze af en toe bij. Voeg je een pagina toe, zet hem dan ook in `sitemap.xml`, in het uitklapmenu Artikelen en de footer van alle pagina's, in het blok "Lees verder" op `index.html`, en maak een share-afbeelding in `assets/og/`.
 
@@ -69,7 +70,7 @@ Zakelijk en feitelijk, met "je". Koppen zijn beschrijvend en hebben geen punt aa
 ## Let op: voorbeeldinhoud
 
 - **Kosten:** de bedragen staan in het object `KOSTEN` onderin `index.html`. Pas je een bedrag aan, werk dan ook de totalen per maand en per jaar in dat object bij, en de datum in de kleine lettertjes.
-- **Demo van de Verkenner:** het bedrijf, de antwoorden en de cijfers zijn fictief. Ze staan in de array `Q` in het laatste script van `index.html`.
+- **Demo van de Verkenner:** het bedrijf, de antwoorden en de cijfers zijn fictief. Ze staan in de lijst `S` in het laatste script van `index.html`.
 
 ## Online zetten met GitHub Pages
 
