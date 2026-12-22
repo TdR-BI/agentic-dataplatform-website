@@ -39,6 +39,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rand);vertical-align:top}
 th{font-size:14px;color:var(--mut);font-weight:600}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* stappenplan: genummerd met een verticale lijn, zoals de werkwijze op de homepage */
+.prose .stappen{list-style:none;counter-reset:p;margin:18px 0 0;padding:0}
+.prose .stappen li{counter-increment:p;position:relative;margin:0;padding:3px 0 20px 46px}
+.stappen li::before{content:counter(p);position:absolute;z-index:1;top:0;left:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--surface);font-weight:700;font-size:14px}
+.stappen li:not(:last-child)::after{content:"";position:absolute;top:30px;bottom:0;left:14px;width:2px;background:var(--rand)}
+.prose .stappen h3{margin:0 0 4px}
+.prose .stappen p{margin:0}
 /* figuren */
 .fig{border-radius:18px;background:var(--ink);color:var(--bg);padding:clamp(16px,2vw,24px);margin:20px 0}
 .fig figcaption{font-size:13px;color:var(--muted-dark);margin-top:12px}
