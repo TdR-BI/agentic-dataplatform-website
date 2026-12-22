@@ -341,16 +341,8 @@ a.more:hover{text-decoration:underline}
 .vk-tabs button[aria-selected=true]{background:var(--accent-dark);border-color:var(--accent-dark);color:var(--ink);font-weight:600}
 .vk-tabs button:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
 @media(max-width:560px){.vk-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.vk-tabs::-webkit-scrollbar{display:none}.vk-tabs button{flex:none;font-size:14px;padding:7px 14px}}
-.vk-steps{display:flex;gap:8px;align-items:center;margin:18px 0 0;color:var(--muted-dark);font-size:14px;flex-wrap:wrap}
-.vk-steps span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-dark)}
-.vk-steps span.on{border-color:var(--accent-dark);color:var(--surface)}
-.vk-steps span.done{color:var(--surface)}
-.vk-steps i{font-style:normal;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:var(--ink-3)}
-.vk-steps span.on i,.vk-steps span.done i{background:var(--accent-dark);color:var(--ink)}
-.vk-steps b{font-weight:400;opacity:.5}
-.vk-grid{display:grid;grid-template-columns:4fr 8fr;gap:24px;margin-top:14px;align-items:start}
-@media (max-width:960px){.vk-grid{grid-template-columns:1fr}}
-.vk-panel{background:var(--ink-2);border-radius:16px;overflow:hidden}
+.vk-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:16px}
+.vk-panel{background:var(--ink-2);border-radius:16px 16px 0 0;overflow:hidden}
 .vk-ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:12px 18px;border-bottom:1px solid var(--line-dark)}
 .vk-ph b{display:flex;align-items:center;gap:10px;font-size:17px}
 .vk-ph span{color:var(--muted-dark);font-size:14px}
@@ -388,17 +380,18 @@ a.more:hover{text-decoration:underline}
 .dxa-ic{width:16px;height:16px;display:inline-block;color:var(--fg2)}
 .dxa-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #f0f0f0;font-size:13px;color:var(--fg)}
 .dxa-foot span{display:inline-flex;align-items:center;gap:6px}
-.vk-ql{display:flex;flex-direction:column;gap:8px}
-.vk-ql h3{font-size:14px;color:var(--muted-dark);font-weight:600;margin:10px 0 2px;letter-spacing:.02em}
-.vk-ql h3:first-child{margin-top:0}
-.vk-ql button{font:inherit;font-size:16px;min-height:44px;font-weight:600;text-align:left;color:var(--surface);background:var(--ink-2);border:1px solid transparent;border-radius:12px;padding:9px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;line-height:1.3}
-.vk-ql button:hover{border-color:var(--line-dark)}
-.vk-ql button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+@media(min-width:961px){.vk-body{height:460px}}
+@media(max-width:960px){.vk-body{height:440px}}
+.vk-ql{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 16px;background:var(--ink-2);border:1px solid var(--line-dark);border-top:0;border-radius:0 0 16px 16px}
+.vk-ql::before{content:"Stel een vraag:";width:100%;font-size:13px;color:var(--muted-dark);font-weight:600}
+.vk-ql button{font:inherit;font-size:14px;font-weight:600;min-height:36px;padding:7px 14px;border-radius:999px;border:1px solid var(--line-dark);background:transparent;color:var(--bg);cursor:pointer;display:inline-flex;gap:8px;align-items:center;text-align:left}
+.vk-ql button i{font-style:normal;width:18px;height:18px;font-size:11px;border-radius:50%;border:1px solid var(--line-dark);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.vk-ql button:hover{border-color:var(--muted-dark)}
 .vk-ql button.next{border-color:var(--accent-dark)}
-.vk-ql i{font-style:normal;font-size:12px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-dark);display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--muted-dark)}
-.vk-ql button[aria-pressed=true] i{border-color:var(--ink);color:var(--ink)}
-.vk-ql button.seen:not([aria-pressed=true]) i{background:var(--accent-dark);border-color:var(--accent-dark);color:var(--ink)}
-@media(min-width:961px){.vk-body{height:640px}}
+.vk-ql button[aria-pressed=true]{background:var(--accent-dark);border-color:var(--accent-dark);color:var(--ink)}
+.vk-ql button[aria-pressed=true] i{border-color:var(--ink)}
+.vk-ql button:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+@media(max-width:560px){.vk-ql button{font-size:13.5px}}
 @media(max-width:560px){.dxa-search{display:none}.dxa-chart svg text{font-size:24px}.dxa-chart svg text[transform]{display:none}.dxa-chart svg text[text-anchor=middle]{transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){.vk-think i{animation:none}}
 .note{font-size:14px;color:var(--mut);margin-top:14px}
@@ -611,18 +604,16 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
   <div class="in">
     <p class="eyebrow">Zo werkt de Verkenner</p>
     <h2 class="hd" id="vk-h">De Verkenner in de praktijk</h2>
-    <p class="sub breed">Een demonstratie op je eigen data verzorgen we graag in een gesprek. Kies hieronder een voorbeeld en zie hoe de Verkenner vragen beantwoordt op basis van voorbeelddata.</p>
-    <p class="links"><a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a></p>
+    <p class="sub breed">Kies een voorbeeld en een vraag, en zie hoe de Verkenner antwoordt.</p>
     <div class="vk-tabs" id="vk-tabs" role="tablist" aria-label="Voorbeelden"></div>
-    <div class="vk-steps" id="vk-steps" aria-hidden="true"></div>
     <div class="vk-grid">
-      <div class="vk-ql" id="vk-ql"></div>
       <div class="vk-panel">
         <div class="vk-ph"><b><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="6" width="12" height="9" rx="3" fill="none" stroke="var(--muted-dark)" stroke-width="1.4"/><circle cx="8" cy="10.5" r="1.2" fill="var(--accent-dark)"/><circle cx="12" cy="10.5" r="1.2" fill="var(--accent-dark)"/><path d="M10 3v3" stroke="var(--muted-dark)" stroke-width="1.4"/></svg>De Verkenner</b><span>Microsoft Fabric · alle gekoppelde bronnen</span></div>
         <div class="vk-body dxa" id="vk-body" role="region" aria-label="Antwoord van de Verkenner" tabindex="0" aria-live="polite"></div>
       </div>
+      <div class="vk-ql" id="vk-ql" role="group" aria-label="Stel een vraag"></div>
     </div>
-    <p class="note" id="vk-note" aria-live="polite">Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026. De antwoorden zijn ter illustratie en geen echte uitkomsten.</p>
+    <p class="note" id="vk-note" aria-live="polite">Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026. De antwoorden zijn ter illustratie en geen echte uitkomsten. <a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a></p>
     <div class="pmc" id="proefmaand-cta">
       <p>Dit met je eigen data? Probeer het een maand, wij rekenen niets.<span>Je betaalt alleen Microsoft en de AI, circa €55–190 voor de hele maand.</span></p>
       <button type="button" class="btn">Start je proefmaand</button>
@@ -919,9 +910,8 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
   }
   function decision(d){return '<div class="dxa-dec"><p class="h">Beslissing</p><ol>'+d.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="eff">'+d.eff+'</p></div>'}
   function full(it){if(!it.dec)return answer(it);var a=answer(it);var i=a.indexOf('<div class="dxa-actions">');return a.slice(0,i)+decision(it.dec)+a.slice(i)}
-  var ql=document.getElementById('vk-ql'),body=document.getElementById('vk-body'),steps=document.getElementById('vk-steps'),seen=S.map(function(){return {}}),timer=null;
+  var ql=document.getElementById('vk-ql'),body=document.getElementById('vk-body'),seen=S.map(function(){return {}}),timer=null;
   var tabs=document.getElementById('vk-tabs'),note=document.getElementById('vk-note');
-  var groups=[[0,"Bekijken"],[1,"Doorvragen"],[2,"Beslissen"]];
   /* voorbeelden als tabbladen; elk voorbeeld onthoudt welke vragen al bekeken zijn */
   function renderTabs(){tabs.innerHTML='';
     S.forEach(function(sc,k){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='vk-tab-'+k;
@@ -929,18 +919,15 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
       b.onclick=function(){pick(k,false)};
       b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();pick((k+d+S.length)%S.length,true)};
       tabs.appendChild(b)})}
-  function pick(k,focus){cur=k;Q=S[k].Q;renderTabs();note.textContent=S[k].note+' De antwoorden zijn ter illustratie en geen echte uitkomsten.';
+  function pick(k,focus){cur=k;Q=S[k].Q;renderTabs();note.innerHTML=esc(S[k].note+' De antwoorden zijn ter illustratie en geen echte uitkomsten.')+' <a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a>';
     if(focus)document.getElementById('vk-tab-'+k).focus();show(0,true)}
   function renderList(active){ql.innerHTML='';
-    groups.forEach(function(g){ql.insertAdjacentHTML('beforeend','<h3>'+g[1]+'</h3>');
-      Q.forEach(function(it,i){if(it.step!==g[0])return;var b=document.createElement('button');b.type='button';
-        b.innerHTML='<i>'+(i+1)+'</i><span>'+esc(it.q)+'</span>';b.setAttribute('aria-pressed',i===active);
-        if(seen[cur][i])b.classList.add('seen');
-        var nxt=-1;for(var j=0;j<Q.length;j++){if(!seen[cur][j]){nxt=j;break}} if(i===nxt)b.classList.add('next');
-        b.onclick=function(){show(i)};ql.appendChild(b)})});}
-  function renderSteps(){var sn=seen[cur],allAsk=sn[1]&&sn[2]&&sn[3];var st=[!!sn[0],!!allAsk,!!sn[4]];var names=['Bekijken','Doorvragen','Beslissen'];
-    var on=st.indexOf(false);steps.innerHTML=names.map(function(n,i){return '<span class="'+(st[i]?'done':(i===on?'on':''))+'"><i>'+(st[i]?'✓':i+1)+'</i>'+n+'</span>'}).join('<b>›</b>');}
-  function show(i,instant){var it=Q[i],reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(i===Q.length-1&&!instant){var pm=document.getElementById('proefmaand-cta');if(pm)pm.classList.add('pm-on')}clearTimeout(timer);seen[cur][i]=true;renderList(i);renderSteps();
+    var nxt=-1;for(var j=0;j<Q.length;j++){if(!seen[cur][j]){nxt=j;break}}
+    Q.forEach(function(it,i){var b=document.createElement('button');b.type='button';
+      b.innerHTML='<i>'+(i+1)+'</i><span>'+esc(it.q)+'</span>';b.setAttribute('aria-pressed',i===active);
+      if(seen[cur][i])b.classList.add('seen');if(i===nxt)b.classList.add('next');
+      b.onclick=function(){show(i)};ql.appendChild(b)});}
+  function show(i,instant){var it=Q[i],reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(i===Q.length-1&&!instant){var pm=document.getElementById('proefmaand-cta');if(pm)pm.classList.add('pm-on')}clearTimeout(timer);seen[cur][i]=true;renderList(i);
     if(!instant)ql.querySelector('[aria-pressed=true]').focus({preventScroll:true}); /* de lijst is opnieuw opgebouwd: focus behouden */
     body.innerHTML='<div class="vk-q"><span>'+esc(it.q)+'</span></div><div class="vk-think"><i></i><i></i><i></i><span>Bezig met analyseren…</span></div>';body.scrollTop=0;
     if(!instant&&window.innerWidth<=960){document.querySelector('.vk-panel').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
