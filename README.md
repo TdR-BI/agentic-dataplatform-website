@@ -8,7 +8,7 @@ Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankel
 |---|---|
 | `index.html` | Hoofdpagina, met eigen opmaak en interactie (film in de hero, demo van de Verkenner, lagen, kostenkeuze) erin |
 | `*.html` (zeven) | Artikelpagina's, één per onderwerp |
-| `proefmaand.html` | Informatie over de proefmaand en het aanvraagformulier. Het formulier stuurt de aanvraag naar het script `aanvraag.php` op de eigen webhosting (`FORM_ENDPOINT`, onderaan de pagina). Dat script mailt de aanvraag door, accepteert alleen aanvragen vanaf het adres van deze website en staat niet in deze repository |
+| `proefmaand.html` | Informatie over de proefmaand en het aanvraagformulier. Het formulier stuurt de aanvraag naar het script `aanvraag.php` op de eigen webhosting (`FORM_ENDPOINT`, onderaan de pagina). Dat script mailt de aanvraag door, accepteert alleen aanvragen vanaf `donesmart.nl` en het GitHub Pages-adres en staat niet in deze repository |
 | `assets/basis.css`, `assets/menu.js` | Gedeeld door alle pagina's: kleurenpalet (CSS-variabelen), lettertype, menu (met mobiel menu en uitklapmenu Artikelen), skiplink |
 | `assets/artikel.css` | Opmaak van de artikelpagina's |
 | `assets/og/` | Share-afbeeldingen (1200×630) per pagina |
@@ -72,6 +72,12 @@ Zakelijk en feitelijk, met "je". Koppen zijn beschrijvend en hebben geen punt aa
 
 - **Kosten:** de bedragen staan in het object `KOSTEN` onderin `index.html`. Pas je een bedrag aan, werk dan ook de totalen per maand en per jaar in dat object bij, en de datum in de kleine lettertjes.
 - **Demo van de Verkenner:** het bedrijf, de antwoorden en de cijfers zijn fictief. Ze staan in de lijst `S` in het laatste script van `index.html`.
+
+## Online zetten op donesmart.nl
+
+De hoofdversie van de site staat op `https://donesmart.nl/`, op eigen webhosting. Alle canonieke adressen, de sitemap en de deelafbeeldingen verwijzen daarnaar. De versie op GitHub Pages blijft als kopie bestaan.
+
+Een aanpassing op GitHub komt niet vanzelf op `donesmart.nl`. Upload daarvoor de gewijzigde `.html`-bestanden, `robots.txt`, `sitemap.xml` en de map `assets` naar de map `www` van de webhosting. `README.md`, `package.json`, `server.js` en `.vscode` horen daar niet bij.
 
 ## Online zetten met GitHub Pages
 
