@@ -422,7 +422,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
 .proces li{padding:5px 0 18px 44px}
 .proces li:not(:last-child)::after{top:30px;bottom:0;left:14px;right:auto;width:2px;height:auto}
 }
-@media(max-width:720px){
+@media(max-width:700px){
 .hstats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hstats>:last-child{grid-column:1/-1}
 }
@@ -446,6 +446,12 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
 .k3-kop{margin:36px 0 4px;font-size:20px}
 .k3-sub{margin:0;color:var(--mut);font-size:15px}
 @media(max-width:960px){.k3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1400px) and (min-width:1201px){.hstats{grid-template-columns:1fr 1fr 1fr 1.25fr 1fr}}
+@media(max-width:1200px) and (min-width:701px){
+.hstats{gap:12px;grid-template-columns:1fr 1fr 1fr 1.45fr 1fr}
+.hstats b{font-size:22px;white-space:nowrap}
+.hstats span{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -508,10 +514,10 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
     </div>
     <div class="hstats">
       <div><b>½ dag</b><span>en je platform staat</span></div>
-      <div><b>1,5 uur</b><span>per bron om je data te koppelen</span></div>
+      <div><b>1,5 uur</b><span>per gekoppelde bron</span></div>
       <div><b>30 sec</b><span>van vraag tot antwoord</span></div>
-      <a href="#kosten"><b>Datateam</b><span>zonder de personeelskosten</span></a>
-      <a href="proefmaand.html"><b>1 maand</b><span>eerst proberen op je eigen data</span></a>
+      <a href="#kosten"><b>Datateam</b><span>voor de prijs van een halve analist</span></a>
+      <a href="proefmaand.html"><b>1 maand</b><span>proberen op je eigen data</span></a>
     </div>
   </div>
 </header>

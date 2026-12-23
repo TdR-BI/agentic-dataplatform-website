@@ -35,7 +35,7 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 
 | Sectie | Wat staat erin |
 |---|---|
-| Overzicht | Hero met een doorlopend gesprek met de Verkenner (film met vijf vragen) en vier kerncijfers |
+| Overzicht | Hero met een doorlopend gesprek met de Verkenner (film met vijf vragen) en vijf kerncijfers |
 | Wat het oplevert | Vier blokken, de tabel "Huidige situatie" tegenover "Met het platform" en een link naar het artikel over het verschil |
 | Wat je krijgt | Korte inleiding en een carrousel met zes kaarten |
 | Zo wordt je data opgebouwd | De lagen goud, zilver, brons en fundament; de uitleg opent tijdens het scrollen |
