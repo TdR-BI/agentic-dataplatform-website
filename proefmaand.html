@@ -253,9 +253,9 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
   <div class="in"><span>Agentic Dataplatform op Microsoft Fabric</span><span><a href="index.html">Home</a> · <a href="microsoft-fabric-inrichten.html">Fabric inrichten</a> · <a href="fabric-data-agent.html">Data agent</a> · <a href="medallion-architectuur.html">Medallion</a> · <a href="microsoft-fabric-kosten-besparen.html">Kosten</a> · <a href="ai-data-engineering.html">AI-engineering</a> · <a href="verschil-standaard-implementatie.html">Het verschil</a> · <a href="van-wens-tot-antwoord.html">Van wens tot antwoord</a></span></div>
 </footer>
 <script>
-/* proefmaand: aanvraagformulier. Vul FORM_ENDPOINT in met het adres van de formulierdienst. */
+/* proefmaand: aanvraagformulier. FORM_ENDPOINT is het script op de webhosting dat de aanvraag per mail doorstuurt. */
 (function(){
-  var FORM_ENDPOINT = '';
+  var FORM_ENDPOINT = 'https://donesmart.nl/aanvraag.php';
   var form=document.getElementById('pm-form'), st=document.getElementById('pm-status');
   if(!form) return;
   form.addEventListener('submit', async function(e){

@@ -8,7 +8,7 @@ Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankel
 |---|---|
 | `index.html` | Hoofdpagina, met eigen opmaak en interactie (film in de hero, demo van de Verkenner, lagen, kostenkeuze) erin |
 | `*.html` (zeven) | Artikelpagina's, één per onderwerp |
-| `proefmaand.html` | Informatie over de proefmaand en het aanvraagformulier. Het formulier verstuurt nog niets: vul daarvoor `FORM_ENDPOINT` in, onderaan de pagina |
+| `proefmaand.html` | Informatie over de proefmaand en het aanvraagformulier. Het formulier stuurt de aanvraag naar het script `aanvraag.php` op de eigen webhosting (`FORM_ENDPOINT`, onderaan de pagina). Dat script mailt de aanvraag door, accepteert alleen aanvragen vanaf het adres van deze website en staat niet in deze repository |
 | `assets/basis.css`, `assets/menu.js` | Gedeeld door alle pagina's: kleurenpalet (CSS-variabelen), lettertype, menu (met mobiel menu en uitklapmenu Artikelen), skiplink |
 | `assets/artikel.css` | Opmaak van de artikelpagina's |
 | `assets/og/` | Share-afbeeldingen (1200×630) per pagina |
