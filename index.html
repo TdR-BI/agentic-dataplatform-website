@@ -435,6 +435,17 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
 .kl em{grid-row:2}
 .kl b{grid-row:1/3;grid-column:2}
 }
+.k3{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.k3 li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px 64px}
+.k3-n{position:absolute;left:20px;top:20px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--surface);font-weight:700;font-size:14px}
+.k3 li:last-child .k3-n{background:var(--surface);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.k3 h3{margin:2px 0 8px;font-size:18px}
+.k3 h3 small{font-size:13px;font-weight:500;color:var(--mut)}
+.k3 p{margin:0;font-size:15px;line-height:1.5;color:var(--mut)}
+.k3 p b{color:var(--ink)}
+.k3-kop{margin:36px 0 4px;font-size:20px}
+.k3-sub{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:960px){.k3{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -646,8 +657,26 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
 <section class="band light" id="kosten" aria-labelledby="kot">
   <div class="in">
     <h2 class="hd" id="kot">De kracht van een datateam, zonder de kosten van een datateam</h2>
-    <p class="kpm"><b>Altijd onder de kosten van één fte.</b> Wat je ook koppelt en hoe groot je organisatie ook is: onze prijs voor inrichting en optioneel beheer blijft onder de kosten van één eigen medewerker, en ruim onder die van een consultant.</p>
-    <p class="sub">Voor de implementatie betaal je ons een vaste prijs. Daarna betaal je alleen de lopende kosten van het platform. Beheer door ons is optioneel en gaat via een los abonnement. Kies het profiel dat bij je organisatie past.</p>
+    <p class="sub">Een nieuwe standaard voor wat een dataplatform kost. Je betaalt in drie delen: de implementatie aan ons, het platform aan Microsoft en de AI, en als je wilt het beheer.</p>
+    <ol class="k3">
+      <li>
+        <span class="k3-n">1</span>
+        <h3>Implementatie</h3>
+        <p>Een vaste, eenmalige prijs. Omdat je platform in een halve dag staat, betaal je een fractie van wat je gewend bent.</p>
+      </li>
+      <li>
+        <span class="k3-n">2</span>
+        <h3>Platform</h3>
+        <p>Maandelijkse kosten aan Microsoft en de AI, die je bij elke aanpak hebt. Wij richten het zo in dat je zo min mogelijk betaalt, bijvoorbeeld door het buiten kantoortijd te pauzeren.</p>
+      </li>
+      <li>
+        <span class="k3-n">3</span>
+        <h3>Beheer <small>(optioneel)</small></h3>
+        <p>Een vast bedrag per maand voor supporturen en altijd de nieuwste updates van het platform en de Verkenner.</p>
+      </li>
+    </ol>
+    <h3 class="k3-kop">Wat kost het platform per maand?</h3>
+    <p class="k3-sub">Kies het profiel dat bij je organisatie past. Dit zijn de kosten aan Microsoft en de AI (deel 2).</p>
     <div class="kosten">
       <fieldset class="kz">
         <legend class="vh">Kies het profiel van je organisatie</legend>
@@ -782,7 +811,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
   const euro = ([a, b]) => { const f = n => n.toLocaleString('nl-NL', {useGrouping: 'always'}); return '€' + (a === b ? f(a) : f(a) + '–' + f(b)); };
   const toonKosten = p => {
     document.getElementById('kl').innerHTML = KOSTEN.posten.map(k => `<li><span>${k.naam}</span><em>${k.soort}</em><b>${euro(k[p])}</b></li>`).join('');
-    document.getElementById('kt').innerHTML = `<div><span>Totaal per maand</span> <b>${euro(KOSTEN.maand[p])}</b></div><div><span>Totaal per jaar</span> <b>${euro(KOSTEN.jaar[p])}</b></div>`;
+    document.getElementById('kt').innerHTML = `<div><span>Platformkosten per maand</span> <b>${euro(KOSTEN.maand[p])}</b></div><div><span>Per jaar</span> <b>${euro(KOSTEN.jaar[p])}</b></div>`;
   };
   document.getElementById('ktech').innerHTML = KOSTEN.posten.map(k => `<div><dt>${k.naam}</dt><dd>${k.techniek}</dd></div>`).join('');
   const radios = [...document.querySelectorAll('input[name=profiel]')];
