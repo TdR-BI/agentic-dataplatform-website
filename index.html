@@ -246,9 +246,11 @@ a.more:hover{text-decoration:underline}
   .vf-in{margin:0 12px 12px}
 }
 @media (prefers-reduced-motion:reduce){.vf-q,.vf-a{animation:none}.vf-body{transition:none}.vf-think i,.vf-in span.vf-typing::after{animation:none}}
-.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:1px solid var(--line-dark);padding-top:22px;margin-top:36px}
-.hstats b{display:block;font-size:clamp(20px,2vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.hstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;border-top:1px solid var(--line-dark);padding-top:22px;margin-top:36px}
+.hstats b{display:block;word-spacing:.1em;font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
 .hstats span{color:var(--muted-dark);font-size:14px}
+.hstats a{color:inherit;text-decoration:none}
+.hstats a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 /* vergelijking */
 .lees{font-size:clamp(16px,1.4vw,18px);color:var(--mut);max-width:110ch;margin-top:12px;line-height:1.55}
 .slot{font-size:clamp(16px,1.4vw,18px);margin:20px 0 0;max-width:110ch}
@@ -420,8 +422,11 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
 .proces li{padding:5px 0 18px 44px}
 .proces li:not(:last-child)::after{top:30px;bottom:0;left:14px;right:auto;width:2px;height:auto}
 }
-@media(max-width:600px){
+@media(max-width:720px){
 .hstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hstats>:last-child{grid-column:1/-1}
+}
+@media(max-width:600px){
 .steps,.steps.drie{grid-template-columns:minmax(0,1fr)}
 .verg th,.verg td{padding:9px 10px;hyphens:auto;overflow-wrap:break-word}
 .kz{grid-template-columns:minmax(0,1fr)}
@@ -491,10 +496,11 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
       <p class="vf-note">Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen.</p>
     </div>
     <div class="hstats">
-      <div><b>Eén ochtend</b><span>platform ingericht</span></div>
-      <div><b>Eén dag</b><span>per databron</span></div>
-      <div><b>Binnen een halve minuut</b><span>antwoord</span></div>
-      <div><b>Vaste prijs</b><span>voor de implementatie</span></div>
+      <div><b>1 ochtend</b><span>en je platform staat</span></div>
+      <div><b>1,5 uur</b><span>per bron om je data te koppelen</span></div>
+      <div><b>30 sec</b><span>van vraag tot antwoord</span></div>
+      <div><b>&lt; 1 fte</b><span>inrichting en beheer, elke omvang</span></div>
+      <a href="proefmaand.html"><b>1 maand</b><span>eerst proberen op je eigen data</span></a>
     </div>
   </div>
 </header>
