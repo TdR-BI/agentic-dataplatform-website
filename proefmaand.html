@@ -132,11 +132,15 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 .pm-form input:not([type=checkbox]),.pm-form select{padding:12px 13px}
 }
 /* lage laptopschermen: formulier compacter, zodat alles in beeld past */
-@media(min-width:1101px) and (max-height:825px){
+@media(min-width:1101px) and (max-height:850px){
 .pm-form{padding:14px 20px 10px;gap:6px}
 .pm-form label{gap:2px}
 .pm-form input:not([type=checkbox]){padding:5px 11px}
 }
+/* naam en organisatie naast elkaar, zodat het open tekstveld op een scherm past */
+.pm-twee{display:grid;gap:inherit}
+@media(min-width:601px){.pm-twee{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
+.pm-form textarea{resize:vertical;min-height:60px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -205,11 +209,14 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
       <div class="pm-kant">
         <form class="pm-form" id="pm-form" novalidate>
           <h2>Start je proefmaand</h2>
-          <label>Je naam<input name="naam" autocomplete="name" required></label>
-          <label>Organisatie<input name="organisatie" autocomplete="organization" required></label>
+          <div class="pm-twee">
+            <label>Je naam<input name="naam" autocomplete="name" required></label>
+            <label>Organisatie<input name="organisatie" autocomplete="organization" required></label>
+          </div>
           <label>Zakelijk e-mailadres<input name="email" type="email" autocomplete="email" required></label>
           <label><span>Telefoonnummer <span class="pm-opt">(optioneel)</span></span><input name="telefoon" type="tel" autocomplete="tel"></label>
           <label>Sector<input name="sector" required></label>
+          <label><span>Vraag of toelichting <span class="pm-opt">(optioneel)</span></span><textarea name="toelichting" rows="2" maxlength="2000"></textarea></label>
           <input class="pm-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="pm-ok"><input type="checkbox" name="akkoord" required> Je gegevens gebruiken we alleen om de proefmaand met je te plannen.</label>
           <button class="btn" type="submit">Start je proefmaand</button>
