@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proefmaand: het dataplatform een maand op je eigen data | Agentic Dataplatform</title>
-<meta name="description" content="Binnen één dag staat het platform met je eigen bronnen klaar; daarna gebruik je het een maand. Wij rekenen niets; je betaalt alleen Microsoft en de AI, circa €55–190.">
+<title>Proefmaand: het dataplatform een maand op je eigen data | Done Smart</title>
+<meta name="description" content="Binnen één dag staat het platform met je eigen bronnen klaar; daarna gebruik je het een maand. Done Smart rekent niets; je betaalt alleen Microsoft en de AI, circa €55–190.">
 <link rel="canonical" href="https://donesmart.nl/proefmaand.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
-<meta property="og:site_name" content="Agentic Dataplatform">
+<meta property="og:site_name" content="Done Smart">
 <meta property="og:title" content="Proefmaand: het dataplatform een maand op je eigen data">
-<meta property="og:description" content="Binnen één dag staat het platform met je eigen bronnen klaar; daarna gebruik je het een maand. Wij rekenen niets; je betaalt alleen Microsoft en de AI, circa €55–190.">
+<meta property="og:description" content="Binnen één dag staat het platform met je eigen bronnen klaar; daarna gebruik je het een maand. Done Smart rekent niets; je betaalt alleen Microsoft en de AI, circa €55–190.">
 <meta property="og:url" content="https://donesmart.nl/proefmaand.html">
 <meta property="og:image" content="https://donesmart.nl/assets/og/proefmaand.png">
 <meta property="og:image:width" content="1200">
@@ -150,7 +150,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 <a class="skip" href="#main">Naar de inhoud</a>
 <nav class="lnav" aria-label="Hoofdmenu">
   <div class="in">
-    <a class="brand" href="index.html">Agentic Dataplatform</a>
+    <a class="brand" href="index.html">Done Smart <small>Agentic Dataplatform</small></a>
     <div class="lk" id="menu">
       <a href="index.html#krijgt">Wat je krijgt</a><a href="index.html#inrichting">Werkwijze</a><a href="index.html#vertrouwen">Veiligheid</a><a href="index.html#kosten">Kosten</a>
       <div class="dd">
@@ -220,7 +220,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
           <label>Sector<input name="sector" required></label>
           <label><span>Vraag of toelichting <span class="pm-opt">(optioneel)</span></span><textarea name="toelichting" rows="2" maxlength="2000"></textarea></label>
           <input class="pm-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="pm-ok"><input type="checkbox" name="akkoord" required> Je gegevens gebruiken we alleen om de proefmaand met je te plannen.</label>
+          <label class="pm-ok"><input type="checkbox" name="akkoord" required> Done Smart gebruikt je gegevens alleen om de proefmaand met je te plannen.</label>
           <button class="btn" type="submit">Start je proefmaand</button>
           <p class="pm-status" id="pm-status" role="status" aria-live="polite"></p>
         </form>
@@ -252,7 +252,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 </main>
 
 <footer>
-  <div class="in"><span>Agentic Dataplatform op Microsoft Fabric</span><span><a href="index.html">Home</a> · <a href="microsoft-fabric-inrichten.html">Fabric inrichten</a> · <a href="fabric-data-agent.html">Data agent</a> · <a href="medallion-architectuur.html">Medallion</a> · <a href="microsoft-fabric-kosten-besparen.html">Kosten</a> · <a href="ai-data-engineering.html">AI-engineering</a> · <a href="verschil-standaard-implementatie.html">Het verschil</a> · <a href="van-wens-tot-antwoord.html">Van wens tot antwoord</a></span></div>
+  <div class="in"><span><b>Done Smart</b> · Agentic Dataplatform op Microsoft Fabric</span><span><a href="index.html">Home</a> · <a href="microsoft-fabric-inrichten.html">Fabric inrichten</a> · <a href="fabric-data-agent.html">Data agent</a> · <a href="medallion-architectuur.html">Medallion</a> · <a href="microsoft-fabric-kosten-besparen.html">Kosten</a> · <a href="ai-data-engineering.html">AI-engineering</a> · <a href="verschil-standaard-implementatie.html">Het verschil</a> · <a href="van-wens-tot-antwoord.html">Van wens tot antwoord</a></span></div>
 </footer>
 <script>
 /* proefmaand: aanvraagformulier. FORM_ENDPOINT is het script op de webhosting dat de aanvraag per mail doorstuurt. */
@@ -269,7 +269,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
       if(!FORM_ENDPOINT) throw 0; /* geen adres ingevuld: niet doen alsof het verstuurd is */
       var r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
       if(!r.ok) throw 0;
-      form.reset(); st.className='pm-status goed'; st.textContent='Bedankt, je aanvraag is ontvangen. We nemen contact met je op om de proefmaand te plannen.';
+      form.reset(); st.className='pm-status goed'; st.textContent='Bedankt, je aanvraag is ontvangen. Done Smart neemt contact met je op om de proefmaand te plannen.';
     }catch(_){ st.className='pm-status fout'; st.textContent='Versturen is niet gelukt. Probeer het later opnieuw.'; }
     btn.disabled=false;
   });

@@ -1,6 +1,6 @@
 # Agentic Dataplatform – website
 
-Een website die het Agentic Dataplatform uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus zeven artikelpagina's en een pagina over de proefmaand.
+Een website die het Agentic Dataplatform van Done Smart uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus zeven artikelpagina's en een pagina over de proefmaand.
 
 Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankelijkheden. Het lettertype Inter staat in de repo zelf (`assets/fonts/`), dus er gaan geen verzoeken naar Google.
 
