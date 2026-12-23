@@ -83,7 +83,4 @@ footer a{display:inline-block;padding:12px 0}
 .lnav .btn .nk{display:none}
 @media(max-width:520px){.lnav .btn .nl{display:none}.lnav .btn .nk{display:inline}}
 @media(max-width:380px){.lnav .in{gap:8px}.lnav .brand{font-size:14px}.lnav .btn{padding:0 10px;font-size:12px}}
-/* bedrijfsnaam met productnaam ernaast; op smalle schermen alleen de bedrijfsnaam */
-.lnav .brand small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:8px;padding-left:12px;border-left:1px solid var(--line)}
-@media(max-width:600px),(min-width:961px) and (max-width:1080px){.lnav .brand small{display:none}}
 footer b{color:var(--ink);font-weight:600}
