@@ -79,3 +79,7 @@ footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;bo
 main:focus{outline:none}
 footer a{display:inline-block;padding:12px 0}
 @media(max-width:600px){footer a{padding:14px 0}}
+/* menuknop proefmaand: korte tekst op smalle schermen */
+.lnav .btn .nk{display:none}
+@media(max-width:520px){.lnav .btn .nl{display:none}.lnav .btn .nk{display:inline}}
+@media(max-width:380px){.lnav .in{gap:8px}.lnav .brand{font-size:14px}.lnav .btn{padding:0 10px;font-size:12px}}

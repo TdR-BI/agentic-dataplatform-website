@@ -67,6 +67,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Kan ik het eerst proberen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Met de proefmaand gebruik je de Verkenner een maand op je eigen data, met maximaal twee bronnen en drie gebruikers. Wij rekenen niets; je betaalt alleen de kosten aan Microsoft en de AI. Na afloop evalueren we samen en beslis je of je verdergaat."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Welke bronnen kunnen jullie koppelen?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -335,7 +343,9 @@ a.more:hover{text-decoration:underline}
 .pmc .btn{min-height:56px;padding:0 36px;font-size:18px;font-weight:600;border:0;cursor:pointer;font-family:inherit}
 @media(max-width:560px){.pmc{padding:24px 18px}.pmc .btn{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.pmc{transition:none}}
-.kpm{margin:14px 0 0;font-size:16px}
+.kpm{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin:20px 0 0;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.kpm p{margin:0;font-size:16px}
+@media(max-width:560px){.kpm .btn{width:100%;justify-content:center}}
 /* demo: voorbeelden als tabbladen */
 .vk-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 0}
 .vk-tabs button{font:inherit;font-size:16px;border:1px solid var(--line-dark);background:transparent;color:var(--muted-dark);border-radius:999px;padding:8px 18px;cursor:pointer;min-height:40px}
@@ -486,7 +496,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
         <div class="ddp" id="artikelen"><span class="mh">Artikelen</span><a href="microsoft-fabric-inrichten.html">Microsoft Fabric inrichten</a><a href="fabric-data-agent.html">Fabric data agent</a><a href="medallion-architectuur.html">Medallion-architectuur</a><a href="microsoft-fabric-kosten-besparen.html">Microsoft Fabric kosten besparen</a><a href="ai-data-engineering.html">AI data engineering</a><a href="verschil-standaard-implementatie.html">Het verschil met een standaard implementatie</a><a href="van-wens-tot-antwoord.html">Van wens tot antwoord</a></div>
       </div>
     </div>
-    <a class="btn" href="#verkenner">Probeer de agent</a>
+    <a class="btn" href="proefmaand.html"><span class="nl">Start je proefmaand</span><span class="nk">Proefmaand</span></a>
     <button type="button" class="mbtn" aria-expanded="false" aria-controls="menu"><span class="vh">Menu openen</span><svg class="h" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="x" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
 </nav>
@@ -498,7 +508,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
     <p class="eyebrow">Microsoft Fabric inrichten met AI-agents</p>
     <h1>Je eigen data, direct te bevragen om <span class="grad">tijdig bij te sturen</span></h1>
     <p class="sub">Zie hoe je bedrijf er vandaag voor staat, vraag door op wat opvalt en stuur bij voordat het te laat is.</p>
-    <div class="btns"><a class="btn" href="#verkenner">Probeer de agent</a><a class="btn out" href="#inrichting">Bekijk de werkwijze</a></div>
+    <div class="btns"><a class="btn" href="#verkenner">Probeer de agent</a><a class="btn out" href="proefmaand.html">Start je proefmaand</a></div>
     <div class="vf" id="vf">
       <div class="vf-win" role="region" aria-label="Voorbeeldgesprek met de Verkenner, speelt automatisch af">
         <div class="vf-head">
@@ -696,7 +706,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
         <div class="ktech"><b>Technische details</b><dl id="ktech"></dl></div>
       </details>
     </div>
-    <p class="kpm">Eerst proberen? Een proefmaand kost je circa €55–190 aan Microsoft en de AI; wij rekenen niets. <a class="more" href="proefmaand.html">Bekijk de proefmaand ›</a></p>
+    <div class="kpm"><p>Eerst proberen? Een proefmaand kost je circa €55–190 aan Microsoft en de AI; wij rekenen niets.</p><a class="btn" href="proefmaand.html">Start je proefmaand</a></div>
     <p class="kopt">Optioneel: vragen stellen via Teams of Copilot, circa €28–30 per gebruiker per maand.</p>
     <p class="note">Schatting op basis van lijstprijzen in West-Europa, exclusief btw en kortingen, december 2026. Exclusief onze implementatieprijs en een eventueel abonnement.</p>
     <div class="steps drie">
@@ -713,6 +723,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
   <div class="in">
     <h2 class="hd" id="faqt">Veelgestelde vragen</h2>
     <div class="faqs">
+      <details><summary>Kan ik het eerst proberen?</summary><p>Ja. Met de proefmaand gebruik je de Verkenner een maand op je eigen data, met maximaal twee bronnen en drie gebruikers. Wij rekenen niets; je betaalt alleen de kosten aan Microsoft en de AI. Na afloop evalueren we samen en beslis je of je verdergaat.</p><p><a class="more" href="proefmaand.html">Bekijk de proefmaand ›</a></p></details>
       <details><summary>Welke bronnen kunnen jullie koppelen?</summary><p>Gestructureerde bronnen: systemen, databases en bestanden waarin gegevens in tabellen of vaste velden staan. Welke bronnen je koppelt, leggen we samen vast in het kennismakingsgesprek.</p></details>
       <details><summary>Hoe richt je Microsoft Fabric in?</summary><p>Volgens onze vaste werkwijze staat het platform in een halve dag in je eigen Microsoft-omgeving. Een afgeschermd netwerk, toegang per rol, omgevingen naar keuze en budgetbewaking zijn inbegrepen. Daarna koppelen we je bronnen.</p><p><a class="more" href="microsoft-fabric-inrichten.html">Lees meer over Microsoft Fabric inrichten ›</a></p></details>
       <details><summary>Wat is een Fabric data agent?</summary><p>Een AI-agent in Microsoft Fabric die vragen in gewone taal beantwoordt op basis van je data. In dit platform heet hij de Verkenner. Hij werkt op de goudlaag, de gecontroleerde data.</p><p><a class="more" href="fabric-data-agent.html">Lees meer over Fabric data agent ›</a></p></details>
@@ -743,7 +754,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
   <div class="in c">
     <h2 class="hd" id="wnt">Waarom nu</h2>
     <p class="sub breed">Elke maand dat je pas achteraf ziet wat er speelde, mis je de kans om bij te sturen. Met de Verkenner zie je het op tijd, en besteed je de uren die nu in rapportages gaan aan werk dat je organisatie verder brengt.</p>
-    <div class="btns"><a class="btn" href="#verkenner">Probeer de agent</a><a class="btn out" href="#inrichting">Bekijk de werkwijze</a></div>
+    <div class="btns"><a class="btn" href="proefmaand.html">Start je proefmaand</a><a class="btn out" href="#verkenner">Probeer de agent</a></div>
   </div>
 </section>
 

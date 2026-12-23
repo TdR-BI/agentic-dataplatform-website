@@ -44,7 +44,7 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 | De Verkenner in de praktijk | Demo met drie voorbeelden als tabbladen, met eronder het blok over de proefmaand |
 | Veiligheid en zeggenschap | Zes uitgangspunten |
 | Kosten | Keuzeknop Klein, Middelgroot of Groot, het totaal en een uitklapblok met de opbouw |
-| Vragen | Zes inklapbare vragen: bronnen en één per zoekwoord |
+| Vragen | Zeven inklapbare vragen: de proefmaand, bronnen en één per zoekwoord |
 | Verdiepende artikelen | Zeven kaarten naar de artikelen |
 | Waarom nu | Afsluiting |
 
