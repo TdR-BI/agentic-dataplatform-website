@@ -92,7 +92,7 @@
     '<div class="vk-body dxa" id="vk-body" role="region" aria-label="Antwoord van de Verkenner" tabindex="0" aria-live="polite"></div></div>'+
     '<div class="vk-ql" id="vk-ql" role="group" aria-label="Stel een vraag"></div></div>'+
     '<p class="note" id="vk-note" aria-live="polite"></p>'+
-    '<div class="pmc" id="proefmaand-cta"><p>Benieuwd wat dit met jouw data doet?<span>Probeer de Verkenner een maand op je eigen bronnen. Daarna beslis je of je verdergaat.</span></p><a class="btn" href="proefmaand.html">Start je proefmaand</a></div>';
+    '<div class="pmc" id="proefmaand-cta"><p>Benieuwd wat dit met jouw data doet?<span>Probeer de Verkenner een maand op je eigen bronnen. Daarna beslis je of je verdergaat.</span></p><a class="btn" href="proefmaand.html">Proefmaand aanvragen</a></div>';
   var cur=0,Q=S[0].Q;
   function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
   function table(t){
