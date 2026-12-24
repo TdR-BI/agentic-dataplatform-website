@@ -79,9 +79,9 @@
     dec:{items:["<b>Maandag:</b> spreek met de vervoerder van regio Oost een vast ophaalmoment vóór 16:00 af; sinds week 48 was hij 29 keer te laat.","<b>Deze week:</b> stel per vestiging een minimumvoorraad in voor dozen en tape; het materiaal was 19 keer op.","<b>Vóór 1 januari:</b> plan onderhoud voor heftruck 3 in Tilburg; 9 meldingen in zes weken.","<b>Vandaag:</b> vraag Deventer het dagrapport van vrijdag aan te leveren, zodat het weekrapport compleet is."],eff:"Effect: Deventer terug naar circa 98% op tijd geleverd, minder telefoontjes van klanten, en week- en maandrapporten zonder handwerk."}}
   ];
   var S=[
-   {id:"dagelijkse-sturing",meer:["marge-verhogen.html","Meer over marge verhogen"],label:"Dagelijkse sturing",note:"Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026.",Q:MARGE},
-   {id:"productiviteit",meer:["productiviteit-verhogen.html","Meer over productiviteit verhogen"],label:"Productiviteit",note:"Fictief voorbeeldbedrijf: een metaalbewerker met 42 productiemedewerkers in twee ploegen en urenregistratie per order, peildatum vrijdag 18 december 2026.",Q:PROD},
-   {id:"order-picken",meer:["orderpicken-efficienter.html","Meer over orderpicken efficiënter"],label:"Order picken",note:"Fictief voorbeeldbedrijf: een webwinkel in huishoudartikelen met één magazijn en 28 orderpickers, peildatum vrijdag 18 december 2026.",Q:PICK}
+   {id:"dagelijkse-sturing",label:"Dagelijkse sturing",note:"Fictief voorbeeldbedrijf: een groothandel in werkkleding met drie vestigingen, peildatum vrijdag 18 december 2026.",Q:MARGE},
+   {id:"productiviteit",label:"Productiviteit",note:"Fictief voorbeeldbedrijf: een metaalbewerker met 42 productiemedewerkers in twee ploegen en urenregistratie per order, peildatum vrijdag 18 december 2026.",Q:PROD},
+   {id:"order-picken",label:"Order picken",note:"Fictief voorbeeldbedrijf: een webwinkel in huishoudartikelen met één magazijn en 28 orderpickers, peildatum vrijdag 18 december 2026.",Q:PICK}
   ];
   /* één voorbeeld gevraagd: alleen dat voorbeeld tonen */
   var een=S.filter(function(x){return x.id===root.dataset.scenario});
@@ -91,7 +91,6 @@
     '<div class="vk-ph"><b><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="6" width="12" height="9" rx="3" fill="none" stroke="var(--muted-dark)" stroke-width="1.4"/><circle cx="8" cy="10.5" r="1.2" fill="var(--accent-dark)"/><circle cx="12" cy="10.5" r="1.2" fill="var(--accent-dark)"/><path d="M10 3v3" stroke="var(--muted-dark)" stroke-width="1.4"/></svg>De Verkenner</b><span>Microsoft Fabric · alle gekoppelde bronnen</span></div>'+
     '<div class="vk-body dxa" id="vk-body" role="region" aria-label="Antwoord van de Verkenner" tabindex="0" aria-live="polite"></div></div>'+
     '<div class="vk-ql" id="vk-ql" role="group" aria-label="Stel een vraag"></div></div>'+
-    (S.length>1?'<p class="vk-meer" id="vk-meer"></p>':'')+   /* link naar de oplossingspagina, wisselt mee met het tabblad */
     '<p class="note" id="vk-note" aria-live="polite"></p>'+
     '<div class="pmc" id="proefmaand-cta"><p>Benieuwd wat dit met jouw data doet?<span>Probeer de Verkenner een maand op je eigen bronnen. Daarna beslis je of je verdergaat.</span></p><a class="btn" href="proefmaand.html">Start je proefmaand</a></div>';
   var cur=0,Q=S[0].Q;
@@ -129,7 +128,7 @@
   function decision(d){return '<div class="dxa-dec"><p class="h">Beslissing</p><ol>'+d.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="eff">'+d.eff+'</p></div>'}
   function full(it){if(!it.dec)return answer(it);var a=answer(it);var i=a.indexOf('<div class="dxa-actions">');return a.slice(0,i)+decision(it.dec)+a.slice(i)}
   var ql=document.getElementById('vk-ql'),body=document.getElementById('vk-body'),seen=S.map(function(){return {}}),timer=null;
-  var tabs=document.getElementById('vk-tabs'),note=document.getElementById('vk-note'),meer=document.getElementById('vk-meer');
+  var tabs=document.getElementById('vk-tabs'),note=document.getElementById('vk-note');
   /* voorbeelden als tabbladen; elk voorbeeld onthoudt welke vragen al bekeken zijn */
   function renderTabs(){if(!tabs)return;tabs.innerHTML='';
     S.forEach(function(sc,k){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='vk-tab-'+k;
@@ -137,7 +136,7 @@
       b.onclick=function(){pick(k,false)};
       b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();pick((k+d+S.length)%S.length,true)};
       tabs.appendChild(b)})}
-  function pick(k,focus){cur=k;Q=S[k].Q;renderTabs();if(meer)meer.innerHTML=S[k].meer?'<a class="more" href="'+S[k].meer[0]+'">'+S[k].meer[1]+' ›</a>':'';
+  function pick(k,focus){cur=k;Q=S[k].Q;renderTabs();
     note.innerHTML=esc(S[k].note+' De antwoorden zijn ter illustratie en geen echte uitkomsten.')+' <a class="more" href="fabric-data-agent.html">Meer over de Fabric data agent ›</a>';
     if(focus)document.getElementById('vk-tab-'+k).focus();show(0,true)}
   function renderList(active){ql.innerHTML='';
