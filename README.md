@@ -1,13 +1,14 @@
 # Done Smart – website
 
-Een website die het dataplatform van Done Smart uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus zeven artikelpagina's, een pagina over de proefmaand, een pagina over Done Smart en een privacyverklaring.
+Een website die het dataplatform van Done Smart uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus vier oplossingspagina's, acht artikelpagina's, een pagina over de proefmaand, een pagina over Done Smart en een privacyverklaring.
 
 Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankelijkheden. Het lettertype Inter staat in de repo zelf (`assets/fonts/`), dus er gaan geen verzoeken naar Google.
 
 | Bestand of map | Wat |
 |---|---|
 | `index.html` | Hoofdpagina, met eigen opmaak en interactie (film in de hero, demo van de Verkenner, lagen, kostenkeuze) erin |
-| `*.html` (zeven) | Artikelpagina's, één per onderwerp |
+| `*.html` (acht) | Artikelpagina's, één per onderwerp |
+| `marge-verhogen.html`, `productiviteit-verhogen.html`, `orderpicken-efficienter.html`, `datateam-zonder-personeel.html` | Oplossingspagina's, bereikbaar via het menu Oplossingen; de eerste drie tonen één voorbeeld uit de demo |
 | `proefmaand.html` | Informatie over de proefmaand en het aanvraagformulier. Het formulier stuurt de aanvraag naar het script `aanvraag.php` op de eigen webhosting (`FORM_ENDPOINT`, onderaan de pagina). Dat script mailt de aanvraag door, accepteert alleen aanvragen vanaf `donesmart.nl` en het GitHub Pages-adres en staat niet in deze repository |
 | JSON-LD in `index.html` | Gegevens over Done Smart voor zoekmachines. Zet de URL van de LinkedIn-bedrijfspagina in `sameAs` zodra die er is |
 | `over-done-smart.html` | Wat Done Smart doet, voor wie en met welke uitgangspunten; bereikbaar via de footer en de werkwijze op de hoofdpagina |
@@ -48,8 +49,8 @@ Je kunt `index.html` ook dubbelklikken, maar dan kan het lettertype in sommige b
 | De Verkenner in de praktijk | Demo met drie voorbeelden als tabbladen, met eronder het blok over de proefmaand |
 | Veiligheid en zeggenschap | Zes uitgangspunten |
 | Kosten | Keuzeknop Klein, Middelgroot of Groot, het totaal en een uitklapblok met de opbouw |
-| Vragen | Zeven inklapbare vragen: de proefmaand, bronnen en één per zoekwoord |
-| Verdiepende artikelen | Zeven kaarten naar de artikelen |
+| Vragen | Acht inklapbare vragen: de proefmaand, bronnen en één per zoekwoord |
+| Verdiepende artikelen | Acht kaarten naar de artikelen |
 | Waarom nu | Afsluiting |
 
 De details (inrichting, kosten, medallion-lagen) staan op de artikelpagina's.
