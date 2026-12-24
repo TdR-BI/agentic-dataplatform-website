@@ -325,7 +325,11 @@ a.more:hover{text-decoration:underline}
 .card a.go{font-size:16px}
 .card svg{margin-top:auto;width:100%;height:130px}
 .ctrl{display:flex;gap:10px}
-.rprog{height:3px;border-radius:2px;background:var(--rand);margin-top:18px;max-width:240px;overflow:hidden}
+/* het balkje is 3px hoog; het gebied eromheen (44px) reageert ook op klikken en slepen */
+.rprog{position:relative;height:44px;margin:-3px 0 -23px;max-width:240px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.rprog.kan{cursor:pointer}
+.rprog>span{position:absolute;left:0;right:0;top:20px;height:3px;border-radius:2px;background:var(--rand);overflow:hidden}
+.rprog.kan:hover>span{height:5px;top:19px}
 .rprog i{display:block;height:100%;background:var(--ink);border-radius:2px;width:20%}
 .ctrl button:disabled{opacity:.35;cursor:default}
 .ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--rand);color:var(--ink);font-size:20px;cursor:pointer}
@@ -584,7 +588,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
       <article class="card"><h3>Van ruwe naar betrouwbare data</h3><p>Data doorloopt drie lagen. De Verkenner gebruikt alleen de laatste, gecontroleerde laag.</p><a class="more go" href="#opbouw">Zo wordt je data opgebouwd ↓</a>
         <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="30" y="120" width="70" height="50" rx="12" fill="var(--brons)"/><rect x="115" y="90" width="70" height="80" rx="12" fill="var(--zilver)"/><rect x="200" y="50" width="70" height="120" rx="12" fill="var(--goud)"/></svg></article>
     </div>
-    <div class="rprog" aria-hidden="true"><i id="rbar"></i></div>
+    <div class="rprog" id="rprog" aria-hidden="true"><span><i id="rbar"></i></span></div>
   </div>
 </section>
 
@@ -808,14 +812,27 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
   document.getElementById('prev').addEventListener('click', () => go(-1));
   document.getElementById('next').addEventListener('click', () => go(1));
   const pv = document.getElementById('prev'), nx = document.getElementById('next');
-  const rbar = document.getElementById('rbar');
+  const rbar = document.getElementById('rbar'), rprog = document.getElementById('rprog');
   const ends = () => {
     pv.disabled = rail.scrollLeft <= 4; nx.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
     const f = Math.min(1, rail.clientWidth / rail.scrollWidth), m = rail.scrollWidth - rail.clientWidth;
     rbar.style.width = (f * 100) + '%'; rbar.style.transform = `translateX(${m > 0 ? rail.scrollLeft / m * (1 / f - 1) * 100 : 0}%)`;
+    rprog.classList.toggle('kan', m > 4);
   };
   rail.addEventListener('scroll', ends, {passive: true}); addEventListener('resize', ends); ends();
   rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  /* klikken of slepen op het balkje: naar de kaart die bij die plek hoort */
+  let sleepX = null, doel = null;
+  const naarPlek = x => {
+    const b = rprog.getBoundingClientRect(), m = rail.scrollWidth - rail.clientWidth, kaarten = [...rail.querySelectorAll('.card')];
+    const wens = m * Math.max(0, Math.min(1, (x - b.left) / b.width));
+    const plek = kaarten.map(k => Math.min(m, k.offsetLeft - kaarten[0].offsetLeft)).reduce((a, p) => Math.abs(p - wens) < Math.abs(a - wens) ? p : a);
+    if (plek !== doel) { doel = plek; rail.scrollTo({left: plek, behavior: reduce ? 'auto' : 'smooth'}); }
+  };
+  rprog.addEventListener('click', e => { doel = null; naarPlek(e.clientX); });
+  rprog.addEventListener('pointerdown', e => { if (e.button) return; sleepX = e.clientX; doel = null; rprog.setPointerCapture(e.pointerId); });
+  rprog.addEventListener('pointermove', e => { if (sleepX === null) return; if (doel !== null || Math.abs(e.clientX - sleepX) > 6) naarPlek(e.clientX); });
+  ['pointerup', 'pointercancel'].forEach(t => rprog.addEventListener(t, () => { sleepX = null; }));
 
   /* kosten: bedragen per maand in hele euro's, [van, tot]. Alleen hier aanpassen; werk dan ook de totalen bij. */
   const KOSTEN = {
