@@ -12,6 +12,7 @@ Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankel
 | `over-done-smart.html` | Wat Done Smart doet, voor wie en met welke uitgangspunten; bereikbaar via de footer en de werkwijze op de hoofdpagina |
 | `privacy.html` | Privacyverklaring; bereikbaar via de footer en het aanvraagformulier. Pas deze pagina aan als het formulier of de verwerking verandert |
 | `assets/basis.css`, `assets/menu.js` | Gedeeld door alle pagina's: kleurenpalet (CSS-variabelen), lettertype, menu (met mobiel menu en uitklapmenu Artikelen), skiplink |
+| `assets/verkenner.js`, `assets/verkenner.css` | De demo met de Verkenner: voorbeelden, vragen en antwoorden. `<div class="vk-demo"></div>` toont alle voorbeelden; met `data-scenario="dagelijkse-sturing"`, `"productiviteit"` of `"order-picken"` alleen dat ene voorbeeld |
 | `assets/artikel.css` | Opmaak van de artikelpagina's |
 | `assets/og/` | Share-afbeeldingen (1200×630) per pagina |
 | `assets/favicon.svg`, `assets/apple-touch-icon.png` | Pictogrammen |
