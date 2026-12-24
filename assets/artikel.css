@@ -88,6 +88,25 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .end{text-align:center}
 .end .lead{color:var(--muted-dark);font-size:clamp(16px,1.4vw,18px);max-width:80ch;margin:12px auto 0}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;justify-content:center}
+/* oplossingspagina's: voordelen, uitklapbare vragen en links, gelijk aan de hoofdpagina */
+a.more{color:var(--link);text-decoration:none;font-weight:500}
+a.more:hover{text-decoration:underline}
+.top .btns{justify-content:flex-start}
+.sub{font-size:clamp(16px,1.4vw,18px);color:var(--mut);max-width:90ch;margin-top:12px;font-weight:500;line-height:1.45}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.tr{border-radius:18px;background:var(--tile);padding:20px}
+.tr h3{font-size:17px;line-height:1.2;margin-bottom:6px}
+.tr p{color:var(--mut);margin:0}
+.prose .stappen .wat{margin-top:6px}
+.faqs{margin-top:22px;border-top:1px solid var(--rand)}
+.faqs details{border-bottom:1px solid var(--rand)}
+.faqs summary{cursor:pointer;font-weight:600;min-height:46px;display:flex;align-items:center;gap:16px;list-style:none}
+.faqs summary::-webkit-details-marker{display:none}
+.faqs summary::after{content:"+";margin-left:auto;font-size:21px;font-weight:400}
+.faqs details[open] summary::after{content:"−"}
+.faqs p{color:var(--mut);max-width:110ch;margin:0;padding-bottom:12px}
+.ook{margin:24px 0 0}
+@media(max-width:960px){.trust{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:960px){
 .rel{grid-template-columns:repeat(2,minmax(0,1fr))}
