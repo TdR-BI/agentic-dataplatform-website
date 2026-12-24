@@ -459,6 +459,9 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
 .k3-kop{margin:36px 0 4px;font-size:20px}
 .k3-sub{margin:0;color:var(--mut);font-size:15px}
 @media(max-width:960px){.k3{grid-template-columns:minmax(0,1fr)}}
+/* zeven artikelen: 4 boven en 3 onder; op een tablet 2 naast elkaar met de laatste over de volle breedte */
+@media(min-width:901px){.rel7{grid-template-columns:repeat(12,minmax(0,1fr))}.rel7 a{grid-column:span 3}.rel7 a:nth-child(n+5){grid-column:span 4}}
+@media(min-width:521px) and (max-width:900px){.rel7{grid-template-columns:repeat(2,minmax(0,1fr))}.rel7 a:last-child{grid-column:1/-1}}
 @media(max-width:1400px) and (min-width:1201px){.hstats{grid-template-columns:1fr 1fr 1fr 1.25fr 1fr}}
 @media(max-width:1200px) and (min-width:701px){
 .hstats{gap:12px;grid-template-columns:1fr 1fr 1fr 1.45fr 1fr}
@@ -741,7 +744,7 @@ details p{color:var(--mut);max-width:110ch;padding-bottom:12px;font-size:16px}
   <div class="in">
     <h2 class="hd" id="lv">Verdiepende artikelen</h2>
     <p class="sub">Zeven onderwerpen, elk op een eigen pagina toegelicht.</p>
-    <div class="rel">
+    <div class="rel rel7">
       <a href="microsoft-fabric-inrichten.html"><b>Microsoft Fabric inrichten</b><span>De werkwijze in zes stappen.</span></a>
       <a href="fabric-data-agent.html"><b>Fabric data agent</b><span>Vragen stellen aan je data in gewone taal.</span></a>
       <a href="medallion-architectuur.html"><b>Medallion-architectuur</b><span>De lagen brons, zilver en goud toegelicht.</span></a>
