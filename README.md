@@ -1,6 +1,6 @@
 # Done Smart – website
 
-Een website die het dataplatform van Done Smart uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus zeven artikelpagina's, een pagina over de proefmaand en een pagina over Done Smart.
+Een website die het dataplatform van Done Smart uitlegt aan managers, domeinexperts en collega's zonder technische achtergrond: een hoofdpagina (one-pager) plus zeven artikelpagina's, een pagina over de proefmaand, een pagina over Done Smart en een privacyverklaring.
 
 Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankelijkheden. Het lettertype Inter staat in de repo zelf (`assets/fonts/`), dus er gaan geen verzoeken naar Google.
 
@@ -10,6 +10,7 @@ Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankel
 | `*.html` (zeven) | Artikelpagina's, één per onderwerp |
 | `proefmaand.html` | Informatie over de proefmaand en het aanvraagformulier. Het formulier stuurt de aanvraag naar het script `aanvraag.php` op de eigen webhosting (`FORM_ENDPOINT`, onderaan de pagina). Dat script mailt de aanvraag door, accepteert alleen aanvragen vanaf `donesmart.nl` en het GitHub Pages-adres en staat niet in deze repository |
 | `over-done-smart.html` | Wat Done Smart doet, voor wie en met welke uitgangspunten; bereikbaar via de footer en de werkwijze op de hoofdpagina |
+| `privacy.html` | Privacyverklaring; bereikbaar via de footer en het aanvraagformulier. Pas deze pagina aan als het formulier of de verwerking verandert |
 | `assets/basis.css`, `assets/menu.js` | Gedeeld door alle pagina's: kleurenpalet (CSS-variabelen), lettertype, menu (met mobiel menu en uitklapmenu Artikelen), skiplink |
 | `assets/artikel.css` | Opmaak van de artikelpagina's |
 | `assets/og/` | Share-afbeeldingen (1200×630) per pagina |
