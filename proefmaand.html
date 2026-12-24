@@ -27,19 +27,37 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://donesmart.nl/"
+      "@type": "WebPage",
+      "@id": "https://donesmart.nl/proefmaand.html#webpage",
+      "url": "https://donesmart.nl/proefmaand.html",
+      "name": "Proefmaand: dataplatform met AI op je eigen data",
+      "description": "Binnen één dag staat het platform met je eigen bronnen klaar; daarna gebruik je het een maand. Done Smart rekent niets; je betaalt alleen Microsoft en de AI, circa €55–190.",
+      "inLanguage": "nl-NL",
+      "isPartOf": {
+        "@id": "https://donesmart.nl/#website"
+      },
+      "about": {
+        "@id": "https://donesmart.nl/#dienst"
+      }
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Proefmaand",
-      "item": "https://donesmart.nl/proefmaand.html"
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://donesmart.nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Proefmaand",
+          "item": "https://donesmart.nl/proefmaand.html"
+        }
+      ]
     }
   ]
 }

@@ -9,6 +9,7 @@ Alles is statische HTML, CSS en JavaScript, zonder build-stap en zonder afhankel
 | `index.html` | Hoofdpagina, met eigen opmaak en interactie (film in de hero, demo van de Verkenner, lagen, kostenkeuze) erin |
 | `*.html` (zeven) | Artikelpagina's, één per onderwerp |
 | `proefmaand.html` | Informatie over de proefmaand en het aanvraagformulier. Het formulier stuurt de aanvraag naar het script `aanvraag.php` op de eigen webhosting (`FORM_ENDPOINT`, onderaan de pagina). Dat script mailt de aanvraag door, accepteert alleen aanvragen vanaf `donesmart.nl` en het GitHub Pages-adres en staat niet in deze repository |
+| JSON-LD in `index.html` | Gegevens over Done Smart voor zoekmachines. Zet de URL van de LinkedIn-bedrijfspagina in `sameAs` zodra die er is |
 | `over-done-smart.html` | Wat Done Smart doet, voor wie en met welke uitgangspunten; bereikbaar via de footer en de werkwijze op de hoofdpagina |
 | `privacy.html` | Privacyverklaring; bereikbaar via de footer en het aanvraagformulier. Pas deze pagina aan als het formulier of de verwerking verandert |
 | `assets/basis.css`, `assets/menu.js` | Gedeeld door alle pagina's: kleurenpalet (CSS-variabelen), lettertype, menu (met mobiel menu en uitklapmenu Artikelen), skiplink |
