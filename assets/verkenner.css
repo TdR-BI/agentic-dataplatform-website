@@ -72,3 +72,4 @@
 /* de tabelopmaak van de artikelpagina's geldt niet in het antwoord */
 .dxa th,.dxa td{font-size:13px;color:var(--fg);vertical-align:middle}
 .vk .note{font-size:14px;color:var(--mut);margin-top:14px}
+.vk-meer{margin:14px 0 0;font-size:16px}
